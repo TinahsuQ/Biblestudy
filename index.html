@@ -6,7 +6,7 @@
 <title>LKIC 查經小組</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://www.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@600;700&family=Noto+Sans+TC:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Noto+Serif+TC:wght@500;600;700&family=Noto+Sans+TC:wght@400;500;700&display=swap">
 <style>
 /* LKIC 查經小組 — 原有版面與藍白配色，加入 Firebase 登入、同步狀態與成員管理 */
 :root{color-scheme:light dark;--bg:#f7f9fc;--paper:#fff;--ink:#26384d;--mute:#6f7f91;--hdr:linear-gradient(180deg,#dce9f6 0%,#eaf2fa 70%,#f7f9fc 100%);--hink:#26425f;--hline:rgba(38,66,95,.16);--plum:#3f6994;--plum2:#edf3f9;--acc:#4a77a6;--onacc:#fff;--line:#e2e9f1;--ok:#4a77a6;--date:#3f6994;--soft:#4b7099;--shadow:0 3px 14px rgba(60,100,145,.07);--errbg:#fdecea;--errink:#8a2418;--warnbg:#fff6dc}
@@ -85,11 +85,34 @@ textarea{min-height:120px;font-size:14px}
 .chip{background:var(--plum2);border-radius:99px;padding:4px 12px;font-size:14px;white-space:nowrap}
 .chip.hot{background:var(--acc);color:var(--onacc)}
 /* 兒童服事頁：鮮明黃色 */
-#v-kids{--acc:#f2c64d;--onacc:#3a2e08;--ok:#e3b23c;--plum2:#fff6d8;--soft:#86661a}
-#v-kids .panel{border:1.5px solid #f3d98a}
-#v-kids .bar h2{background:#fbe7a6;color:#4a3a0c;padding:4px 14px;border-radius:10px}
-nav a[data-v=kids][aria-current]{box-shadow:inset 0 -3px 0 #f2c64d}
-@media(prefers-color-scheme:dark){#v-kids{--plum2:#352d16;--soft:#f2c64d}#v-kids .panel{border-color:#5c4d22}}
+/* 兒童服事頁：牛皮紙、水彩淡粉／珊瑚／嬰兒藍／鼠尾草綠的手繪童趣風 */
+#v-kids{--paperk:#efe7dc;--card:#fbf7f1;--cocoa:#5b4636;--pink:#f6d3cc;--pinkd:#e9a99b;--coral:#e0806b;--baby:#dbe8f5;--babyd:#9dbde0;--sage:#a3ab86;
+  --ink:var(--cocoa);--mute:#8a7563;--line:#e6d8c6;--plum2:#f7e6df;--acc:#f6d3cc;--onacc:#5b3a2e;--soft:#b5604d;--paper:var(--card);--bg:#f6f0e8;--shadow:0 2px 0 #e9dccb;
+  background:var(--paperk) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .36 0 0 0 0 .27 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");margin:-24px calc(-1*max(5vw,16px)) -64px;padding:28px max(5vw,16px) 72px;color:var(--cocoa)}
+#v-kids>*{max-width:860px;margin-left:auto;margin-right:auto}
+#v-kids .panel{background:var(--card);border:1.5px solid var(--line);border-radius:24px}
+#v-kids .bar h2{position:relative;padding-left:26px;color:var(--cocoa)}
+#v-kids .bar h2::before{content:"";position:absolute;left:0;top:2px;width:20px;height:16px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 16'%3E%3Cpath d='M3 9 L8 6 M6 14 L12 11' stroke='%23e0806b' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat}
+#v-kids button.pri{background:var(--pink);border-color:var(--pinkd);color:#5b3a2e;border-radius:99px;padding:0 22px}
+#v-kids button:not(.pri):not(.ghost){border-radius:99px}
+#v-kids input,#v-kids select,#v-kids textarea{background:#fffdf9;border-color:var(--line);border-radius:14px}
+#v-kids .chip{background:var(--baby)}#v-kids .chip:nth-child(even){background:var(--pink)}
+#v-kids .chip.hot{background:#f3c6b8;color:#5b3a2e}
+#v-kids .age{background:var(--pink);color:#5b3a2e}#v-kids .kids li:nth-child(even) .age{background:var(--baby);color:#2f4a66}
+#v-kids .act{background:var(--baby);border-radius:16px}#v-kids .act+.act{background:var(--pink)}
+#v-kids .act b{color:#7a6452}
+#v-kids .empty{color:#a0735f}
+.kverse{text-align:center;padding:22px 20px 18px;margin-bottom:16px;position:relative}
+.kverse p{margin:0;font-family:"Noto Serif TC",serif;font-size:17px;line-height:1.8;color:var(--cocoa)}
+.kverse .ref{display:block;font-size:13px;color:var(--mute);margin-top:4px}
+.kverse::before,.kverse::after{content:"";position:absolute;bottom:10px;width:22px;height:16px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 16'%3E%3Cpath d='M4 15 L6 5 M10 15 L11 2 M16 15 L18 7' stroke='%23a3ab86' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat}
+.kverse::before{left:16px}.kverse::after{right:16px;transform:scaleX(-1)}
+nav a[data-v=kids][aria-current]{box-shadow:inset 0 -3px 0 #e0806b}
+body:has(#v-kids:not([hidden])){background:#efe7dc}
+@media(prefers-color-scheme:dark){#v-kids{--paperk:#2a241f;--card:#332c26;--cocoa:#efe4d6;--mute:#c2b19f;--line:#4a4037;--baby:#2e3b4a;--pink:#4a3530;--plum2:#3d322c;--bg:#2a241f;--shadow:none}
+  #v-kids button.pri{background:#f0c3b9;color:#3b2620}#v-kids .age{color:#f6e3db}#v-kids .chip.hot{background:#6b4a40;color:#f6e3db}
+  body:has(#v-kids:not([hidden])){background:#2a241f}#v-kids .kids li:nth-child(even) .age{color:#dbe8f5}
+  #v-kids input,#v-kids select,#v-kids textarea{background:#2a241f}#v-kids .act b{color:#c2b19f}#v-kids .empty{color:#e9b3a3}}
 .adminlink{text-align:center;margin-top:40px;font-size:13px}
 .adminlink a{color:var(--mute)}
 .act{background:var(--plum2);border-radius:10px;padding:10px 14px;margin-bottom:8px}
@@ -121,6 +144,110 @@ dialog h3{font-size:22px;margin-bottom:12px}
 [hidden]{display:none!important}
 @media(max-width:600px){.card{grid-template-columns:64px minmax(0,1fr);gap:12px;padding:16px}.dt .d{font-size:36px}nav a{padding:10px 14px}.mem li{grid-template-columns:44px minmax(0,1fr)}.mem .ctl{grid-column:1/-1;justify-content:flex-start}.uinfo{max-width:150px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+/* ============ 2.0 設計：溫馨淡雅的藍白「主日週報」風格 ============ */
+:root{--serif:"Cormorant Garamond","Noto Serif TC",serif;--cjkserif:"Noto Serif TC",serif;--radius:20px;--ring:0 0 0 4px rgba(74,119,166,.18)}
+body{font-family:"Noto Sans TC",system-ui,-apple-system,"PingFang TC",sans-serif;letter-spacing:.02em;line-height:1.7;-webkit-font-smoothing:antialiased;font-feature-settings:"palt" 0}
+h1,h2,h3{font-family:var(--cjkserif);font-weight:600;letter-spacing:.03em}
+header{position:relative;overflow:hidden;padding:32px max(5vw,16px) 0;
+  background:radial-gradient(120% 90% at 92% -10%,rgba(255,246,222,.95) 0%,rgba(255,246,222,0) 46%),var(--hdr)}
+header::after{content:"";position:absolute;right:max(5vw,16px);top:18px;width:120px;height:120px;border-radius:50%;
+  background:radial-gradient(circle,rgba(255,236,190,.55),rgba(255,236,190,0) 70%);pointer-events:none}
+.hin{position:relative;z-index:1}
+.top{align-items:center;gap:16px 20px}
+header h1{font-family:var(--serif);font-size:clamp(32px,6.4vw,46px);font-weight:700;letter-spacing:.04em;line-height:1.05}
+header p.verse{font-size:14.5px;margin:10px 0 22px;opacity:1;color:var(--hink);max-width:34em}
+header p.verse span:first-child{display:block}
+header p.verse span+span{display:block;margin:2px 0 0;font-size:12.5px;opacity:.65;letter-spacing:.06em}
+.tools{gap:8px;justify-content:flex-end}
+.chipbtn{border-radius:99px;min-height:40px;padding:0 16px;font-size:14px;background:rgba(255,255,255,.75);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+#userbox{border-radius:99px;padding:4px 4px 4px 4px;background:rgba(255,255,255,.75);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+#userbox .chipbtn{min-height:34px;background:var(--plum2);border-color:transparent}
+#avatar{width:34px;height:34px}
+.uinfo{max-width:180px;padding-right:4px}.uinfo b{font-size:14px;font-weight:600}
+.sync{margin:0;font-size:12.5px;padding:5px 12px;background:rgba(255,255,255,.6);color:var(--hink)}
+nav{gap:2px;margin-top:4px}
+nav a{padding:12px 16px 14px;font-size:15px;letter-spacing:.06em;border-radius:0;transition:opacity .2s}
+nav a:hover{opacity:1}
+nav a[aria-current]{font-weight:600}
+main{padding-top:30px}
+.bar{align-items:flex-end;margin-bottom:20px}
+.bar h2{font-size:clamp(24px,4.6vw,28px)}
+.sub{margin:4px 0 0;font-size:13.5px;color:var(--mute)}
+button,.btn{border-radius:99px;font-size:15px;letter-spacing:.04em;transition:background .2s,box-shadow .2s,transform .1s}
+button:active{transform:translateY(1px)}
+button.pri{box-shadow:0 6px 16px -8px rgba(40,80,130,.55);padding:0 22px}
+button.pri:hover{filter:brightness(1.06)}
+button.sec{background:transparent;border:1px solid var(--line);color:var(--soft);font-size:14px;min-height:40px;padding:0 16px}
+button.sec:hover{background:var(--plum2)}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:none;box-shadow:var(--ring)}
+input,select,textarea{background:var(--paper);border-radius:14px;padding:11px 14px;transition:border-color .2s,box-shadow .2s}
+input:focus,select:focus,textarea:focus{border-color:var(--acc)}
+label{font-size:13.5px;letter-spacing:.04em}
+.panel{border-radius:var(--radius);padding:22px 22px 24px}
+.panel h3{font-size:19px;margin-bottom:14px}
+/* 聚會卡片 */
+.card{grid-template-columns:86px minmax(0,1fr);gap:0;padding:0;border-radius:var(--radius);overflow:hidden;margin-bottom:16px;transition:box-shadow .2s}
+.card.next{border:1px solid var(--line);box-shadow:0 10px 30px -14px rgba(50,95,145,.35)}
+.card.next .dt{background:linear-gradient(180deg,#e6f0fa,#f3f8fd)}
+.card.past{opacity:.75}
+.dt{padding:20px 6px;border-right:1px dashed var(--line);background:linear-gradient(180deg,#f3f7fb,#fafcfe);display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:1px}
+.dt .m{font-family:var(--serif);font-size:15px;letter-spacing:.08em;color:var(--soft);font-weight:600}
+.dt .d{font-family:var(--serif);font-size:54px;line-height:.95;font-weight:600;font-variant-numeric:lining-nums}
+.dt .w{font-size:13px;color:var(--ink);margin-top:4px}
+.dt .tm{font-family:var(--serif);font-size:16px;font-weight:600;color:var(--ink);letter-spacing:.04em}
+.dt .y{font-size:11.5px;color:var(--mute);margin-top:6px;letter-spacing:.08em}
+.card .body{padding:20px 20px 18px}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}
+.tag{margin:0;font-size:12px;padding:2px 10px;letter-spacing:.06em;font-weight:500}
+.card h3{font-size:clamp(19px,4.4vw,22px);line-height:1.35}
+.ref{margin:6px 0 14px;font-size:14px;display:flex;flex-wrap:wrap;gap:2px 14px}
+.ref .bk{font-family:var(--cjkserif);color:var(--soft)}
+.roles{margin:0 0 14px;gap:8px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.role{background:var(--plum2);border-radius:14px;padding:9px 14px}
+.role dt{font-size:12px;color:var(--mute);letter-spacing:.06em;margin-bottom:1px}
+.role dd{margin:0;font-size:15px;font-weight:500}
+.acts{gap:8px;margin-top:0}
+.emptybox{padding:40px 20px;text-align:center;color:var(--mute);background:var(--paper);border:1px dashed var(--line);border-radius:var(--radius)}
+.pastbox{margin-top:26px}
+.pastbox summary{cursor:pointer;list-style:none;color:var(--mute);font-size:14px;letter-spacing:.06em;padding:10px 0;display:flex;align-items:center;gap:10px}
+.pastbox summary::-webkit-details-marker{display:none}
+.pastbox summary::before{content:"";width:8px;height:8px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(-45deg);transition:transform .2s}
+.pastbox[open] summary::before{transform:rotate(45deg)}
+.pastbox summary::after{content:"";flex:1;border-top:1px solid var(--line)}
+/* 頁尾 */
+.foot{text-align:center;margin-top:56px;padding-top:24px;border-top:1px solid var(--line);font-size:13px;color:var(--mute);letter-spacing:.06em}
+.foot .mark{display:block;font-family:var(--serif);font-size:20px;font-weight:700;color:var(--soft);letter-spacing:.12em;margin-bottom:2px}
+.adminlink{margin-top:14px}
+/* 對話框、提示 */
+dialog{border-radius:24px;padding:26px;box-shadow:0 30px 80px -20px rgba(20,40,70,.45)}
+dialog::backdrop{background:rgba(20,32,48,.38);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
+dialog h3{font-size:22px;margin-bottom:16px}
+.toast{padding:11px 20px;box-shadow:0 10px 30px -10px rgba(0,0,0,.4);letter-spacing:.04em}
+.kids li{padding:12px 0}
+.mem li{padding:14px 0}
+#avatar[hidden]+.uinfo{padding-left:12px}
+main{max-width:none}
+main>*{max-width:860px;margin-left:auto;margin-right:auto}
+main>#v-kids{max-width:none}
+@media(prefers-color-scheme:dark){
+  header{background:var(--hdr)}header::after{display:none}
+  .chipbtn,#userbox,.sync{background:rgba(24,33,45,.75)}
+  .dt,.card.next .dt{background:linear-gradient(180deg,#1c2735,#18212d)}
+  .card.next{box-shadow:none;border-color:#3a5272}
+}
+@media(max-width:600px){
+  .top{flex-direction:column;align-items:flex-start}
+  .tools{justify-content:flex-start}
+  .card{grid-template-columns:72px minmax(0,1fr)}
+  .dt .d{font-size:44px}
+  .card .body{padding:16px 16px 14px}
+  .roles{grid-template-columns:1fr 1fr}
+  .role{padding:8px 12px}
+  header::after{width:90px;height:90px}
+}
+@media(max-width:360px){.roles{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){button:active{transform:none}}
 </style>
 </head>
 <body>
@@ -131,6 +258,7 @@ dialog h3{font-size:22px;margin-bottom:12px}
       <p class="verse"><span data-i18n="verse" style="white-space:normal;opacity:1;margin:0">你的話是我腳前的燈，是我路上的光。</span><span data-i18n="verseRef">— 詩篇 119:105（和合本）</span></p>
     </div>
     <div class="tools">
+      <div class="sync" id="sync" role="status" hidden></div>
       <button class="chipbtn" id="lang" type="button">EN</button>
       <button class="chipbtn" id="loginTop" type="button" hidden data-i18n="loginShort">登入</button>
       <div id="userbox" hidden>
@@ -140,7 +268,6 @@ dialog h3{font-size:22px;margin-bottom:12px}
       </div>
     </div>
   </div>
-  <div class="sync" id="sync" role="status" hidden></div>
   <nav id="nav" hidden>
     <a href="#schedule" data-v="schedule" data-i18n="tabSchedule">查經聚會</a>
     <a href="#kids" data-v="kids" data-i18n="tabKids">兒童服事</a>
@@ -164,12 +291,14 @@ dialog h3{font-size:22px;margin-bottom:12px}
 
   <!-- 查經聚會 -->
   <section id="v-schedule" hidden>
-    <div class="bar"><h2 data-i18n="scheduleH">聚會時間表</h2><button class="pri" id="addM" type="button" data-i18n="addMeeting">＋ 新增聚會</button></div>
+    <div class="bar"><div><h2 data-i18n="scheduleH">聚會時間表</h2><p class="sub" id="schedSub"></p></div><button class="pri" id="addM" type="button" data-i18n="addMeeting">＋ 新增聚會</button></div>
     <div id="list"></div>
+    <details class="pastbox" id="pastBox" hidden><summary id="pastSum"></summary><div id="pastList"></div></details>
   </section>
 
   <!-- 兒童服事 -->
   <section id="v-kids" hidden>
+    <div class="panel kverse"><p data-i18n="kidsVerse">兒女是耶和華所賜的產業；所懷的胎是他所給的賞賜。</p><span class="ref" data-i18n="kidsVerseRef">— 詩篇 127:3（和合本）</span></div>
     <div class="bar"><h2 data-i18n="kidsH">兒童服事</h2>
       <label style="min-width:220px"><span data-i18n="pickDate">選擇聚會日期</span><select id="pick"></select></label></div>
     <div class="panel" id="kSum"></div>
@@ -214,7 +343,7 @@ dialog h3{font-size:22px;margin-bottom:12px}
       <p class="note" id="migOut" role="status"></p>
     </div>
   </section>
-  <p class="adminlink" id="adminLink" hidden><a href="#members" data-i18n="tabMembers">成員管理</a></p>
+  <footer class="foot"><span class="mark">LKIC</span><span data-i18n="footer">查經小組・願主賜福每一次的相聚</span><p class="adminlink" id="adminLink" hidden><a href="#members" data-i18n="tabMembers">成員管理</a></p></footer>
 </main>
 
 <dialog id="dlg"><form id="mForm" method="dialog" novalidate>
@@ -272,10 +401,10 @@ const I18N = {
     inapp:'你正在 LINE / Facebook 等 App 內建瀏覽器中，Google 不允許在此登入。請點右上角選單，選「用 Safari 或 Chrome 開啟」。',
     pendTitle:'帳號等待核准', pendDesc:'你可以瀏覽所有內容。要編輯或報名，請通知小組管理員核准你的帳號，核准後此頁會自動更新。',
     disabledTitle:'帳號已停用', disabledDesc:'此帳號目前無法使用，如有疑問請聯絡小組管理員。', signedInAs:'目前登入：{0}',
-    tabSchedule:'查經聚會', tabKids:'兒童服事', tabMembers:'成員管理', back:'← 返回',
+    tabSchedule:'查經聚會', tabKids:'兒童服事', tabMembers:'成員管理', back:'← 返回', footer:'查經小組・願主賜福每一次的相聚', upcomingN:'接下來有 {0} 場聚會', noUpcoming:'目前沒有即將到來的聚會', pastN:'過去的聚會（{0}）',
     scheduleH:'聚會時間表', addMeeting:'＋ 新增聚會', emptyAdmin:'還沒有聚會，按「新增聚會」開始安排。', emptyMember:'目前還沒有安排聚會。管理員新增後，不用登入也能在這裡查看。',
     next:'下一次聚會', leader:'帶領：', meal:'餐點服事', kidsServe:'兒童服事', regCount:'報名兒童', persons:'{0} 位',
-    unclaimed:'尚待安排', edit:'編輯', kidsBtn:'兒童報名與預備',
+    unclaimed:'尚待安排', edit:'編輯', kidsBtn:'兒童報名與活動',
     dlgAdd:'新增聚會', dlgEdit:'編輯聚會', fDate:'日期', fTime:'時間', fBook:'經文範圍', fBookPh:'例：約翰福音 1:1-18', fTopic:'查經主題',
     fLeader:'帶領查經', fTag:'特別標記', fTagPh:'例：聖誕聚會', fMeal:'餐點服事（多人用頓號、分隔）', fKid:'兒童服事（多人用頓號、分隔）',
     delMeeting:'刪除這次聚會', delConfirm:'再按一次確認刪除', cancel:'取消', save:'儲存',
@@ -286,7 +415,7 @@ const I18N = {
     cancelReg:'取消報名', confirmQ:'確認？', totalKids:'共 {0} 位孩子', mineCount:'你為這次聚會報名了 {0} 位孩子',
     privacy:'兒童資料只有報名家長、兒童服事者及管理員看得到。',
     g1:'幼幼班 0–3歲', g2:'幼兒班 4–6歲', g3:'兒童班 7–12歲', g4:'少年 13歲以上', withNote:'有備註 {0} 位', servingThis:'本次兒童服事：',
-    parent:'家長：', actH:'當日兒童活動', actTheme:'活動主題', actHelp:'需要家長協助的地方', actThemePh:'例：做聖誕卡片、聖經故事：挪亞方舟', actHelpPh:'例：請幫孩子帶一件舊衣服當圍裙；需要 2 位家長幫忙帶遊戲', actNone:'尚待兒童服事者填寫', actNoHelp:'目前沒有', actSaved:'兒童活動已更新', actEditHint:'兒童服事者及管理員可以編輯這一區。', kidsAct:'兒童活動', prepH:'服事者預備事項', prepDone:'已完成 {0} / {1} 項', prepNone:'這次聚會還沒有預備事項。',
+    kidsVerse:'兒女是耶和華所賜的產業；所懷的胎是他所給的賞賜。', kidsVerseRef:'— 詩篇 127:3（和合本）', parent:'家長：', actH:'當日兒童活動', actTheme:'活動主題', actHelp:'需要家長協助的地方', actThemePh:'例：做聖誕卡片、聖經故事：挪亞方舟', actHelpPh:'例：請幫孩子帶一件舊衣服當圍裙；需要 2 位家長幫忙帶遊戲', actNone:'尚待兒童服事者填寫', actNoHelp:'目前沒有', actSaved:'兒童活動已更新', actEditHint:'兒童服事者及管理員可以編輯這一區。', kidsAct:'兒童活動', prepH:'服事者預備事項', prepDone:'已完成 {0} / {1} 項', prepNone:'這次聚會還沒有預備事項。',
     prepNoneMember:'管理員或兒童服事者尚未建立預備事項。', prepCreate:'建立預設預備事項', prepAddPh:'新增預備事項…', add:'加入', remove:'移除',
     membersH:'成員管理', membersDesc:'用 Google 登入過的人都會自動列在這裡。可以設定兒童服事者或管理員，或停用帳號。你無法修改自己的權限。',
     rolePending:'未核准', roleMember:'一般成員', roleAdmin:'管理員', kidsServant:'兒童服事者', active:'啟用', you:'（你）', waiting:'等待核准', noUsers:'沒有成員資料。',
@@ -312,10 +441,10 @@ const I18N = {
     inapp:'You are in an in-app browser (LINE, Facebook…), where Google blocks sign-in. Use the menu to open this page in Safari or Chrome.',
     pendTitle:'Waiting for approval', pendDesc:'You can browse everything. To edit or sign up, ask a group admin to approve your account; this page updates automatically once approved.',
     disabledTitle:'Account disabled', disabledDesc:'This account is currently disabled. Please contact a group admin.', signedInAs:'Signed in as {0}',
-    tabSchedule:'Bible study', tabKids:'Children', tabMembers:'Members', back:'← Back',
+    tabSchedule:'Bible study', tabKids:'Children', tabMembers:'Members', back:'← Back', footer:'Bible Study Group · May the Lord bless every gathering', upcomingN:'{0} upcoming meeting(s)', noUpcoming:'No upcoming meetings', pastN:'Past meetings ({0})',
     scheduleH:'Meeting schedule', addMeeting:'+ Add meeting', emptyAdmin:'No meetings yet. Tap “Add meeting” to start.', emptyMember:'No meetings scheduled yet. Once an admin adds them, anyone can see them here without signing in.',
     next:'Next meeting', leader:'Led by ', meal:'Meals', kidsServe:'Children’s ministry', regCount:'Children signed up', persons:'{0}',
-    unclaimed:'Not assigned', edit:'Edit', kidsBtn:'Children sign-up & prep',
+    unclaimed:'Not assigned', edit:'Edit', kidsBtn:'Children sign-up & activity',
     dlgAdd:'Add meeting', dlgEdit:'Edit meeting', fDate:'Date', fTime:'Time', fBook:'Passage', fBookPh:'e.g. John 1:1-18', fTopic:'Topic',
     fLeader:'Study leader', fTag:'Label', fTagPh:'e.g. Christmas', fMeal:'Meals (separate names with commas)', fKid:'Children’s ministry (separate with commas)',
     delMeeting:'Delete this meeting', delConfirm:'Tap again to delete', cancel:'Cancel', save:'Save',
@@ -326,7 +455,7 @@ const I18N = {
     cancelReg:'Cancel sign-up', confirmQ:'Sure?', totalKids:'{0} children', mineCount:'You signed up {0} child(ren) for this meeting',
     privacy:'Children’s details are visible only to their parent, children’s ministry servers and admins.',
     g1:'Toddlers 0–3', g2:'Preschool 4–6', g3:'Kids 7–12', g4:'Teens 13+', withNote:'{0} with notes', servingThis:'Serving this time: ',
-    parent:'Parent: ', actH:'Children’s activity', actTheme:'Activity theme', actHelp:'How parents can help', actThemePh:'e.g. Christmas cards; Bible story: Noah’s ark', actHelpPh:'e.g. Bring an old shirt as an apron; we need 2 parents to help with games', actNone:'To be filled in by the children’s ministry', actNoHelp:'Nothing for now', actSaved:'Activity updated', actEditHint:'Children’s ministry servers and admins can edit this section.', kidsAct:'Children’s activity', prepH:'Server preparation', prepDone:'{0} of {1} done', prepNone:'No preparation items for this meeting yet.',
+    kidsVerse:'Lo, children are an heritage of the LORD: and the fruit of the womb is his reward.', kidsVerseRef:'— Psalm 127:3 (KJV)', parent:'Parent: ', actH:'Children’s activity', actTheme:'Activity theme', actHelp:'How parents can help', actThemePh:'e.g. Christmas cards; Bible story: Noah’s ark', actHelpPh:'e.g. Bring an old shirt as an apron; we need 2 parents to help with games', actNone:'To be filled in by the children’s ministry', actNoHelp:'Nothing for now', actSaved:'Activity updated', actEditHint:'Children’s ministry servers and admins can edit this section.', kidsAct:'Children’s activity', prepH:'Server preparation', prepDone:'{0} of {1} done', prepNone:'No preparation items for this meeting yet.',
     prepNoneMember:'An admin or children’s server hasn’t added preparation items yet.', prepCreate:'Add default items', prepAddPh:'Add an item…', add:'Add', remove:'Remove',
     membersH:'Members', membersDesc:'Everyone who has signed in with Google is listed here. Assign children’s servers or admins, or disable accounts. You can’t change your own access.',
     rolePending:'Not approved', roleMember:'Member', roleAdmin:'Admin', kidsServant:'Children’s server', active:'Active', you:' (you)', waiting:'Waiting', noUsers:'No members yet.',
@@ -567,7 +696,7 @@ const nextM = () => { const td = localDay(); return sorted().find(m => m.date >=
 function fmt(ds) {
   const x = new Date(ds + 'T00:00:00');
   if (isNaN(x)) return { y: '', m: '', d: '?', w: '' };
-  return { y: x.getFullYear(), m: lang === 'zh' ? (x.getMonth() + 1) + '月' : x.toLocaleDateString('en-US', { month: 'short' }),
+  return { y: x.getFullYear(), m: lang === 'zh' ? (x.getMonth() + 1) + '月' : x.toLocaleDateString('en-US', { month: 'short' }).toUpperCase(),
            d: x.getDate(), w: x.toLocaleDateString(lang === 'zh' ? 'zh-TW' : 'en-US', { weekday: 'short' }) };
 }
 const people = a => Array.isArray(a) && a.length ? a.map(esc).join(lang === 'zh' ? '、' : ', ') : '<span class="empty">' + esc(t('unclaimed')) + '</span>';
@@ -579,21 +708,33 @@ function render() {
   route();
 }
 
+function cardHTML(m, isNext, past) {
+  const f = fmt(m.date);
+  const kc = canSeeKids() ? regs.filter(r => r.meetingId === m.id).length : (m.kidsCount || 0);
+  return `<article class="card ${past ? 'past' : ''} ${isNext ? 'next' : ''}">
+    <div class="dt"><div class="m">${esc(f.m)}</div><div class="d">${esc(f.d)}</div><div class="w">${esc(f.w)}</div>${m.time ? `<div class="tm">${esc(m.time)}</div>` : ''}<div class="y">${esc(f.y)}</div></div>
+    <div class="body">
+      ${isNext || m.tag ? `<div class="tags">${isNext ? `<span class="tag">${esc(t('next'))}</span>` : ''}${m.tag ? `<span class="tag alt">${esc(m.tag)}</span>` : ''}</div>` : ''}
+      <h3>${esc(m.topic || m.book)}</h3>
+      <p class="ref"><span class="bk">${esc(m.book)}</span>${m.leader ? `<span class="ld">${esc(t('leader'))}${esc(m.leader)}</span>` : ''}</p>
+      <dl class="roles">
+        <div class="role"><dt>${esc(t('meal'))}</dt><dd>${people(m.meal)}</dd></div>
+        <div class="role"><dt>${esc(t('kidsServe'))}</dt><dd>${people(m.kid)}</dd></div>
+        ${m.kidsActivity ? `<div class="role"><dt>${esc(t('kidsAct'))}</dt><dd>${esc(m.kidsActivity)}</dd></div>` : ''}
+        <div class="role"><dt>${esc(t('regCount'))}</dt><dd>${esc(t('persons', kc))}</dd></div>
+      </dl>
+      <div class="acts">${isAdmin() ? `<button type="button" class="sec" data-edit="${esc(m.id)}">${esc(t('edit'))}</button>` : ''}<button type="button" class="sec" data-kids="${esc(m.id)}">${esc(t('kidsBtn'))}</button></div>
+    </div></article>`;
+}
 function renderList() {
   const n = nextM(), td = localDay(), list = sorted();
-  if (!list.length) { $('#list').innerHTML = '<p>' + esc(t(isAdmin() ? 'emptyAdmin' : 'emptyMember')) + '</p>'; return; }
-  $('#list').innerHTML = list.map(m => {
-    const f = fmt(m.date), isNext = n && n.id === m.id;
-    const cls = m.date < td ? 'past' : (isNext ? 'next' : '');
-    const kc = canSeeKids() ? regs.filter(r => r.meetingId === m.id).length : (m.kidsCount || 0);
-    return `<article class="card ${cls}"><div class="dt"><div class="m">${esc(f.y)}<br>${esc(f.m)}</div><div class="d">${esc(f.d)}</div><div class="w">${esc(f.w)} ${esc(m.time)}</div></div>
-    <div>${isNext ? `<span class="tag">${esc(t('next'))}</span> ` : ''}${m.tag ? `<span class="tag alt">${esc(m.tag)}</span>` : ''}
-    <h3>${esc(m.topic || m.book)}</h3><p class="ref">${esc(m.book)}${m.leader ? '・' + esc(t('leader')) + esc(m.leader) : ''}</p>
-    <div class="roles"><div class="role"><b>${esc(t('meal'))}</b>${people(m.meal)}</div><div class="role"><b>${esc(t('kidsServe'))}</b>${people(m.kid)}</div>
-    ${m.kidsActivity ? `<div class="role"><b>${esc(t('kidsAct'))}</b>${esc(m.kidsActivity)}</div>` : ''}
-    <div class="role"><b>${esc(t('regCount'))}</b>${esc(t('persons', kc))}</div></div>
-    <div class="acts">${isAdmin() || !me ? `<button type="button" data-edit="${esc(m.id)}">${esc(t('edit'))}</button>` : ''}<button type="button" data-kids="${esc(m.id)}">${esc(t('kidsBtn'))}</button></div></div></article>`;
-  }).join('');
+  const up = list.filter(m => m.date >= td), past = list.filter(m => m.date < td).reverse();
+  $('#schedSub').textContent = list.length ? (up.length ? t('upcomingN', up.length) : t('noUpcoming')) : '';
+  if (!list.length) { $('#list').innerHTML = '<p class="emptybox">' + esc(t(isAdmin() ? 'emptyAdmin' : 'emptyMember')) + '</p>'; $('#pastBox').hidden = true; return; }
+  $('#list').innerHTML = up.map(m => cardHTML(m, n && n.id === m.id, false)).join('');
+  $('#pastBox').hidden = !past.length;
+  $('#pastSum').textContent = t('pastN', past.length);
+  $('#pastList').innerHTML = past.map(m => cardHTML(m, false, true)).join('');
 }
 
 function pickedId() { return $('#pick').value; }
@@ -691,6 +832,7 @@ mf.onsubmit = e => {
   else write(F.addDoc(F.collection(db, 'meetings'), { ...o, ...stampNew() }), t('mAdded'));
   dlg.close();
 };
+$('#pastList').onclick = e => $('#list').onclick(e);
 $('#list').onclick = e => {
   const b = e.target.closest('button'); if (!b) return;
   if (b.dataset.edit) { if (!requireEditor()) return; if (!isAdmin()) { toast(t('adminOnly'), true); return; } openM(meetings.find(m => m.id === b.dataset.edit)); }
