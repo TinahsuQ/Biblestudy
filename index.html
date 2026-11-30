@@ -9,8 +9,8 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@600;700&family=Noto+Sans+TC:wght@400;500;700&display=swap">
 <style>
 /* LKIC 查經小組 — 原有版面與藍白配色，加入 Firebase 登入、同步狀態與成員管理 */
-:root{color-scheme:light dark;--bg:#f3f6fa;--paper:#fff;--ink:#1a2230;--mute:#5f6b7a;--plum:#1f4f8f;--plum2:#e6eef8;--acc:#2468c9;--line:#dde4ec;--ok:#2468c9;--date:#1f4f8f;--errbg:#fdecea;--errink:#8a2418;--warnbg:#fff6dc}
-@media(prefers-color-scheme:dark){:root{--bg:#0f1318;--paper:#181e26;--ink:#e8edf3;--mute:#9aa6b4;--plum:#1a3354;--plum2:#22303f;--acc:#5d9bf0;--line:#2a3440;--ok:#5d9bf0;--date:#8fbaf3;--errbg:#3a1f1c;--errink:#ffb4a8;--warnbg:#3a3016}}
+:root{color-scheme:light dark;--bg:#f4f4f5;--paper:#fff;--ink:#1c1d20;--mute:#62656b;--plum:#2a2c31;--plum2:#ececee;--acc:#33363c;--onacc:#fff;--line:#e0e0e3;--ok:#33363c;--date:#2a2c31;--soft:#5a5d63;--errbg:#fdecea;--errink:#8a2418;--warnbg:#fff6dc}
+@media(prefers-color-scheme:dark){:root{--bg:#111214;--paper:#1b1c1f;--ink:#ececee;--mute:#a1a3a8;--plum:#202125;--plum2:#2a2b2f;--acc:#d9dade;--onacc:#111214;--line:#2f3034;--ok:#d9dade;--date:#ececee;--soft:#c4c6cb;--errbg:#3a1f1c;--errink:#ffb4a8;--warnbg:#3a3016}}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans TC",system-ui,-apple-system,sans-serif;overflow-x:hidden}
 h1,h2,h3{font-family:"Noto Serif TC",serif;line-height:1.15;text-wrap:balance;margin:0}
@@ -19,6 +19,8 @@ header{background:var(--plum);color:#fff;padding:24px max(5vw,16px) 0}
 .top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
 header h1{font-size:clamp(30px,6vw,44px)}
 header p{margin:6px 0 14px;opacity:.85}
+header p.verse{font-size:14px;line-height:1.5;font-family:"Noto Serif TC",serif;letter-spacing:.02em}
+header p.verse span{white-space:nowrap;opacity:.8;margin-left:6px}
 .tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .chipbtn{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.3);min-height:40px;padding:0 14px}
 #userbox{display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.12);border-radius:12px;padding:6px 6px 6px 8px}
@@ -38,8 +40,8 @@ main{padding:24px max(5vw,16px) 64px}
 .note{font-size:13px;color:var(--mute)}
 button,.btn{font:inherit;font-size:15px;min-height:44px;padding:0 18px;border-radius:10px;border:1px solid var(--line);background:var(--paper);color:var(--ink);cursor:pointer}
 button:disabled{opacity:.55;cursor:not-allowed}
-button.pri{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:700}
-button.ghost{border:0;background:none;color:var(--acc);padding:0 8px}
+button.pri{background:var(--acc);border-color:var(--acc);color:var(--onacc);font-weight:700}
+button.ghost{border:0;background:none;color:var(--soft);padding:0 8px;text-decoration:underline;text-underline-offset:3px}
 button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 .card{display:grid;grid-template-columns:92px minmax(0,1fr);gap:18px;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:20px;margin-bottom:14px}
 .card.next{border:2px solid var(--acc)}
@@ -48,14 +50,14 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 .dt .m{font-size:14px;color:var(--mute)}
 .dt .d{font-size:46px;line-height:1;font-weight:700;color:var(--date)}
 .dt .w{font-size:14px;white-space:nowrap}
-.tag{display:inline-block;font-size:13px;background:var(--acc);color:#fff;border-radius:99px;padding:1px 10px;margin-bottom:6px}
-.tag.alt{background:var(--plum)}
+.tag{display:inline-block;font-size:13px;background:var(--acc);color:var(--onacc);border-radius:99px;padding:1px 10px;margin-bottom:6px}
+.tag.alt{background:var(--plum2);color:var(--ink)}
 .card h3{font-size:22px}
 .ref{color:var(--mute);margin:2px 0 10px}
 .roles{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px;margin:10px 0}
 .role{background:var(--plum2);border-radius:10px;padding:8px 12px}
 .role b{display:block;font-size:13px;color:var(--mute);font-weight:500}
-.empty{color:var(--acc)}
+.empty{color:var(--soft);font-style:italic}
 .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
 .panel{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:20px;margin-bottom:16px}
 .panel h3{font-size:20px;margin-bottom:10px}
@@ -80,7 +82,16 @@ textarea{min-height:120px;font-size:14px}
 .kids .who span{display:block;font-size:13px;color:var(--mute)}
 .chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px}
 .chip{background:var(--plum2);border-radius:99px;padding:4px 12px;font-size:14px;white-space:nowrap}
-.chip.hot{background:var(--acc);color:#fff}
+.chip.hot{background:var(--acc);color:var(--onacc)}
+/* 兒童服事頁：鮮明黃色 */
+#v-kids{--acc:#f5c400;--onacc:#1c1d20;--ok:#e0ad00;--plum2:#fff3bf;--soft:#7a5c00}
+#v-kids .panel{border:2px solid #f5c400}
+#v-kids .bar h2{background:#f5c400;color:#1c1d20;padding:4px 14px;border-radius:10px}
+#v-kids .chk input[type=checkbox]{accent-color:#e0ad00}
+nav a[data-v=kids][aria-current]{box-shadow:inset 0 -4px 0 #f5c400}
+@media(prefers-color-scheme:dark){#v-kids{--plum2:#3a3210;--soft:#f5c400}}
+.adminlink{text-align:center;margin-top:40px;font-size:13px}
+.adminlink a{color:var(--mute)}
 .chk{list-style:none;padding:0;margin:0}
 .chk li{display:flex;align-items:center;gap:10px;border-top:1px solid var(--line);padding:6px 0}
 .chk input[type=checkbox]{width:24px;height:24px;min-height:0;flex:none;margin:0;accent-color:var(--ok)}
@@ -114,7 +125,7 @@ dialog h3{font-size:22px;margin-bottom:12px}
   <div class="top">
     <div>
       <h1 data-i18n="title">LKIC 查經小組</h1>
-      <p data-i18n="subtitle">聚會日期・查經進度・服事分工，一頁看清楚</p>
+      <p class="verse"><span data-i18n="verse" style="white-space:normal;opacity:1;margin:0">你的話是我腳前的燈，是我路上的光。</span><span data-i18n="verseRef">— 詩篇 119:105（和合本）</span></p>
     </div>
     <div class="tools">
       <button class="chipbtn" id="lang" type="button">EN</button>
@@ -130,7 +141,6 @@ dialog h3{font-size:22px;margin-bottom:12px}
   <nav id="nav" hidden>
     <a href="#schedule" data-v="schedule" data-i18n="tabSchedule">查經聚會</a>
     <a href="#kids" data-v="kids" data-i18n="tabKids">兒童服事</a>
-    <a href="#members" data-v="members" id="navMembers" hidden><span data-i18n="tabMembers">成員管理</span><span class="badge" id="pendBadge" hidden></span></a>
   </nav>
 </div></header>
 
@@ -183,9 +193,9 @@ dialog h3{font-size:22px;margin-bottom:12px}
     </div>
   </section>
 
-  <!-- 成員管理（管理員） -->
+  <!-- 成員管理（管理員，隱藏頁面：只從頁尾連結進入） -->
   <section id="v-members" hidden>
-    <div class="bar"><h2 data-i18n="membersH">成員管理</h2></div>
+    <div class="bar"><h2 data-i18n="membersH">成員管理</h2><a href="#schedule" class="note" data-i18n="back">← 返回</a></div>
     <div class="panel">
       <p class="note" style="margin-top:0" data-i18n="membersDesc">用 Google 登入過的人都會自動列在這裡。可以設定兒童服事者或管理員，或停用帳號。你無法修改自己的權限。</p>
       <ul class="mem" id="memList"></ul>
@@ -199,6 +209,7 @@ dialog h3{font-size:22px;margin-bottom:12px}
       <p class="note" id="migOut" role="status"></p>
     </div>
   </section>
+  <p class="adminlink" id="adminLink" hidden><a href="#members" data-i18n="tabMembers">成員管理</a></p>
 </main>
 
 <dialog id="dlg"><form id="mForm" method="dialog" novalidate>
@@ -248,7 +259,7 @@ const store = { get(k){ try { return localStorage.getItem(k); } catch(e) { retur
 // ================= 中英文 =================
 const I18N = {
   zh: {
-    title:'LKIC 查經小組', subtitle:'聚會日期・查經進度・服事分工，一頁看清楚', checking:'正在確認登入身分…', retry:'重試',
+    title:'LKIC 查經小組', verse:'你的話是我腳前的燈，是我路上的光。', verseRef:'— 詩篇 119:105（和合本）', checking:'正在確認登入身分…', retry:'重試',
     loginTitle:'歡迎來到 LKIC 查經小組', loginDesc:'請使用 Google 帳號登入。',
     loginBtn:'使用 Google 登入', loginShort:'Google 登入', loggingIn:'登入中…', logout:'登出', loginToReg:'用 Google 登入後報名', loginToTick:'登入後可勾選完成狀態',
     loginFirst:'請先用 Google 登入', adminOnly:'只有管理員可以新增或編輯聚會', pendingShort:'此帳號已停用，無法編輯', loggedInAgain:'已登入，請再按一次送出',
@@ -256,8 +267,8 @@ const I18N = {
     inapp:'你正在 LINE / Facebook 等 App 內建瀏覽器中，Google 不允許在此登入。請點右上角選單，選「用 Safari 或 Chrome 開啟」。',
     pendTitle:'帳號等待核准', pendDesc:'你可以瀏覽所有內容。要編輯或報名，請通知小組管理員核准你的帳號，核准後此頁會自動更新。',
     disabledTitle:'帳號已停用', disabledDesc:'此帳號目前無法使用，如有疑問請聯絡小組管理員。', signedInAs:'目前登入：{0}',
-    tabSchedule:'查經聚會', tabKids:'兒童服事', tabMembers:'成員管理',
-    scheduleH:'聚會時間表', addMeeting:'＋ 新增聚會', emptyAdmin:'還沒有聚會，按「新增聚會」開始安排。', emptyMember:'目前還沒有安排聚會。',
+    tabSchedule:'查經聚會', tabKids:'兒童服事', tabMembers:'成員管理', back:'← 返回',
+    scheduleH:'聚會時間表', addMeeting:'＋ 新增聚會', emptyAdmin:'還沒有聚會，按「新增聚會」開始安排。', emptyMember:'目前還沒有安排聚會。管理員新增後，不用登入也能在這裡查看。',
     next:'下一次聚會', leader:'帶領：', meal:'餐點服事', kidsServe:'兒童服事', regCount:'報名兒童', persons:'{0} 位',
     unclaimed:'尚待安排', edit:'編輯', kidsBtn:'兒童報名與預備',
     dlgAdd:'新增聚會', dlgEdit:'編輯聚會', fDate:'日期', fTime:'時間', fBook:'經文範圍', fBookPh:'例：約翰福音 1:1-18', fTopic:'查經主題',
@@ -288,7 +299,7 @@ const I18N = {
     aPopupBlocked:'瀏覽器封鎖了登入視窗，請允許彈出視窗後重試。', aGeneric:'登入失敗', aWebview:'此瀏覽器不支援 Google 登入，請改用 Safari 或 Chrome 開啟。'
   },
   en: {
-    title:'LKIC Bible Study Group', subtitle:'Meeting dates, study passages and serving roles in one place', checking:'Checking sign-in…', retry:'Try again',
+    title:'LKIC Bible Study Group', verse:'Thy word is a lamp unto my feet, and a light unto my path.', verseRef:'— Psalm 119:105 (KJV)', checking:'Checking sign-in…', retry:'Try again',
     loginTitle:'Welcome to LKIC Bible Study Group', loginDesc:'Sign in with your Google account.',
     loginBtn:'Sign in with Google', loginShort:'Sign in with Google', loggingIn:'Signing in…', logout:'Sign out', loginToReg:'Sign in with Google to sign up', loginToTick:'Sign in to tick items off',
     loginFirst:'Please sign in with Google first', adminOnly:'Only admins can add or edit meetings', pendingShort:'This account is disabled and can\'t edit', loggedInAgain:'Signed in. Tap submit again.',
@@ -296,8 +307,8 @@ const I18N = {
     inapp:'You are in an in-app browser (LINE, Facebook…), where Google blocks sign-in. Use the menu to open this page in Safari or Chrome.',
     pendTitle:'Waiting for approval', pendDesc:'You can browse everything. To edit or sign up, ask a group admin to approve your account; this page updates automatically once approved.',
     disabledTitle:'Account disabled', disabledDesc:'This account is currently disabled. Please contact a group admin.', signedInAs:'Signed in as {0}',
-    tabSchedule:'Bible study', tabKids:'Children', tabMembers:'Members',
-    scheduleH:'Meeting schedule', addMeeting:'+ Add meeting', emptyAdmin:'No meetings yet. Tap “Add meeting” to start.', emptyMember:'No meetings scheduled yet.',
+    tabSchedule:'Bible study', tabKids:'Children', tabMembers:'Members', back:'← Back',
+    scheduleH:'Meeting schedule', addMeeting:'+ Add meeting', emptyAdmin:'No meetings yet. Tap “Add meeting” to start.', emptyMember:'No meetings scheduled yet. Once an admin adds them, anyone can see them here without signing in.',
     next:'Next meeting', leader:'Led by ', meal:'Meals', kidsServe:'Children’s ministry', regCount:'Children signed up', persons:'{0}',
     unclaimed:'Not assigned', edit:'Edit', kidsBtn:'Children sign-up & prep',
     dlgAdd:'Add meeting', dlgEdit:'Edit meeting', fDate:'Date', fTime:'Time', fBook:'Passage', fBookPh:'e.g. John 1:1-18', fTopic:'Topic',
@@ -387,6 +398,7 @@ function route() {
   if (!['schedule', 'kids', 'members'].includes(v) || (v === 'members' && !isAdmin())) v = 'schedule';
   ['schedule', 'kids', 'members'].forEach(x => { $('#v-' + x).hidden = x !== v; });
   $$('nav a').forEach(a => a.dataset.v === v ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
+  $('#adminLink').hidden = !isAdmin() || v === 'members';
 }
 addEventListener('hashchange', route);
 
@@ -563,8 +575,6 @@ const people = a => Array.isArray(a) && a.length ? a.map(esc).join(lang === 'zh'
 function render() {
   if (!booted) return;
   $('#addM').hidden = !!me && approved() && !isAdmin();
-  $('#navMembers').hidden = !isAdmin();
-  $('#pendBadge').hidden = true;
   renderList(); renderKids(); if (isAdmin()) renderMembers();
   route();
 }
