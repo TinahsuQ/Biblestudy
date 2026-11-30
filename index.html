@@ -1,0 +1,836 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LKIC 查經小組</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://www.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@600;700&family=Noto+Sans+TC:wght@400;500;700&display=swap">
+<style>
+/* LKIC 查經小組 — 原有版面與藍白配色，加入 Firebase 登入、同步狀態與成員管理 */
+:root{color-scheme:light dark;--bg:#f3f6fa;--paper:#fff;--ink:#1a2230;--mute:#5f6b7a;--plum:#1f4f8f;--plum2:#e6eef8;--acc:#2468c9;--line:#dde4ec;--ok:#2468c9;--date:#1f4f8f;--errbg:#fdecea;--errink:#8a2418;--warnbg:#fff6dc}
+@media(prefers-color-scheme:dark){:root{--bg:#0f1318;--paper:#181e26;--ink:#e8edf3;--mute:#9aa6b4;--plum:#1a3354;--plum2:#22303f;--acc:#5d9bf0;--line:#2a3440;--ok:#5d9bf0;--date:#8fbaf3;--errbg:#3a1f1c;--errink:#ffb4a8;--warnbg:#3a3016}}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans TC",system-ui,-apple-system,sans-serif;overflow-x:hidden}
+h1,h2,h3{font-family:"Noto Serif TC",serif;line-height:1.15;text-wrap:balance;margin:0}
+header{background:var(--plum);color:#fff;padding:24px max(5vw,16px) 0}
+.hin,main{max-width:860px;margin:0 auto}
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
+header h1{font-size:clamp(30px,6vw,44px)}
+header p{margin:6px 0 14px;opacity:.85}
+.tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.chipbtn{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.3);min-height:40px;padding:0 14px}
+#userbox{display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.12);border-radius:12px;padding:6px 6px 6px 8px}
+#avatar{width:36px;height:36px;border-radius:50%;object-fit:cover;background:rgba(255,255,255,.2);flex:none}
+.uinfo{display:flex;flex-direction:column;line-height:1.25;font-size:14px;max-width:210px}
+.uinfo span{opacity:.8;font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sync{display:inline-block;font-size:13px;margin:0 0 12px;padding:3px 12px;border-radius:99px;background:rgba(255,255,255,.14)}
+.sync::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;background:#7ee2a8;vertical-align:1px}
+.sync.busy::before{background:#ffd166}.sync.off::before{background:#ff8a7a}
+nav{display:flex;gap:4px;flex-wrap:wrap}
+nav a{color:#fff;text-decoration:none;padding:12px 18px;border-radius:12px 12px 0 0;font-weight:500;opacity:.8}
+nav a[aria-current]{background:var(--bg);color:var(--ink);opacity:1}
+.badge{background:#e5484d;color:#fff;border-radius:99px;font-size:12px;padding:0 7px;margin-left:6px}
+main{padding:24px max(5vw,16px) 64px}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.bar h2{font-size:26px}
+.note{font-size:13px;color:var(--mute)}
+button,.btn{font:inherit;font-size:15px;min-height:44px;padding:0 18px;border-radius:10px;border:1px solid var(--line);background:var(--paper);color:var(--ink);cursor:pointer}
+button:disabled{opacity:.55;cursor:not-allowed}
+button.pri{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:700}
+button.ghost{border:0;background:none;color:var(--acc);padding:0 8px}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.card{display:grid;grid-template-columns:92px minmax(0,1fr);gap:18px;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:20px;margin-bottom:14px}
+.card.next{border:2px solid var(--acc)}
+.card.past{opacity:.6}
+.dt{text-align:center;font-family:"Noto Serif TC",serif}
+.dt .m{font-size:14px;color:var(--mute)}
+.dt .d{font-size:46px;line-height:1;font-weight:700;color:var(--date)}
+.dt .w{font-size:14px;white-space:nowrap}
+.tag{display:inline-block;font-size:13px;background:var(--acc);color:#fff;border-radius:99px;padding:1px 10px;margin-bottom:6px}
+.tag.alt{background:var(--plum)}
+.card h3{font-size:22px}
+.ref{color:var(--mute);margin:2px 0 10px}
+.roles{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px;margin:10px 0}
+.role{background:var(--plum2);border-radius:10px;padding:8px 12px}
+.role b{display:block;font-size:13px;color:var(--mute);font-weight:500}
+.empty{color:var(--acc)}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:20px;margin-bottom:16px}
+.panel h3{font-size:20px;margin-bottom:10px}
+.center{max-width:520px;margin:24px auto;text-align:center}
+.center h2{font-size:26px;margin-bottom:10px}
+.spin{width:36px;height:36px;border:4px solid var(--plum2);border-top-color:var(--acc);border-radius:50%;margin:8px auto 12px;animation:sp 1s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+.notice-err{background:var(--errbg);color:var(--errink);border-color:transparent}
+.errbox{margin-top:16px;padding:12px 14px;border-radius:12px;background:var(--errbg);color:var(--errink);text-align:left}
+.errbox p{margin:0 0 10px}
+.warn{background:var(--warnbg);border-radius:12px;padding:10px 12px;font-size:14px;text-align:left}
+form.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+label{display:block;font-size:14px;color:var(--mute)}
+input,select,textarea{display:block;width:100%;margin-top:4px;font:inherit;font-size:16px;padding:10px 12px;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+textarea{min-height:120px;font-size:14px}
+.full{grid-column:1/-1}
+.kids{list-style:none;margin:0;padding:0}
+.kids li{display:flex;align-items:center;gap:12px;padding:10px 0;border-top:1px solid var(--line)}
+.age{flex:none;width:52px;height:52px;border-radius:50%;background:var(--plum2);display:grid;place-items:center;font-weight:700;line-height:1.1;text-align:center;font-size:15px}
+.age small{display:block;font-size:11px;font-weight:400;color:var(--mute)}
+.kids .who{flex:1}
+.kids .who span{display:block;font-size:13px;color:var(--mute)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.chip{background:var(--plum2);border-radius:99px;padding:4px 12px;font-size:14px;white-space:nowrap}
+.chip.hot{background:var(--acc);color:#fff}
+.chk{list-style:none;padding:0;margin:0}
+.chk li{display:flex;align-items:center;gap:10px;border-top:1px solid var(--line);padding:6px 0}
+.chk input[type=checkbox]{width:24px;height:24px;min-height:0;flex:none;margin:0;accent-color:var(--ok)}
+.chk label{flex:1;color:var(--ink);font-size:16px;padding:8px 0;cursor:pointer}
+.chk li.done label{text-decoration:line-through;color:var(--mute)}
+.prog{height:8px;background:var(--plum2);border-radius:9px;overflow:hidden;margin:4px 0 12px}
+.prog i{display:block;height:100%;background:var(--ok);transition:width .3s}
+.addrow{display:flex;gap:8px;margin-top:10px}
+.addrow input{margin:0}.addrow button{flex:none;white-space:nowrap}
+.mem{list-style:none;padding:0;margin:0}
+.mem li{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:12px;align-items:center;border-top:1px solid var(--line);padding:12px 0}
+.mem img,.mem .ph{width:44px;height:44px;border-radius:50%;object-fit:cover;background:var(--plum2)}
+.mem .nm span{display:block;font-size:13px;color:var(--mute);overflow-wrap:anywhere}
+.mem .ctl{display:flex;gap:12px;flex-wrap:wrap;align-items:center;justify-content:flex-end}
+.mem .ctl label{display:flex;gap:6px;align-items:center;color:var(--ink);font-size:14px}
+.mem select{width:auto;margin:0}
+.mem input[type=checkbox]{width:22px;height:22px;min-height:0;margin:0;accent-color:var(--ok)}
+.pend{color:#c2410c;font-size:13px;font-weight:700}
+dialog{border:0;border-radius:18px;padding:22px;width:min(560px,94vw);background:var(--paper);color:var(--ink)}
+dialog::backdrop{background:rgba(10,16,24,.5)}
+dialog h3{font-size:22px;margin-bottom:12px}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:99px;font-size:14px;opacity:0;transition:opacity .3s;pointer-events:none;max-width:92vw;text-align:center;z-index:9}
+.toast.on{opacity:1}.toast.bad{background:#b42318;color:#fff}
+[hidden]{display:none!important}
+@media(max-width:600px){.card{grid-template-columns:64px minmax(0,1fr);gap:12px;padding:16px}.dt .d{font-size:36px}nav a{padding:10px 14px}.mem li{grid-template-columns:44px minmax(0,1fr)}.mem .ctl{grid-column:1/-1;justify-content:flex-start}.uinfo{max-width:150px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<header><div class="hin">
+  <div class="top">
+    <div>
+      <h1 data-i18n="title">LKIC 查經小組</h1>
+      <p data-i18n="subtitle">聚會日期・查經進度・服事分工，一頁看清楚</p>
+    </div>
+    <div class="tools">
+      <button class="chipbtn" id="lang" type="button">EN</button>
+      <button class="chipbtn" id="loginTop" type="button" hidden data-i18n="loginShort">登入</button>
+      <div id="userbox" hidden>
+        <img id="avatar" alt="" referrerpolicy="no-referrer">
+        <div class="uinfo"><b id="uname"></b><span id="uemail"></span></div>
+        <button class="chipbtn" id="logout" type="button" data-i18n="logout">登出</button>
+      </div>
+    </div>
+  </div>
+  <div class="sync" id="sync" role="status" hidden></div>
+  <nav id="nav" hidden>
+    <a href="#schedule" data-v="schedule" data-i18n="tabSchedule">查經聚會</a>
+    <a href="#kids" data-v="kids" data-i18n="tabKids">兒童服事</a>
+    <a href="#members" data-v="members" id="navMembers" hidden><span data-i18n="tabMembers">成員管理</span><span class="badge" id="pendBadge" hidden></span></a>
+  </nav>
+</div></header>
+
+<main>
+  <!-- 啟動中 -->
+  <section id="s-boot"><div class="panel center">
+    <div class="spin" id="bootSpin"></div>
+    <p data-i18n="checking">正在確認登入身分…</p>
+    <div class="errbox" id="bootErr" hidden><p id="bootMsg"></p><button class="pri" id="bootRetry" type="button" data-i18n="retry">重試</button></div>
+  </div></section>
+
+  <!-- 登入錯誤、等待核准等提示 -->
+  <div class="panel" id="notice" hidden>
+    <p id="noticeMsg" style="margin:0"></p>
+    <p class="warn" id="inapp" hidden data-i18n="inapp" style="margin:10px 0 0">你正在 LINE / Facebook 等 App 內建瀏覽器中，Google 不允許在此登入。請點右上角選單，選「用 Safari 或 Chrome 開啟」。</p>
+    <div class="acts" id="noticeActs" style="margin-top:10px" hidden><button class="pri" id="loginRetry" type="button" data-i18n="retry">重試</button></div>
+  </div>
+
+  <!-- 查經聚會 -->
+  <section id="v-schedule" hidden>
+    <div class="bar"><h2 data-i18n="scheduleH">聚會時間表</h2><button class="pri" id="addM" type="button" data-i18n="addMeeting">＋ 新增聚會</button></div>
+    <div id="list"></div>
+  </section>
+
+  <!-- 兒童服事 -->
+  <section id="v-kids" hidden>
+    <div class="bar"><h2 data-i18n="kidsH">兒童服事</h2>
+      <label style="min-width:220px"><span data-i18n="pickDate">選擇聚會日期</span><select id="pick"></select></label></div>
+    <div class="panel" id="kSum"></div>
+    <div class="panel">
+      <h3 data-i18n="regH">兒童報名</h3>
+      <form class="grid" id="kForm" novalidate>
+        <label><span data-i18n="fChild">孩子姓名</span><input name="name" required maxlength="30" autocomplete="off"></label>
+        <label><span data-i18n="fAge">年齡（歲）</span><input name="age" type="number" min="0" max="15" required inputmode="numeric"></label>
+        <label><span data-i18n="fParent">家長／聯絡人</span><input name="parent" maxlength="30" autocomplete="off"></label>
+        <label><span data-i18n="fNote">過敏或備註</span><input name="note" maxlength="100" data-i18n-ph="fNotePh" placeholder="例：對花生過敏" autocomplete="off"></label>
+        <div class="full acts"><button class="pri" type="submit" id="kSubmit" data-i18n="submitReg">送出報名</button><button type="button" id="kCancelEdit" hidden data-i18n="cancelEdit">取消修改</button></div>
+      </form>
+      <h3 id="kListH" style="margin-top:18px;font-size:17px"></h3>
+      <ul class="kids" id="kList"></ul>
+    </div>
+    <div class="panel">
+      <h3 data-i18n="prepH">服事者預備事項</h3>
+      <p class="note" id="pMeta" style="margin:0"></p>
+      <p class="note" id="pHint" style="margin:4px 0 0" hidden></p>
+      <div class="prog"><i id="pBar"></i></div>
+      <ul class="chk" id="pList"></ul>
+      <div id="pEmpty"></div>
+      <form class="addrow" id="pForm" hidden><input name="t" data-i18n-ph="prepAddPh" placeholder="新增預備事項…" maxlength="100" autocomplete="off"><button type="submit" data-i18n="add">加入</button></form>
+    </div>
+  </section>
+
+  <!-- 成員管理（管理員） -->
+  <section id="v-members" hidden>
+    <div class="bar"><h2 data-i18n="membersH">成員管理</h2></div>
+    <div class="panel">
+      <p class="note" style="margin-top:0" data-i18n="membersDesc">核准新成員、設定兒童服事者或管理員、停用帳號。你無法修改自己的權限。</p>
+      <ul class="mem" id="memList"></ul>
+    </div>
+    <div class="panel">
+      <h3 data-i18n="migH">資料匯入（舊版網頁）</h3>
+      <p class="note" style="margin-top:0" data-i18n="migDesc">把舊版網頁的資料匯入雲端。可以重複執行：已匯入的紀錄會略過，不會重複建立，也不會刪除任何資料。</p>
+      <div class="acts"><button type="button" id="migBuiltin" data-i18n="migBuiltin">匯入舊版網頁內建資料（範例）</button></div>
+      <label style="margin-top:14px"><span data-i18n="migPaste">或貼上舊版資料 JSON</span><textarea id="migText" spellcheck="false" data-i18n-ph="migPastePh" placeholder='{"meetings":[...],"kids":[...],"prep":{...}}'></textarea></label>
+      <div class="acts" style="margin-top:10px"><button class="pri" type="button" id="migRun" data-i18n="migRun">匯入貼上的資料</button></div>
+      <p class="note" id="migOut" role="status"></p>
+    </div>
+  </section>
+</main>
+
+<dialog id="dlg"><form id="mForm" method="dialog" novalidate>
+  <h3 id="dTitle"></h3>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px">
+    <label><span data-i18n="fDate">日期</span><input name="date" type="date" required></label>
+    <label><span data-i18n="fTime">時間</span><input name="time" type="time" value="19:30"></label>
+    <label class="full"><span data-i18n="fBook">經文範圍</span><input name="book" required data-i18n-ph="fBookPh" placeholder="例：約翰福音 1:1-18" maxlength="80"></label>
+    <label class="full"><span data-i18n="fTopic">查經主題</span><input name="topic" maxlength="80"></label>
+    <label><span data-i18n="fLeader">帶領查經</span><input name="leader" maxlength="40"></label>
+    <label><span data-i18n="fTag">特別標記</span><input name="tag" maxlength="20" data-i18n-ph="fTagPh" placeholder="例：聖誕聚會"></label>
+    <label class="full"><span data-i18n="fMeal">餐點服事（多人用頓號、分隔）</span><input name="meal" maxlength="200"></label>
+    <label class="full"><span data-i18n="fKid">兒童服事（多人用頓號、分隔）</span><input name="kid" maxlength="200"></label>
+  </div>
+  <div class="acts" style="margin-top:16px;justify-content:space-between">
+    <button type="button" class="ghost" id="dDel" data-i18n="delMeeting">刪除這次聚會</button>
+    <span class="acts"><button type="button" id="dCancel" data-i18n="cancel">取消</button><button class="pri" type="submit" data-i18n="save">儲存</button></span>
+  </div>
+</form></dialog>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<!-- 舊版網頁內建的資料（範例），只供管理員「資料匯入」使用，不會自動寫入資料庫 -->
+<script type="application/json" id="legacy">{"meetings":[{"id":"m1","date":"2026-12-04","time":"19:30","book":"約翰福音 1:1-18","topic":"道成了肉身","leader":"陳弟兄","tag":"","meal":["王姊妹","林家"],"kid":["張姊妹"]},{"id":"m2","date":"2026-12-11","time":"19:30","book":"約翰福音 1:19-51","topic":"施洗約翰的見證","leader":"李姊妹","tag":"","meal":["黃家"],"kid":["周弟兄","吳姊妹"]},{"id":"m3","date":"2026-12-18","time":"19:30","book":"路加福音 2:1-20","topic":"牧羊人的好消息","leader":"陳弟兄","tag":"聖誕聚會","meal":["全體小組・百樂餐"],"kid":["張姊妹","蔡姊妹"]},{"id":"m4","date":"2027-01-08","time":"19:30","book":"約翰福音 2:1-12","topic":"迦拿的婚筵","leader":"劉弟兄","tag":"","meal":[],"kid":[]}],"kids":[{"id":"k1","mid":"m1","name":"小恩","age":5,"parent":"王媽媽","note":""},{"id":"k2","mid":"m1","name":"約書亞","age":8,"parent":"林爸爸","note":"對花生過敏"},{"id":"k3","mid":"m1","name":"樂樂","age":3,"parent":"黃媽媽","note":""}],"prep":{}}</script>
+
+<script type="module">
+// ================= Firebase 設定 =================
+// Firebase 網頁 apiKey 是公開識別碼，不是密碼；真正的保護在 Firestore Security Rules。
+const firebaseConfig = {
+  apiKey: "AIzaSyBbBEe_EcbD_tBI7jE8JCdgG-_z4hP_DSc",
+  authDomain: "lkic-bible-study-group.firebaseapp.com",
+  projectId: "lkic-bible-study-group",
+  storageBucket: "lkic-bible-study-group.firebasestorage.app",
+  messagingSenderId: "920470595446",
+  appId: "1:920470595446:web:937adc0b76d573b100fc57",
+  measurementId: "G-XX6SJX4FZB"
+};
+const SDK = "https://www.gstatic.com/firebasejs/11.0.2/";
+
+// ================= 小工具 =================
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const safeUrl = u => (typeof u === 'string' && /^https:\/\//.test(u) && u.length <= 500) ? u : '';
+const split = s => s.split(/[、,，;；]/).map(x => x.trim()).filter(Boolean).slice(0, 20).map(x => x.slice(0, 40));
+const localDay = () => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
+const store = { get(k){ try { return localStorage.getItem(k); } catch(e) { return null; } }, set(k, v){ try { localStorage.setItem(k, v); } catch(e) {} } };
+
+// ================= 中英文 =================
+const I18N = {
+  zh: {
+    title:'LKIC 查經小組', subtitle:'聚會日期・查經進度・服事分工，一頁看清楚', checking:'正在確認登入身分…', retry:'重試',
+    loginTitle:'歡迎來到 LKIC 查經小組', loginDesc:'請使用 Google 帳號登入。新帳號需經管理員核准後才能查看及編輯內容。',
+    loginBtn:'使用 Google 登入', loginShort:'Google 登入', loggingIn:'登入中…', logout:'登出', loginToReg:'用 Google 登入後報名', loginToTick:'登入後可勾選完成狀態',
+    loginFirst:'請先用 Google 登入', adminOnly:'只有管理員可以新增或編輯聚會', pendingShort:'帳號等待管理員核准，核准後才能編輯', loggedInAgain:'已登入，請再按一次送出',
+    publicKids:'孩子的詳細資料只有報名家長、兒童服事者及管理員登入後看得到。',
+    inapp:'你正在 LINE / Facebook 等 App 內建瀏覽器中，Google 不允許在此登入。請點右上角選單，選「用 Safari 或 Chrome 開啟」。',
+    pendTitle:'帳號等待核准', pendDesc:'你可以瀏覽所有內容。要編輯或報名，請通知小組管理員核准你的帳號，核准後此頁會自動更新。',
+    disabledTitle:'帳號已停用', disabledDesc:'此帳號目前無法使用，如有疑問請聯絡小組管理員。', signedInAs:'目前登入：{0}',
+    tabSchedule:'查經聚會', tabKids:'兒童服事', tabMembers:'成員管理',
+    scheduleH:'聚會時間表', addMeeting:'＋ 新增聚會', emptyAdmin:'還沒有聚會，按「新增聚會」開始安排。', emptyMember:'目前還沒有安排聚會。',
+    next:'下一次聚會', leader:'帶領：', meal:'餐點服事', kidsServe:'兒童服事', regCount:'報名兒童', persons:'{0} 位',
+    unclaimed:'尚待安排', edit:'編輯', kidsBtn:'兒童報名與預備',
+    dlgAdd:'新增聚會', dlgEdit:'編輯聚會', fDate:'日期', fTime:'時間', fBook:'經文範圍', fBookPh:'例：約翰福音 1:1-18', fTopic:'查經主題',
+    fLeader:'帶領查經', fTag:'特別標記', fTagPh:'例：聖誕聚會', fMeal:'餐點服事（多人用頓號、分隔）', fKid:'兒童服事（多人用頓號、分隔）',
+    delMeeting:'刪除這次聚會', delConfirm:'再按一次確認刪除', cancel:'取消', save:'儲存',
+    kidsH:'兒童服事', pickDate:'選擇聚會日期', needMeeting:'目前沒有聚會可以報名。',
+    regH:'兒童報名', fChild:'孩子姓名', fAge:'年齡（歲）', fParent:'家長／聯絡人', fNote:'過敏或備註', fNotePh:'例：對花生過敏',
+    submitReg:'送出報名', updateReg:'更新報名', cancelEdit:'取消修改',
+    regList:'報名名單', myRegs:'我的報名', noRegs:'目前還沒有孩子報名。', noMyRegs:'你還沒有為這次聚會報名孩子。',
+    cancelReg:'取消報名', confirmQ:'確認？', totalKids:'共 {0} 位孩子', mineCount:'你為這次聚會報名了 {0} 位孩子',
+    privacy:'兒童資料只有報名家長、兒童服事者及管理員看得到。',
+    g1:'幼幼班 0–3歲', g2:'幼兒班 4–6歲', g3:'兒童班 7–12歲', g4:'少年 13歲以上', withNote:'有備註 {0} 位', servingThis:'本次兒童服事：',
+    parent:'家長：', prepH:'服事者預備事項', prepDone:'已完成 {0} / {1} 項', prepNone:'這次聚會還沒有預備事項。',
+    prepNoneMember:'管理員或兒童服事者尚未建立預備事項。', prepCreate:'建立預設預備事項', prepAddPh:'新增預備事項…', add:'加入', remove:'移除',
+    membersH:'成員管理', membersDesc:'核准新成員、設定兒童服事者或管理員、停用帳號。你無法修改自己的權限。',
+    rolePending:'未核准', roleMember:'一般成員', roleAdmin:'管理員', kidsServant:'兒童服事者', active:'啟用', you:'（你）', waiting:'等待核准', noUsers:'沒有成員資料。',
+    migH:'資料匯入（舊版網頁）', migDesc:'把舊版網頁的資料匯入雲端。可以重複執行：已匯入的紀錄會略過，不會重複建立，也不會刪除任何資料。',
+    migBuiltin:'匯入舊版網頁內建資料（範例）', migPaste:'或貼上舊版資料 JSON', migPastePh:'{"meetings":[...],"kids":[...],"prep":{...}}', migRun:'匯入貼上的資料',
+    migBusy:'匯入中…', migResult:'完成：新增 {0} 筆，已存在而略過 {1} 筆。', migBad:'資料格式不正確，請貼上舊版網頁的 JSON。', migAgain:'再按一次確認匯入',
+    syncOk:'已同步', syncSaving:'儲存中…', syncOffline:'離線中，變更會在連線後自動同步',
+    saving:'儲存中…', saved:'已儲存', mAdded:'已新增聚會', mUpdated:'聚會已更新', mDeleted:'已刪除聚會',
+    regOk:'{0} 報名成功', regUpdated:'報名已更新', regCanceled:'已取消報名', taskAdded:'已加入預備事項', taskRemoved:'已移除項目', roleSaved:'權限已更新',
+    needBook:'請填寫日期與經文範圍', badAge:'請填寫孩子姓名與 0–15 歲的年齡',
+    errPerm:'沒有權限執行這個動作', errNet:'網路連線不穩，請稍後再試', errGeneric:'發生錯誤', errTimeout:'確認登入身分逾時，請檢查網路後重試。',
+    errSdk:'無法載入 Firebase，請檢查網路連線後重試。', errProfile:'無法讀取成員資料。請確認 Firestore 已建立並已發布安全規則。', errLoad:'無法讀取聚會資料。請確認 Firestore 已建立並已發布最新的安全規則。',
+    aUnauthorized:'此網址尚未加入 Firebase 的授權網域（Authentication → Settings → Authorized domains）。',
+    aNotAllowed:'Firebase 尚未啟用 Google 登入（Authentication → Sign-in method）。', aNetwork:'網路連線失敗，請確認網路後重試。',
+    aPopupBlocked:'瀏覽器封鎖了登入視窗，請允許彈出視窗後重試。', aGeneric:'登入失敗', aWebview:'此瀏覽器不支援 Google 登入，請改用 Safari 或 Chrome 開啟。'
+  },
+  en: {
+    title:'LKIC Bible Study Group', subtitle:'Meeting dates, study passages and serving roles in one place', checking:'Checking sign-in…', retry:'Try again',
+    loginTitle:'Welcome to LKIC Bible Study Group', loginDesc:'Sign in with your Google account. New accounts need an admin’s approval before they can view or edit.',
+    loginBtn:'Sign in with Google', loginShort:'Sign in with Google', loggingIn:'Signing in…', logout:'Sign out', loginToReg:'Sign in with Google to sign up', loginToTick:'Sign in to tick items off',
+    loginFirst:'Please sign in with Google first', adminOnly:'Only admins can add or edit meetings', pendingShort:'Your account is waiting for approval before you can edit', loggedInAgain:'Signed in. Tap submit again.',
+    publicKids:'Children’s details are visible only to their parent, children’s ministry servers and admins after signing in.',
+    inapp:'You are in an in-app browser (LINE, Facebook…), where Google blocks sign-in. Use the menu to open this page in Safari or Chrome.',
+    pendTitle:'Waiting for approval', pendDesc:'You can browse everything. To edit or sign up, ask a group admin to approve your account; this page updates automatically once approved.',
+    disabledTitle:'Account disabled', disabledDesc:'This account is currently disabled. Please contact a group admin.', signedInAs:'Signed in as {0}',
+    tabSchedule:'Bible study', tabKids:'Children', tabMembers:'Members',
+    scheduleH:'Meeting schedule', addMeeting:'+ Add meeting', emptyAdmin:'No meetings yet. Tap “Add meeting” to start.', emptyMember:'No meetings scheduled yet.',
+    next:'Next meeting', leader:'Led by ', meal:'Meals', kidsServe:'Children’s ministry', regCount:'Children signed up', persons:'{0}',
+    unclaimed:'Not assigned', edit:'Edit', kidsBtn:'Children sign-up & prep',
+    dlgAdd:'Add meeting', dlgEdit:'Edit meeting', fDate:'Date', fTime:'Time', fBook:'Passage', fBookPh:'e.g. John 1:1-18', fTopic:'Topic',
+    fLeader:'Study leader', fTag:'Label', fTagPh:'e.g. Christmas', fMeal:'Meals (separate names with commas)', fKid:'Children’s ministry (separate with commas)',
+    delMeeting:'Delete this meeting', delConfirm:'Tap again to delete', cancel:'Cancel', save:'Save',
+    kidsH:'Children’s ministry', pickDate:'Choose a meeting', needMeeting:'There are no meetings to sign up for yet.',
+    regH:'Children sign-up', fChild:'Child’s name', fAge:'Age', fParent:'Parent / contact', fNote:'Allergies or notes', fNotePh:'e.g. peanut allergy',
+    submitReg:'Sign up', updateReg:'Update', cancelEdit:'Cancel editing',
+    regList:'Sign-up list', myRegs:'My sign-ups', noRegs:'No children signed up yet.', noMyRegs:'You haven’t signed up any children for this meeting.',
+    cancelReg:'Cancel sign-up', confirmQ:'Sure?', totalKids:'{0} children', mineCount:'You signed up {0} child(ren) for this meeting',
+    privacy:'Children’s details are visible only to their parent, children’s ministry servers and admins.',
+    g1:'Toddlers 0–3', g2:'Preschool 4–6', g3:'Kids 7–12', g4:'Teens 13+', withNote:'{0} with notes', servingThis:'Serving this time: ',
+    parent:'Parent: ', prepH:'Server preparation', prepDone:'{0} of {1} done', prepNone:'No preparation items for this meeting yet.',
+    prepNoneMember:'An admin or children’s server hasn’t added preparation items yet.', prepCreate:'Add default items', prepAddPh:'Add an item…', add:'Add', remove:'Remove',
+    membersH:'Members', membersDesc:'Approve new members, assign children’s servers or admins, or disable accounts. You can’t change your own access.',
+    rolePending:'Not approved', roleMember:'Member', roleAdmin:'Admin', kidsServant:'Children’s server', active:'Active', you:' (you)', waiting:'Waiting', noUsers:'No members yet.',
+    migH:'Import (old page)', migDesc:'Copy data from the old page into the cloud. Safe to run again: existing records are skipped, nothing is duplicated or deleted.',
+    migBuiltin:'Import the old page’s built-in data (samples)', migPaste:'Or paste the old page’s JSON', migPastePh:'{"meetings":[...],"kids":[...],"prep":{...}}', migRun:'Import pasted data',
+    migBusy:'Importing…', migResult:'Done: {0} added, {1} already existed and were skipped.', migBad:'That doesn’t look like data from the old page.', migAgain:'Tap again to import',
+    syncOk:'Synced', syncSaving:'Saving…', syncOffline:'Offline — changes will sync when you reconnect',
+    saving:'Saving…', saved:'Saved', mAdded:'Meeting added', mUpdated:'Meeting updated', mDeleted:'Meeting deleted',
+    regOk:'{0} is signed up', regUpdated:'Sign-up updated', regCanceled:'Sign-up cancelled', taskAdded:'Item added', taskRemoved:'Item removed', roleSaved:'Access updated',
+    needBook:'Please enter a date and a passage', badAge:'Please enter the child’s name and an age from 0 to 15',
+    errPerm:'You don’t have permission to do that', errNet:'Connection problem, please try again', errGeneric:'Something went wrong', errTimeout:'Sign-in check timed out. Check your connection and try again.',
+    errSdk:'Couldn’t load Firebase. Check your connection and try again.', errProfile:'Couldn’t read your member record. Make sure Firestore is created and the security rules are published.', errLoad:'Couldn’t load meetings. Make sure Firestore is created and the latest security rules are published.',
+    aUnauthorized:'This address isn’t in Firebase’s authorized domains (Authentication → Settings → Authorized domains).',
+    aNotAllowed:'Google sign-in isn’t enabled in Firebase (Authentication → Sign-in method).', aNetwork:'Network error. Check your connection and try again.',
+    aPopupBlocked:'The sign-in window was blocked. Allow pop-ups and try again.', aGeneric:'Sign-in failed', aWebview:'This browser can’t sign in with Google. Open the page in Safari or Chrome.'
+  }
+};
+const DEFAULT_TASKS = {
+  zh: ['確認報名人數與年齡分組', '當日兒童活動', '美勞材料：彩色筆、膠水、色紙', '點心與飲水（留意過敏備註）', '簽到表與接送家長名單', '急救箱與家長緊急聯絡電話', '聚會後場地整理與物品歸位'],
+  en: ['Confirm head count and age groups', 'Children’s activity for the day', 'Craft supplies: markers, glue, paper', 'Snacks and water (check allergy notes)', 'Sign-in sheet and pick-up list', 'First-aid kit and parent contacts', 'Tidy up the room afterwards']
+};
+let lang = store.get('lkic-lang') || 'zh';
+const t = (k, ...a) => { let s = I18N[lang][k] ?? I18N.zh[k] ?? k; a.forEach((v, i) => { s = s.replace('{' + i + '}', v); }); return s; };
+
+// ================= 狀態 =================
+let F = null, auth = null, db = null, provider = null;
+let me = null, profile = null, unsubProfile = null, unsubs = [], loginErr = null, booted = false;
+let meetings = [], regs = [], tasks = [], users = [];
+let editingM = null, editingR = null, writes = 0;
+
+const approved = () => !!profile && profile.active === true && (profile.role === 'member' || profile.role === 'admin');
+const isAdmin = () => approved() && profile.role === 'admin';
+const isKidsSv = () => approved() && profile.kidsServant === true;
+const canSeeKids = () => isAdmin() || isKidsSv();
+const stampNew = () => ({ createdBy: me.uid, createdAt: F.serverTimestamp(), updatedBy: me.uid, updatedAt: F.serverTimestamp() });
+const stampUpd = () => ({ updatedBy: me.uid, updatedAt: F.serverTimestamp() });
+
+// ================= 提示與同步狀態 =================
+function toast(msg, bad) { const e = $('#toast'); e.textContent = msg; e.classList.toggle('bad', !!bad); e.classList.add('on'); clearTimeout(e._t); e._t = setTimeout(() => e.classList.remove('on'), bad ? 4200 : 2200); }
+function errMsg(e) {
+  const c = (e && e.code) || '';
+  if (c === 'permission-denied' || c === 'firestore/permission-denied') return t('errPerm');
+  if (c === 'unavailable' || c === 'deadline-exceeded') return t('errNet');
+  return t('errGeneric') + (c ? ' (' + c + ')' : '');
+}
+function setSync() {
+  const s = $('#sync');
+  if (!booted) { s.hidden = true; return; }
+  s.hidden = false;
+  const [k, cls] = !navigator.onLine ? ['syncOffline', 'off'] : writes > 0 ? ['syncSaving', 'busy'] : ['syncOk', ''];
+  s.className = 'sync ' + cls; s.textContent = t(k);
+}
+addEventListener('online', setSync); addEventListener('offline', setSync);
+// 寫入不阻塞畫面：Firestore 先在本機更新，連線後再同步到雲端
+function write(p, okMsg) {
+  writes++; setSync(); if (navigator.onLine) toast(t('saving'));
+  return p.then(() => { toast(okMsg || t('saved')); return true; })
+          .catch(e => { console.error(e); toast(errMsg(e), true); return false; })
+          .finally(() => { writes--; setSync(); });
+}
+
+// ================= 畫面切換 =================
+function gate(name) {
+  $('#s-boot').hidden = name !== 'boot';
+  const app = name === 'app';
+  $('#nav').hidden = !app;
+  if (app) route(); else ['schedule', 'kids', 'members'].forEach(v => { $('#v-' + v).hidden = true; });
+  setSync();
+}
+function route() {
+  if (!booted) return;
+  let v = (location.hash || '#schedule').slice(1);
+  if (!['schedule', 'kids', 'members'].includes(v) || (v === 'members' && !isAdmin())) v = 'schedule';
+  ['schedule', 'kids', 'members'].forEach(x => { $('#v-' + x).hidden = x !== v; });
+  $$('nav a').forEach(a => a.dataset.v === v ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
+}
+addEventListener('hashchange', route);
+
+function applyI18n() {
+  document.documentElement.lang = lang === 'zh' ? 'zh-Hant' : 'en';
+  document.title = t('title');
+  $$('[data-i18n]').forEach(e => { e.textContent = t(e.dataset.i18n); });
+  $$('[data-i18n-ph]').forEach(e => { e.placeholder = t(e.dataset.i18nPh); });
+  $('#lang').textContent = lang === 'zh' ? 'EN' : '中文';
+  if (auth) auth.languageCode = lang === 'zh' ? 'zh-TW' : 'en';
+  $('#kSubmit').textContent = t(editingR ? 'updateReg' : 'submitReg');
+  renderUser(); renderNotice(); setSync(); render();
+}
+$('#lang').onclick = () => { lang = lang === 'zh' ? 'en' : 'zh'; store.set('lkic-lang', lang); applyI18n(); };
+
+// ================= 啟動與登入 =================
+const inApp = /Line\/|FBAN|FBAV|FB_IAB|Instagram|MicroMessenger|; wv\)/i.test(navigator.userAgent);
+let bootTimer = setTimeout(() => bootFail(t('errTimeout')), 15000);
+function bootFail(msg) { clearTimeout(bootTimer); gate('boot'); $('#bootSpin').hidden = true; $('#bootErr').hidden = false; $('#bootMsg').textContent = msg; }
+$('#bootRetry').onclick = () => location.reload();
+
+function authMsg(e) {
+  const c = (e && e.code) || '';
+  const m = { 'auth/unauthorized-domain': 'aUnauthorized', 'auth/operation-not-allowed': 'aNotAllowed', 'auth/network-request-failed': 'aNetwork',
+              'auth/popup-blocked': 'aPopupBlocked', 'auth/web-storage-unsupported': 'aWebview', 'auth/operation-not-supported-in-this-environment': 'aWebview' }[c];
+  return m ? t(m) : t('aGeneric') + (c ? ' (' + c + ')' : (e && e.message ? ': ' + e.message : ''));
+}
+function showLoginErr(e) { loginErr = e; setLoginBusy(false); renderNotice(); scrollTo(0, 0); }
+function setLoginBusy(b) { const x = $('#loginTop'); x.disabled = b; x.textContent = t(b ? 'loggingIn' : 'loginShort'); }
+
+async function login() {
+  if (!auth) return;
+  loginErr = null; renderNotice(); setLoginBusy(true);
+  try {
+    // 彈出視窗在 iOS Safari、Android Chrome 與電腦瀏覽器上都可用，且不受跨網域儲存限制影響
+    await F.signInWithPopup(auth, provider);
+  } catch (e) {
+    if (e.code === 'auth/popup-closed-by-user' || e.code === 'auth/cancelled-popup-request') { setLoginBusy(false); return; }
+    if (e.code === 'auth/popup-blocked') {
+      // 彈出視窗被封鎖時改用整頁轉址
+      try { await F.signInWithRedirect(auth, provider); return; } catch (e2) { showLoginErr(e2); return; }
+    }
+    showLoginErr(e);
+  }
+}
+$('#loginTop').onclick = () => { if (inApp) { showInApp(); return; } login(); };
+$('#loginRetry').onclick = login;
+function showInApp() { $('#inapp').hidden = false; renderNotice(); scrollTo(0, 0); }
+// 需要編輯時才登入：未登入→跳出 Google 登入；已登入但未核准→提示
+function requireEditor() {
+  if (!me) { if (inApp) { showInApp(); return false; } login(); return false; }
+  if (!approved()) { toast(t('pendingShort'), true); return false; }
+  return true;
+}
+$('#logout').onclick = async () => { try { await F.signOut(auth); } catch (e) { toast(errMsg(e), true); } };
+
+async function boot() {
+  try {
+    const [A, Au, Fs] = await Promise.all([import(SDK + 'firebase-app.js'), import(SDK + 'firebase-auth.js'), import(SDK + 'firebase-firestore.js')]);
+    F = { ...Au, ...Fs };
+    const app = A.initializeApp(firebaseConfig);
+    try {
+      auth = Au.initializeAuth(app, { persistence: [Au.indexedDBLocalPersistence, Au.browserLocalPersistence], popupRedirectResolver: Au.browserPopupRedirectResolver });
+    } catch (e) { auth = Au.getAuth(app); }
+    auth.languageCode = lang === 'zh' ? 'zh-TW' : 'en';
+    provider = new Au.GoogleAuthProvider();
+    provider.setCustomParameters({ prompt: 'select_account' });
+    try {
+      db = Fs.initializeFirestore(app, { localCache: Fs.persistentLocalCache({ tabManager: Fs.persistentMultipleTabManager() }) });
+    } catch (e) { db = Fs.getFirestore(app); }
+    startPublic();
+    Au.getRedirectResult(auth).catch(showLoginErr);
+    Au.onAuthStateChanged(auth, u => onUser(u), e => showLoginErr(e));
+  } catch (e) {
+    console.error(e); bootFail(t('errSdk'));
+  }
+}
+
+function renderUser() {
+  $('#userbox').hidden = !me; $('#loginTop').hidden = !!me;
+  if (!me) return;
+  const p = safeUrl(me.photoURL);
+  $('#avatar').hidden = !p; if (p) $('#avatar').src = p;
+  $('#uname').textContent = me.displayName || me.email || '';
+  $('#uemail').textContent = me.email || '';
+}
+function renderNotice() {
+  const n = $('#notice'), msg = $('#noticeMsg');
+  n.classList.remove('notice-err'); $('#noticeActs').hidden = true; msg.textContent = '';
+  if (loginErr) { n.hidden = false; n.classList.add('notice-err'); msg.textContent = authMsg(loginErr); $('#noticeActs').hidden = false; return; }
+  if (me && profile && !approved()) {
+    const off = profile.active === false;
+    n.hidden = false;
+    const b = document.createElement('b'); b.textContent = t(off ? 'disabledTitle' : 'pendTitle');
+    msg.append(b, document.createElement('br'), t(off ? 'disabledDesc' : 'pendDesc'), document.createElement('br'), t('signedInAs', me.email || ''));
+    return;
+  }
+  n.hidden = $('#inapp').hidden;
+}
+
+async function onUser(u) {
+  stopPrivate();
+  if (unsubProfile) { unsubProfile(); unsubProfile = null; }
+  me = u; profile = null; renderUser(); setLoginBusy(false);
+  if (u) loginErr = null;
+  renderNotice(); render();
+  if (!u) return;
+  try { await ensureProfile(u); }
+  catch (e) { console.error(e); toast(t('errProfile') + ' (' + (e.code || e.message) + ')', true); return; }
+  unsubProfile = F.onSnapshot(F.doc(db, 'users', u.uid), s => {
+    const prev = profile;
+    profile = s.exists() ? s.data() : null;
+    const roleChanged = !prev || !profile || prev.role !== profile.role || prev.active !== profile.active || prev.kidsServant !== profile.kidsServant;
+    if (roleChanged) onRole(); else render();
+  }, e => { console.error(e); toast(t('errProfile') + ' (' + e.code + ')', true); });
+}
+
+async function ensureProfile(u) {
+  const ref = F.doc(db, 'users', u.uid);
+  const base = { displayName: (u.displayName || '').slice(0, 80), photoURL: safeUrl(u.photoURL), email: u.email || '' };
+  const s = await F.getDoc(ref);
+  if (!s.exists()) {
+    // 首次登入：只能建立「未核准」的帳號，權限由管理員在後台設定
+    await F.setDoc(ref, { uid: u.uid, ...base, role: 'pending', active: true, kidsServant: false, lang,
+      createdBy: u.uid, createdAt: F.serverTimestamp(), updatedBy: u.uid, updatedAt: F.serverTimestamp() });
+  } else {
+    const d = s.data();
+    if (d.displayName !== base.displayName || d.photoURL !== base.photoURL || d.email !== base.email) {
+      F.updateDoc(ref, { ...base, updatedBy: u.uid, updatedAt: F.serverTimestamp() }).catch(e => console.warn(e));
+    }
+  }
+}
+
+function onRole() {
+  stopPrivate(); renderNotice();
+  if (approved()) startPrivate();
+  render();
+}
+
+// ================= 即時資料 =================
+function listen(q, set, name, bucket) {
+  (bucket || unsubs).push(F.onSnapshot(q, s => { set(s.docs.map(d => ({ id: d.id, ...d.data() }))); render(); },
+    e => { console.error(name, e); toast(errMsg(e), true); }));
+}
+// 公開資料：不用登入就看得到聚會安排與預備事項
+function startPublic() {
+  F.onSnapshot(F.query(F.collection(db, 'meetings'), F.orderBy('date')), s => {
+    meetings = s.docs.map(d => ({ id: d.id, ...d.data() }));
+    if (!booted) { booted = true; clearTimeout(bootTimer); gate('app'); }
+    render();
+  }, e => { console.error('meetings', e); bootFail(t('errLoad') + ' (' + e.code + ')'); });
+  listen(F.collection(db, 'serviceTasks'), v => { tasks = v; }, 'serviceTasks', []);
+}
+// 私人資料：一般成員只讀得到自己的報名；兒童服事者與管理員讀全部（後端規則同樣限制）
+function startPrivate() {
+  const rq = canSeeKids() ? F.collection(db, 'childrenRegistrations')
+                          : F.query(F.collection(db, 'childrenRegistrations'), F.where('ownerUid', '==', me.uid));
+  listen(rq, v => { regs = v; }, 'childrenRegistrations');
+  if (isAdmin()) listen(F.collection(db, 'users'), v => { users = v; }, 'users');
+}
+function stopPrivate() { unsubs.forEach(u => u()); unsubs = []; regs = []; users = []; }
+
+// ================= 畫面繪製 =================
+const sorted = () => [...meetings].sort((a, b) => ((a.date || '') + (a.time || '')).localeCompare((b.date || '') + (b.time || '')));
+const nextM = () => { const td = localDay(); return sorted().find(m => m.date >= td); };
+function fmt(ds) {
+  const x = new Date(ds + 'T00:00:00');
+  if (isNaN(x)) return { y: '', m: '', d: '?', w: '' };
+  return { y: x.getFullYear(), m: lang === 'zh' ? (x.getMonth() + 1) + '月' : x.toLocaleDateString('en-US', { month: 'short' }),
+           d: x.getDate(), w: x.toLocaleDateString(lang === 'zh' ? 'zh-TW' : 'en-US', { weekday: 'short' }) };
+}
+const people = a => Array.isArray(a) && a.length ? a.map(esc).join(lang === 'zh' ? '、' : ', ') : '<span class="empty">' + esc(t('unclaimed')) + '</span>';
+
+function render() {
+  if (!booted) return;
+  $('#addM').hidden = !!me && approved() && !isAdmin();
+  $('#navMembers').hidden = !isAdmin();
+  const pc = users.filter(u => u.role === 'pending' && u.active !== false).length;
+  $('#pendBadge').hidden = !(isAdmin() && pc); $('#pendBadge').textContent = pc;
+  renderList(); renderKids(); if (isAdmin()) renderMembers();
+  route();
+}
+
+function renderList() {
+  const n = nextM(), td = localDay(), list = sorted();
+  if (!list.length) { $('#list').innerHTML = '<p>' + esc(t(isAdmin() ? 'emptyAdmin' : 'emptyMember')) + '</p>'; return; }
+  $('#list').innerHTML = list.map(m => {
+    const f = fmt(m.date), isNext = n && n.id === m.id;
+    const cls = m.date < td ? 'past' : (isNext ? 'next' : '');
+    const kc = canSeeKids() ? regs.filter(r => r.meetingId === m.id).length : (m.kidsCount || 0);
+    return `<article class="card ${cls}"><div class="dt"><div class="m">${esc(f.y)}<br>${esc(f.m)}</div><div class="d">${esc(f.d)}</div><div class="w">${esc(f.w)} ${esc(m.time)}</div></div>
+    <div>${isNext ? `<span class="tag">${esc(t('next'))}</span> ` : ''}${m.tag ? `<span class="tag alt">${esc(m.tag)}</span>` : ''}
+    <h3>${esc(m.topic || m.book)}</h3><p class="ref">${esc(m.book)}${m.leader ? '・' + esc(t('leader')) + esc(m.leader) : ''}</p>
+    <div class="roles"><div class="role"><b>${esc(t('meal'))}</b>${people(m.meal)}</div><div class="role"><b>${esc(t('kidsServe'))}</b>${people(m.kid)}</div>
+    <div class="role"><b>${esc(t('regCount'))}</b>${esc(t('persons', kc))}</div></div>
+    <div class="acts">${isAdmin() || !me ? `<button type="button" data-edit="${esc(m.id)}">${esc(t('edit'))}</button>` : ''}<button type="button" data-kids="${esc(m.id)}">${esc(t('kidsBtn'))}</button></div></div></article>`;
+  }).join('');
+}
+
+function pickedId() { return $('#pick').value; }
+function renderKids() {
+  const sel = $('#pick');
+  const cur = sel.value || sessionGet('lkic-pick') || (nextM() || sorted()[0] || {}).id;
+  sel.innerHTML = sorted().map(m => { const f = fmt(m.date); return `<option value="${esc(m.id)}">${esc(f.m)}${esc(f.d)}${lang === 'zh' ? '日' : ''} (${esc(f.w)}) ${esc(m.topic || m.book)}</option>`; }).join('');
+  if (cur && meetings.some(m => m.id === cur)) sel.value = cur;
+  const m = meetings.find(x => x.id === sel.value);
+  const formEls = $$('#kForm input, #kForm button');
+  if (!m) {
+    $('#kSum').innerHTML = '<p style="margin:0">' + esc(t('needMeeting')) + '</p>';
+    $('#kList').innerHTML = ''; $('#kListH').textContent = ''; $('#pList').innerHTML = ''; $('#pEmpty').innerHTML = ''; $('#pMeta').textContent = '';
+    $('#pBar').style.width = '0'; $('#pForm').hidden = true; formEls.forEach(e => { e.disabled = true; }); return;
+  }
+  formEls.forEach(e => { e.disabled = false; });
+  const ks = regs.filter(r => r.meetingId === m.id).sort((a, b) => a.age - b.age || String(a.childName).localeCompare(String(b.childName)));
+  if (canSeeKids()) {
+    const g = [['g1', 0, 3], ['g2', 4, 6], ['g3', 7, 12], ['g4', 13, 99]].map(([l, a, b]) => [t(l), ks.filter(k => k.age >= a && k.age <= b).length]).filter(x => x[1]);
+    const al = ks.filter(k => k.note).length;
+    $('#kSum').innerHTML = `<h3>${esc(m.book)}　${esc(t('totalKids', ks.length))}</h3><div class="chips">${g.map(([l, c]) => `<span class="chip">${esc(l)}：${c}</span>`).join('')}${al ? `<span class="chip hot">${esc(t('withNote', al))}</span>` : ''}</div><p style="margin:0">${esc(t('servingThis'))}${people(m.kid)}</p>`;
+  } else if (!approved()) {
+    $('#kSum').innerHTML = `<h3>${esc(m.book)}　${esc(t('totalKids', m.kidsCount || 0))}</h3><p style="margin:4px 0 0">${esc(t('servingThis'))}${people(m.kid)}</p><p class="note" style="margin:8px 0 0">${esc(t('publicKids'))}</p>`;
+  } else {
+    $('#kSum').innerHTML = `<h3>${esc(m.book)}　${esc(t('totalKids', m.kidsCount || 0))}</h3><p style="margin:6px 0 0">${esc(t('mineCount', ks.length))}</p><p style="margin:4px 0 0">${esc(t('servingThis'))}${people(m.kid)}</p><p class="note" style="margin:8px 0 0">${esc(t('privacy'))}</p>`;
+  }
+  $('#kListH').textContent = approved() ? t(canSeeKids() ? 'regList' : 'myRegs') : '';
+  if (!editingR) $('#kSubmit').textContent = t(approved() ? 'submitReg' : 'loginToReg');
+  $('#kList').innerHTML = ks.map(k => {
+    const mine = !!me && k.ownerUid === me.uid, can = mine || isAdmin();
+    return `<li><div class="age">${esc(k.age)}<small>${lang === 'zh' ? '歲' : 'yrs'}</small></div><div class="who"><b>${esc(k.childName)}</b><span>${k.parentName ? esc(t('parent')) + esc(k.parentName) : ''}${k.note ? '　⚠ ' + esc(k.note) : ''}</span></div>
+      ${can ? `<button type="button" class="ghost" data-editr="${esc(k.id)}">${esc(t('edit'))}</button><button type="button" class="ghost" data-delr="${esc(k.id)}">${esc(t('cancelReg'))}</button>` : ''}</li>`;
+  }).join('') || (approved() ? `<li class="note">${esc(t(canSeeKids() ? 'noRegs' : 'noMyRegs'))}</li>` : '');
+
+  const ts = tasks.filter(x => x.meetingId === m.id).sort((a, b) => (a.order || 0) - (b.order || 0));
+  const dn = ts.filter(x => x.done).length, mgr = canSeeKids();
+  $('#pMeta').textContent = ts.length ? t('prepDone', dn, ts.length) : '';
+  $('#pBar').style.width = (ts.length ? dn / ts.length * 100 : 0) + '%';
+  $('#pList').innerHTML = ts.map(x => `<li class="${x.done ? 'done' : ''}"><input type="checkbox" id="c-${esc(x.id)}" data-chk="${esc(x.id)}" ${x.done ? 'checked' : ''}><label for="c-${esc(x.id)}">${esc(x.text)}</label>${mgr ? `<button type="button" class="ghost" data-delp="${esc(x.id)}">${esc(t('remove'))}</button>` : ''}</li>`).join('');
+  $('#pEmpty').innerHTML = ts.length ? '' : `<p class="note">${esc(t(mgr ? 'prepNone' : 'prepNoneMember'))}</p>${mgr ? `<button type="button" id="pDefaults">${esc(t('prepCreate'))}</button>` : ''}`;
+  $('#pForm').hidden = !mgr;
+  $('#pHint').hidden = approved() || !ts.length; $('#pHint').textContent = t('loginToTick');
+}
+function sessionGet(k) { try { return sessionStorage.getItem(k); } catch (e) { return null; } }
+function sessionSet(k, v) { try { sessionStorage.setItem(k, v); } catch (e) {} }
+
+function renderMembers() {
+  const order = { pending: 0, member: 1, admin: 2 };
+  const list = [...users].sort((a, b) => (order[a.role] ?? 3) - (order[b.role] ?? 3) || String(a.displayName || a.email).localeCompare(String(b.displayName || b.email)));
+  if (!list.length) { $('#memList').innerHTML = `<li class="note">${esc(t('noUsers'))}</li>`; return; }
+  $('#memList').innerHTML = list.map(u => {
+    const self = u.id === me.uid, dis = self ? 'disabled' : '', p = safeUrl(u.photoURL);
+    return `<li><span>${p ? `<img src="${esc(p)}" alt="" referrerpolicy="no-referrer">` : '<span class="ph" style="display:block"></span>'}</span>
+      <div class="nm"><b>${esc(u.displayName || u.email)}${self ? esc(t('you')) : ''}</b>${u.role === 'pending' && u.active !== false ? ` <span class="pend">${esc(t('waiting'))}</span>` : ''}<span>${esc(u.email)}</span></div>
+      <div class="ctl">
+        <select data-uid="${esc(u.id)}" data-f="role" aria-label="role" ${dis}>${['pending', 'member', 'admin'].map(r => `<option value="${r}" ${u.role === r ? 'selected' : ''}>${esc(t('role' + r[0].toUpperCase() + r.slice(1)))}</option>`).join('')}</select>
+        <label><input type="checkbox" data-uid="${esc(u.id)}" data-f="kidsServant" ${u.kidsServant ? 'checked' : ''} ${dis}>${esc(t('kidsServant'))}</label>
+        <label><input type="checkbox" data-uid="${esc(u.id)}" data-f="active" ${u.active !== false ? 'checked' : ''} ${dis}>${esc(t('active'))}</label>
+      </div></li>`;
+  }).join('');
+}
+
+// ================= 聚會編輯（管理員） =================
+const dlg = $('#dlg'), mf = $('#mForm');
+function openM(m) {
+  if (!isAdmin()) return;
+  editingM = m ? m.id : null;
+  $('#dTitle').textContent = t(m ? 'dlgEdit' : 'dlgAdd');
+  $('#dDel').hidden = !m; $('#dDel').dataset.sure = ''; $('#dDel').textContent = t('delMeeting');
+  mf.reset();
+  const v = m || { date: '', time: '19:30', book: '', topic: '', leader: '', tag: '', meal: [], kid: [] };
+  for (const k of ['date', 'time', 'book', 'topic', 'leader', 'tag']) mf.elements[k].value = v[k] || '';
+  mf.elements.meal.value = (v.meal || []).join('、'); mf.elements.kid.value = (v.kid || []).join('、');
+  try { dlg.showModal(); } catch (e) { dlg.setAttribute('open', ''); }
+}
+$('#addM').onclick = () => { if (!requireEditor()) return; if (!isAdmin()) { toast(t('adminOnly'), true); return; } openM(null); };
+$('#dCancel').onclick = () => dlg.close();
+$('#dDel').onclick = () => {
+  const b = $('#dDel');
+  if (!editingM || !isAdmin()) return;
+  if (b.dataset.sure !== '1') { b.dataset.sure = '1'; b.textContent = t('delConfirm'); return; }
+  const id = editingM, batch = F.writeBatch(db);
+  batch.delete(F.doc(db, 'meetings', id));
+  tasks.filter(x => x.meetingId === id).forEach(x => batch.delete(F.doc(db, 'serviceTasks', x.id)));
+  regs.filter(x => x.meetingId === id).forEach(x => batch.delete(F.doc(db, 'childrenRegistrations', x.id)));
+  dlg.close(); write(batch.commit(), t('mDeleted'));
+};
+mf.onsubmit = e => {
+  e.preventDefault();
+  if (!isAdmin()) return;
+  const f = mf.elements;
+  const o = { date: f.date.value, time: f.time.value.slice(0, 5), book: f.book.value.trim().slice(0, 80), topic: f.topic.value.trim().slice(0, 80),
+              leader: f.leader.value.trim().slice(0, 40), tag: f.tag.value.trim().slice(0, 20), meal: split(f.meal.value), kid: split(f.kid.value) };
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(o.date) || !o.book) { toast(t('needBook'), true); return; }
+  if (editingM) write(F.updateDoc(F.doc(db, 'meetings', editingM), { ...o, ...stampUpd() }), t('mUpdated'));
+  else write(F.addDoc(F.collection(db, 'meetings'), { ...o, ...stampNew() }), t('mAdded'));
+  dlg.close();
+};
+$('#list').onclick = e => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.edit) { if (!requireEditor()) return; if (!isAdmin()) { toast(t('adminOnly'), true); return; } openM(meetings.find(m => m.id === b.dataset.edit)); }
+  if (b.dataset.kids) { sessionSet('lkic-pick', b.dataset.kids); $('#pick').value = b.dataset.kids; location.hash = 'kids'; renderKids(); scrollTo(0, 0); }
+};
+
+// ================= 兒童報名 =================
+$('#pick').onchange = () => { sessionSet('lkic-pick', pickedId()); resetReg(); renderKids(); };
+function resetReg() { editingR = null; $('#kForm').reset(); $('#kSubmit').textContent = t('submitReg'); $('#kCancelEdit').hidden = true; }
+$('#kCancelEdit').onclick = resetReg;
+$('#kForm').onsubmit = e => {
+  e.preventDefault();
+  if (!requireEditor()) return;
+  const f = e.target.elements, mid = pickedId();
+  const name = f.name.value.trim().slice(0, 30), age = Number(f.age.value);
+  if (!mid || !name || f.age.value === '' || !Number.isInteger(age) || age < 0 || age > 15) { toast(t('badAge'), true); return; }
+  const o = { childName: name, age, parentName: f.parent.value.trim().slice(0, 30), note: f.note.value.trim().slice(0, 100) };
+  if (editingR) write(F.updateDoc(F.doc(db, 'childrenRegistrations', editingR), { ...o, ...stampUpd() }), t('regUpdated'));
+  else {
+    // 報名與聚會的公開人數在同一批次寫入，安全規則會檢查兩者一致
+    const ref = F.doc(F.collection(db, 'childrenRegistrations')), b = F.writeBatch(db);
+    b.set(ref, { meetingId: mid, ...o, ownerUid: me.uid, ...stampNew() });
+    b.update(F.doc(db, 'meetings', mid), { kidsCount: F.increment(1), kidsLastReg: ref.id, ...stampUpd() });
+    write(b.commit(), t('regOk', name));
+  }
+  resetReg();
+};
+$('#kList').onclick = e => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.editr) {
+    const r = regs.find(x => x.id === b.dataset.editr); if (!r) return;
+    editingR = r.id; const f = $('#kForm').elements;
+    f.name.value = r.childName || ''; f.age.value = r.age ?? ''; f.parent.value = r.parentName || ''; f.note.value = r.note || '';
+    $('#kSubmit').textContent = t('updateReg'); $('#kCancelEdit').hidden = false; f.name.focus();
+  }
+  if (b.dataset.delr) {
+    if (b.dataset.sure !== '1') { b.dataset.sure = '1'; b.textContent = t('confirmQ'); return; }
+    if (editingR === b.dataset.delr) resetReg();
+    const rg = regs.find(x => x.id === b.dataset.delr); if (!rg) return;
+    const bt = F.writeBatch(db);
+    bt.delete(F.doc(db, 'childrenRegistrations', rg.id));
+    bt.update(F.doc(db, 'meetings', rg.meetingId), { kidsCount: F.increment(-1), kidsLastReg: rg.id, ...stampUpd() });
+    write(bt.commit(), t('regCanceled'));
+  }
+};
+
+// ================= 預備事項 =================
+$('#pList').onchange = e => {
+  const id = e.target.dataset.chk; if (!id) return;
+  const x = tasks.find(p => p.id === id); if (!x) return;
+  if (!approved()) { e.target.checked = !!x.done; requireEditor(); return; }
+  write(F.updateDoc(F.doc(db, 'serviceTasks', id), { done: e.target.checked, ...stampUpd() }));
+};
+$('#pList').onclick = e => {
+  const b = e.target.closest('[data-delp]'); if (!b || !canSeeKids()) return;
+  write(F.deleteDoc(F.doc(db, 'serviceTasks', b.dataset.delp)), t('taskRemoved'));
+};
+$('#pEmpty').onclick = async e => {
+  if (!e.target.closest('#pDefaults') || !canSeeKids()) return;
+  const mid = pickedId(); if (!mid) return;
+  const list = DEFAULT_TASKS[lang];
+  e.target.disabled = true;
+  // 使用固定文件 ID，即使多人同時按下也不會重複建立
+  const p = F.runTransaction(db, async tx => {
+    const refs = list.map((_, i) => F.doc(db, 'serviceTasks', mid + '_d' + i));
+    const snaps = [];
+    for (const r of refs) snaps.push(await tx.get(r));
+    snaps.forEach((s, i) => { if (!s.exists()) tx.set(refs[i], { meetingId: mid, text: list[i], done: false, order: i, ...stampNew() }); });
+  });
+  await write(p, t('saved'));
+};
+$('#pForm').onsubmit = e => {
+  e.preventDefault();
+  const txt = e.target.elements.t.value.trim().slice(0, 100), mid = pickedId();
+  if (!txt || !mid || !canSeeKids()) return;
+  write(F.addDoc(F.collection(db, 'serviceTasks'), { meetingId: mid, text: txt, done: false, order: Date.now(), ...stampNew() }), t('taskAdded'));
+  e.target.reset();
+};
+
+// ================= 成員管理 =================
+$('#memList').onchange = e => {
+  const el = e.target, id = el.dataset.uid, f = el.dataset.f;
+  if (!id || !f || !isAdmin() || id === me.uid) return;
+  const val = f === 'role' ? el.value : el.checked;
+  write(F.updateDoc(F.doc(db, 'users', id), { [f]: val, ...stampUpd() }), t('roleSaved'));
+};
+
+// ================= 舊資料匯入（不刪除、不重複） =================
+function strArr(a) { return Array.isArray(a) ? a.filter(x => typeof x === 'string').slice(0, 20).map(x => x.slice(0, 40)) : []; }
+async function importLegacy(data) {
+  if (!data || !Array.isArray(data.meetings)) throw new Error('bad');
+  let added = 0, skipped = 0;
+  async function createIfMissing(ref, payload) {
+    const s = await F.getDocFromServer(ref);
+    if (s.exists()) { skipped++; return; }
+    if (ref.path.startsWith('childrenRegistrations/')) {
+      const b = F.writeBatch(db);
+      b.set(ref, { ...payload, ...stampNew() });
+      b.update(F.doc(db, 'meetings', payload.meetingId), { kidsCount: F.increment(1), kidsLastReg: ref.id, ...stampUpd() });
+      await b.commit();
+    } else await F.setDoc(ref, { ...payload, ...stampNew() });
+    added++;
+  }
+  const ids = new Set();
+  for (const m of data.meetings) {
+    const lid = String(m.id || '').replace(/[^\w-]/g, '').slice(0, 30);
+    if (!lid || !/^\d{4}-\d{2}-\d{2}$/.test(m.date || '') || !m.book) continue;
+    ids.add(lid);
+    await createIfMissing(F.doc(db, 'meetings', 'legacy_' + lid), {
+      date: m.date, time: String(m.time || '').slice(0, 5), book: String(m.book).slice(0, 80), topic: String(m.topic || '').slice(0, 80),
+      leader: String(m.leader || '').slice(0, 40), tag: String(m.tag || '').slice(0, 20), meal: strArr(m.meal), kid: strArr(m.kid), legacyId: lid });
+  }
+  for (const k of (Array.isArray(data.kids) ? data.kids : [])) {
+    const lid = String(k.id || '').replace(/[^\w-]/g, '').slice(0, 30), mid = String(k.mid || '').replace(/[^\w-]/g, '');
+    const age = Number(k.age);
+    if (!lid || !ids.has(mid) || !k.name || !Number.isInteger(age) || age < 0 || age > 15) continue;
+    await createIfMissing(F.doc(db, 'childrenRegistrations', 'legacy_' + lid), {
+      meetingId: 'legacy_' + mid, childName: String(k.name).slice(0, 30), age, parentName: String(k.parent || '').slice(0, 30),
+      note: String(k.note || '').slice(0, 100), ownerUid: me.uid, legacyId: lid });
+  }
+  const prep = data.prep && typeof data.prep === 'object' ? data.prep : {};
+  for (const [mid0, items] of Object.entries(prep)) {
+    const mid = mid0.replace(/[^\w-]/g, '');
+    if (!ids.has(mid) || !Array.isArray(items)) continue;
+    let i = 0;
+    for (const it of items) {
+      const lid = String(it.id || i).replace(/[^\w-]/g, '').slice(0, 20); i++;
+      if (!it.text) continue;
+      await createIfMissing(F.doc(db, 'serviceTasks', 'legacy_' + mid + '_' + lid), {
+        meetingId: 'legacy_' + mid, text: String(it.text).slice(0, 100), done: !!it.done, order: i, legacyId: mid + '_' + lid });
+    }
+  }
+  return [added, skipped];
+}
+async function runImport(btn, getData) {
+  if (!isAdmin()) return;
+  if (btn.dataset.sure !== '1') { btn.dataset.sure = '1'; btn._label = btn.textContent; btn.textContent = t('migAgain'); return; }
+  btn.dataset.sure = ''; btn.textContent = btn._label || btn.textContent;
+  let data; try { data = getData(); } catch (e) { $('#migOut').textContent = t('migBad'); return; }
+  btn.disabled = true; $('#migOut').textContent = t('migBusy'); writes++; setSync();
+  try { const [a, s] = await importLegacy(data); $('#migOut').textContent = t('migResult', a, s); }
+  catch (e) { console.error(e); $('#migOut').textContent = e.message === 'bad' ? t('migBad') : errMsg(e); }
+  finally { btn.disabled = false; writes--; setSync(); }
+}
+$('#migBuiltin').onclick = e => runImport(e.currentTarget, () => JSON.parse($('#legacy').textContent));
+$('#migRun').onclick = e => runImport(e.currentTarget, () => JSON.parse($('#migText').value));
+
+// ================= 開始 =================
+applyI18n();
+boot();
+</script>
+</body>
+</html>
