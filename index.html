@@ -92,6 +92,9 @@ nav a[data-v=kids][aria-current]{box-shadow:inset 0 -4px 0 #f5c400}
 @media(prefers-color-scheme:dark){#v-kids{--plum2:#3a3210;--soft:#f5c400}}
 .adminlink{text-align:center;margin-top:40px;font-size:13px}
 .adminlink a{color:var(--mute)}
+.act{background:var(--plum2);border-radius:10px;padding:10px 14px;margin-bottom:8px}
+.act b{display:block;font-size:13px;color:var(--mute);font-weight:500}
+.act p{margin:2px 0 0;white-space:pre-wrap;overflow-wrap:anywhere}
 .chk{list-style:none;padding:0;margin:0}
 .chk li{display:flex;align-items:center;gap:10px;border-top:1px solid var(--line);padding:6px 0}
 .chk input[type=checkbox]{width:24px;height:24px;min-height:0;flex:none;margin:0;accent-color:var(--ok)}
@@ -171,6 +174,17 @@ dialog h3{font-size:22px;margin-bottom:12px}
       <label style="min-width:220px"><span data-i18n="pickDate">選擇聚會日期</span><select id="pick"></select></label></div>
     <div class="panel" id="kSum"></div>
     <div class="panel">
+      <h3 data-i18n="actH">當日兒童活動</h3>
+      <div class="act"><b data-i18n="actTheme">活動主題</b><p id="aTheme"></p></div>
+      <div class="act"><b data-i18n="actHelp">需要家長協助的地方</b><p id="aHelp"></p></div>
+      <form class="grid" id="aForm" hidden novalidate style="margin-top:14px">
+        <label class="full"><span data-i18n="actTheme">活動主題</span><input name="theme" maxlength="100" data-i18n-ph="actThemePh" placeholder="例：做聖誕卡片、聖經故事：挪亞方舟" autocomplete="off"></label>
+        <label class="full"><span data-i18n="actHelp">需要家長協助的地方</span><textarea name="help" maxlength="300" data-i18n-ph="actHelpPh" placeholder="例：請幫孩子帶一件舊衣服當圍裙；需要 2 位家長幫忙帶遊戲" style="min-height:90px;font-size:16px"></textarea></label>
+        <div class="full"><button class="pri" type="submit" data-i18n="save">儲存</button></div>
+      </form>
+      <p class="note" id="aHint" style="margin:10px 0 0"></p>
+    </div>
+    <div class="panel">
       <h3 data-i18n="regH">兒童報名</h3>
       <form class="grid" id="kForm" novalidate>
         <label><span data-i18n="fChild">孩子姓名</span><input name="name" required maxlength="30" autocomplete="off"></label>
@@ -181,15 +195,6 @@ dialog h3{font-size:22px;margin-bottom:12px}
       </form>
       <h3 id="kListH" style="margin-top:18px;font-size:17px"></h3>
       <ul class="kids" id="kList"></ul>
-    </div>
-    <div class="panel">
-      <h3 data-i18n="prepH">服事者預備事項</h3>
-      <p class="note" id="pMeta" style="margin:0"></p>
-      <p class="note" id="pHint" style="margin:4px 0 0" hidden></p>
-      <div class="prog"><i id="pBar"></i></div>
-      <ul class="chk" id="pList"></ul>
-      <div id="pEmpty"></div>
-      <form class="addrow" id="pForm" hidden><input name="t" data-i18n-ph="prepAddPh" placeholder="新增預備事項…" maxlength="100" autocomplete="off"><button type="submit" data-i18n="add">加入</button></form>
     </div>
   </section>
 
@@ -204,7 +209,7 @@ dialog h3{font-size:22px;margin-bottom:12px}
       <h3 data-i18n="migH">資料匯入（舊版網頁）</h3>
       <p class="note" style="margin-top:0" data-i18n="migDesc">把舊版網頁的資料匯入雲端。可以重複執行：已匯入的紀錄會略過，不會重複建立，也不會刪除任何資料。</p>
       <div class="acts"><button type="button" id="migBuiltin" data-i18n="migBuiltin">匯入舊版網頁內建資料（範例）</button></div>
-      <label style="margin-top:14px"><span data-i18n="migPaste">或貼上舊版資料 JSON</span><textarea id="migText" spellcheck="false" data-i18n-ph="migPastePh" placeholder='{"meetings":[...],"kids":[...],"prep":{...}}'></textarea></label>
+      <label style="margin-top:14px"><span data-i18n="migPaste">或貼上舊版資料 JSON</span><textarea id="migText" spellcheck="false" data-i18n-ph="migPastePh" placeholder='{"meetings":[...],"kids":[...]}'></textarea></label>
       <div class="acts" style="margin-top:10px"><button class="pri" type="button" id="migRun" data-i18n="migRun">匯入貼上的資料</button></div>
       <p class="note" id="migOut" role="status"></p>
     </div>
@@ -281,7 +286,7 @@ const I18N = {
     cancelReg:'取消報名', confirmQ:'確認？', totalKids:'共 {0} 位孩子', mineCount:'你為這次聚會報名了 {0} 位孩子',
     privacy:'兒童資料只有報名家長、兒童服事者及管理員看得到。',
     g1:'幼幼班 0–3歲', g2:'幼兒班 4–6歲', g3:'兒童班 7–12歲', g4:'少年 13歲以上', withNote:'有備註 {0} 位', servingThis:'本次兒童服事：',
-    parent:'家長：', prepH:'服事者預備事項', prepDone:'已完成 {0} / {1} 項', prepNone:'這次聚會還沒有預備事項。',
+    parent:'家長：', actH:'當日兒童活動', actTheme:'活動主題', actHelp:'需要家長協助的地方', actThemePh:'例：做聖誕卡片、聖經故事：挪亞方舟', actHelpPh:'例：請幫孩子帶一件舊衣服當圍裙；需要 2 位家長幫忙帶遊戲', actNone:'尚待兒童服事者填寫', actNoHelp:'目前沒有', actSaved:'兒童活動已更新', actEditHint:'兒童服事者及管理員可以編輯這一區。', kidsAct:'兒童活動', prepH:'服事者預備事項', prepDone:'已完成 {0} / {1} 項', prepNone:'這次聚會還沒有預備事項。',
     prepNoneMember:'管理員或兒童服事者尚未建立預備事項。', prepCreate:'建立預設預備事項', prepAddPh:'新增預備事項…', add:'加入', remove:'移除',
     membersH:'成員管理', membersDesc:'用 Google 登入過的人都會自動列在這裡。可以設定兒童服事者或管理員，或停用帳號。你無法修改自己的權限。',
     rolePending:'未核准', roleMember:'一般成員', roleAdmin:'管理員', kidsServant:'兒童服事者', active:'啟用', you:'（你）', waiting:'等待核准', noUsers:'沒有成員資料。',
@@ -321,7 +326,7 @@ const I18N = {
     cancelReg:'Cancel sign-up', confirmQ:'Sure?', totalKids:'{0} children', mineCount:'You signed up {0} child(ren) for this meeting',
     privacy:'Children’s details are visible only to their parent, children’s ministry servers and admins.',
     g1:'Toddlers 0–3', g2:'Preschool 4–6', g3:'Kids 7–12', g4:'Teens 13+', withNote:'{0} with notes', servingThis:'Serving this time: ',
-    parent:'Parent: ', prepH:'Server preparation', prepDone:'{0} of {1} done', prepNone:'No preparation items for this meeting yet.',
+    parent:'Parent: ', actH:'Children’s activity', actTheme:'Activity theme', actHelp:'How parents can help', actThemePh:'e.g. Christmas cards; Bible story: Noah’s ark', actHelpPh:'e.g. Bring an old shirt as an apron; we need 2 parents to help with games', actNone:'To be filled in by the children’s ministry', actNoHelp:'Nothing for now', actSaved:'Activity updated', actEditHint:'Children’s ministry servers and admins can edit this section.', kidsAct:'Children’s activity', prepH:'Server preparation', prepDone:'{0} of {1} done', prepNone:'No preparation items for this meeting yet.',
     prepNoneMember:'An admin or children’s server hasn’t added preparation items yet.', prepCreate:'Add default items', prepAddPh:'Add an item…', add:'Add', remove:'Remove',
     membersH:'Members', membersDesc:'Everyone who has signed in with Google is listed here. Assign children’s servers or admins, or disable accounts. You can’t change your own access.',
     rolePending:'Not approved', roleMember:'Member', roleAdmin:'Admin', kidsServant:'Children’s server', active:'Active', you:' (you)', waiting:'Waiting', noUsers:'No members yet.',
@@ -339,17 +344,13 @@ const I18N = {
     aPopupBlocked:'The sign-in window was blocked. Allow pop-ups and try again.', aGeneric:'Sign-in failed', aWebview:'This browser can’t sign in with Google. Open the page in Safari or Chrome.'
   }
 };
-const DEFAULT_TASKS = {
-  zh: ['確認報名人數與年齡分組', '當日兒童活動', '美勞材料：彩色筆、膠水、色紙', '點心與飲水（留意過敏備註）', '簽到表與接送家長名單', '急救箱與家長緊急聯絡電話', '聚會後場地整理與物品歸位'],
-  en: ['Confirm head count and age groups', 'Children’s activity for the day', 'Craft supplies: markers, glue, paper', 'Snacks and water (check allergy notes)', 'Sign-in sheet and pick-up list', 'First-aid kit and parent contacts', 'Tidy up the room afterwards']
-};
 let lang = store.get('lkic-lang') || 'zh';
 const t = (k, ...a) => { let s = I18N[lang][k] ?? I18N.zh[k] ?? k; a.forEach((v, i) => { s = s.replace('{' + i + '}', v); }); return s; };
 
 // ================= 狀態 =================
 let F = null, auth = null, db = null, provider = null;
 let me = null, profile = null, unsubProfile = null, unsubs = [], loginErr = null, booted = false;
-let meetings = [], regs = [], tasks = [], users = [];
+let meetings = [], regs = [], users = [];
 let editingM = null, editingR = null, writes = 0;
 
 // 登入即為一般成員，不需要審核；舊資料中的 pending 也視為一般成員。帳號被停用（active=false）時不能編輯
@@ -543,14 +544,13 @@ function listen(q, set, name, bucket) {
   (bucket || unsubs).push(F.onSnapshot(q, s => { set(s.docs.map(d => ({ id: d.id, ...d.data() }))); render(); },
     e => { console.error(name, e); toast(errMsg(e), true); }));
 }
-// 公開資料：不用登入就看得到聚會安排與預備事項
+// 公開資料：不用登入就看得到聚會安排與兒童活動
 function startPublic() {
   F.onSnapshot(F.query(F.collection(db, 'meetings'), F.orderBy('date')), s => {
     meetings = s.docs.map(d => ({ id: d.id, ...d.data() }));
     if (!booted) { booted = true; clearTimeout(bootTimer); gate('app'); }
     render();
   }, e => { console.error('meetings', e); bootFail(t('errLoad') + ' (' + e.code + ')'); });
-  listen(F.collection(db, 'serviceTasks'), v => { tasks = v; }, 'serviceTasks', []);
 }
 // 私人資料：一般成員只讀得到自己的報名；兒童服事者與管理員讀全部（後端規則同樣限制）
 function startPrivate() {
@@ -590,6 +590,7 @@ function renderList() {
     <div>${isNext ? `<span class="tag">${esc(t('next'))}</span> ` : ''}${m.tag ? `<span class="tag alt">${esc(m.tag)}</span>` : ''}
     <h3>${esc(m.topic || m.book)}</h3><p class="ref">${esc(m.book)}${m.leader ? '・' + esc(t('leader')) + esc(m.leader) : ''}</p>
     <div class="roles"><div class="role"><b>${esc(t('meal'))}</b>${people(m.meal)}</div><div class="role"><b>${esc(t('kidsServe'))}</b>${people(m.kid)}</div>
+    ${m.kidsActivity ? `<div class="role"><b>${esc(t('kidsAct'))}</b>${esc(m.kidsActivity)}</div>` : ''}
     <div class="role"><b>${esc(t('regCount'))}</b>${esc(t('persons', kc))}</div></div>
     <div class="acts">${isAdmin() || !me ? `<button type="button" data-edit="${esc(m.id)}">${esc(t('edit'))}</button>` : ''}<button type="button" data-kids="${esc(m.id)}">${esc(t('kidsBtn'))}</button></div></div></article>`;
   }).join('');
@@ -605,8 +606,8 @@ function renderKids() {
   const formEls = $$('#kForm input, #kForm button');
   if (!m) {
     $('#kSum').innerHTML = '<p style="margin:0">' + esc(t('needMeeting')) + '</p>';
-    $('#kList').innerHTML = ''; $('#kListH').textContent = ''; $('#pList').innerHTML = ''; $('#pEmpty').innerHTML = ''; $('#pMeta').textContent = '';
-    $('#pBar').style.width = '0'; $('#pForm').hidden = true; formEls.forEach(e => { e.disabled = true; }); return;
+    $('#kList').innerHTML = ''; $('#kListH').textContent = ''; $('#aTheme').textContent = ''; $('#aHelp').textContent = ''; $('#aForm').hidden = true; $('#aHint').textContent = '';
+    formEls.forEach(e => { e.disabled = true; }); return;
   }
   formEls.forEach(e => { e.disabled = false; });
   const ks = regs.filter(r => r.meetingId === m.id).sort((a, b) => a.age - b.age || String(a.childName).localeCompare(String(b.childName)));
@@ -627,14 +628,14 @@ function renderKids() {
       ${can ? `<button type="button" class="ghost" data-editr="${esc(k.id)}">${esc(t('edit'))}</button><button type="button" class="ghost" data-delr="${esc(k.id)}">${esc(t('cancelReg'))}</button>` : ''}</li>`;
   }).join('') || (approved() ? `<li class="note">${esc(t(canSeeKids() ? 'noRegs' : 'noMyRegs'))}</li>` : '');
 
-  const ts = tasks.filter(x => x.meetingId === m.id).sort((a, b) => (a.order || 0) - (b.order || 0));
-  const dn = ts.filter(x => x.done).length, mgr = canSeeKids();
-  $('#pMeta').textContent = ts.length ? t('prepDone', dn, ts.length) : '';
-  $('#pBar').style.width = (ts.length ? dn / ts.length * 100 : 0) + '%';
-  $('#pList').innerHTML = ts.map(x => `<li class="${x.done ? 'done' : ''}"><input type="checkbox" id="c-${esc(x.id)}" data-chk="${esc(x.id)}" ${x.done ? 'checked' : ''}><label for="c-${esc(x.id)}">${esc(x.text)}</label>${mgr ? `<button type="button" class="ghost" data-delp="${esc(x.id)}">${esc(t('remove'))}</button>` : ''}</li>`).join('');
-  $('#pEmpty').innerHTML = ts.length ? '' : `<p class="note">${esc(t(mgr ? 'prepNone' : 'prepNoneMember'))}</p>${mgr ? `<button type="button" id="pDefaults">${esc(t('prepCreate'))}</button>` : ''}`;
-  $('#pForm').hidden = !mgr;
-  $('#pHint').hidden = approved() || !ts.length; $('#pHint').textContent = t('loginToTick');
+  // 當日兒童活動：所有人可看；兒童服事者與管理員可編輯
+  const th = $('#aTheme'), hp = $('#aHelp');
+  th.textContent = m.kidsActivity || t('actNone'); th.classList.toggle('empty', !m.kidsActivity);
+  hp.textContent = m.parentHelp || t('actNoHelp'); hp.classList.toggle('empty', !m.parentHelp);
+  const af = $('#aForm'), mgr = canSeeKids();
+  if (mgr && (af.hidden || af.dataset.mid !== m.id)) { af.elements.theme.value = m.kidsActivity || ''; af.elements.help.value = m.parentHelp || ''; af.dataset.mid = m.id; }
+  af.hidden = !mgr;
+  $('#aHint').textContent = mgr ? '' : t('actEditHint');
 }
 function sessionGet(k) { try { return sessionStorage.getItem(k); } catch (e) { return null; } }
 function sessionSet(k, v) { try { sessionStorage.setItem(k, v); } catch (e) {} }
@@ -676,7 +677,6 @@ $('#dDel').onclick = () => {
   if (b.dataset.sure !== '1') { b.dataset.sure = '1'; b.textContent = t('delConfirm'); return; }
   const id = editingM, batch = F.writeBatch(db);
   batch.delete(F.doc(db, 'meetings', id));
-  tasks.filter(x => x.meetingId === id).forEach(x => batch.delete(F.doc(db, 'serviceTasks', x.id)));
   regs.filter(x => x.meetingId === id).forEach(x => batch.delete(F.doc(db, 'childrenRegistrations', x.id)));
   dlg.close(); write(batch.commit(), t('mDeleted'));
 };
@@ -737,37 +737,12 @@ $('#kList').onclick = e => {
   }
 };
 
-// ================= 預備事項 =================
-$('#pList').onchange = e => {
-  const id = e.target.dataset.chk; if (!id) return;
-  const x = tasks.find(p => p.id === id); if (!x) return;
-  if (!approved()) { e.target.checked = !!x.done; requireEditor(); return; }
-  write(F.updateDoc(F.doc(db, 'serviceTasks', id), { done: e.target.checked, ...stampUpd() }));
-};
-$('#pList').onclick = e => {
-  const b = e.target.closest('[data-delp]'); if (!b || !canSeeKids()) return;
-  write(F.deleteDoc(F.doc(db, 'serviceTasks', b.dataset.delp)), t('taskRemoved'));
-};
-$('#pEmpty').onclick = async e => {
-  if (!e.target.closest('#pDefaults') || !canSeeKids()) return;
-  const mid = pickedId(); if (!mid) return;
-  const list = DEFAULT_TASKS[lang];
-  e.target.disabled = true;
-  // 使用固定文件 ID，即使多人同時按下也不會重複建立
-  const p = F.runTransaction(db, async tx => {
-    const refs = list.map((_, i) => F.doc(db, 'serviceTasks', mid + '_d' + i));
-    const snaps = [];
-    for (const r of refs) snaps.push(await tx.get(r));
-    snaps.forEach((s, i) => { if (!s.exists()) tx.set(refs[i], { meetingId: mid, text: list[i], done: false, order: i, ...stampNew() }); });
-  });
-  await write(p, t('saved'));
-};
-$('#pForm').onsubmit = e => {
+// ================= 當日兒童活動 =================
+$('#aForm').onsubmit = e => {
   e.preventDefault();
-  const txt = e.target.elements.t.value.trim().slice(0, 100), mid = pickedId();
-  if (!txt || !mid || !canSeeKids()) return;
-  write(F.addDoc(F.collection(db, 'serviceTasks'), { meetingId: mid, text: txt, done: false, order: Date.now(), ...stampNew() }), t('taskAdded'));
-  e.target.reset();
+  const mid = pickedId(); if (!mid || !canSeeKids()) return;
+  const f = e.target.elements;
+  write(F.updateDoc(F.doc(db, 'meetings', mid), { kidsActivity: f.theme.value.trim().slice(0, 100), parentHelp: f.help.value.trim().slice(0, 300), ...stampUpd() }), t('actSaved'));
 };
 
 // ================= 成員管理 =================
@@ -810,18 +785,6 @@ async function importLegacy(data) {
     await createIfMissing(F.doc(db, 'childrenRegistrations', 'legacy_' + lid), {
       meetingId: 'legacy_' + mid, childName: String(k.name).slice(0, 30), age, parentName: String(k.parent || '').slice(0, 30),
       note: String(k.note || '').slice(0, 100), ownerUid: me.uid, legacyId: lid });
-  }
-  const prep = data.prep && typeof data.prep === 'object' ? data.prep : {};
-  for (const [mid0, items] of Object.entries(prep)) {
-    const mid = mid0.replace(/[^\w-]/g, '');
-    if (!ids.has(mid) || !Array.isArray(items)) continue;
-    let i = 0;
-    for (const it of items) {
-      const lid = String(it.id || i).replace(/[^\w-]/g, '').slice(0, 20); i++;
-      if (!it.text) continue;
-      await createIfMissing(F.doc(db, 'serviceTasks', 'legacy_' + mid + '_' + lid), {
-        meetingId: 'legacy_' + mid, text: String(it.text).slice(0, 100), done: !!it.done, order: i, legacyId: mid + '_' + lid });
-    }
   }
   return [added, skipped];
 }
