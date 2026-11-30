@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LKIC 查經小組</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@600;700&family=Noto+Sans+TC:wght@400;500;700&display=swap">
+<style id="app-style">
+/* VOICE: warm, calm, church-bulletin clarity; easy for older members on phones
+   IDEA: the printed weekly bulletin / sign-up sheet pinned on the fellowship-hall board
+   PICTURE: the schedule itself — big hanging dates, each meeting a bulletin card
+   COLOUR and TYPE: deep blue header band, white paper, blue accent, grey neutrals; Noto Serif TC titles + Noto Sans TC
+   LAYOUT: header band with tabs, one column of cards up to 860px, dialog forms */
+:root{color-scheme:light dark;--bg:light-dark(#f3f6fa,#0f1318);--paper:light-dark(#fff,#181e26);--ink:light-dark(#1a2230,#e8edf3);--mute:light-dark(#5f6b7a,#9aa6b4);--plum:light-dark(#1f4f8f,#1a3354);--plum2:light-dark(#e6eef8,#22303f);--acc:light-dark(#2468c9,#5d9bf0);--line:light-dark(#dde4ec,#2a3440);--ok:light-dark(#2468c9,#5d9bf0)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans TC",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Noto Serif TC",serif;line-height:1.15;text-wrap:balance;margin:0}
+header{background:var(--plum);color:#fff;padding:28px max(5vw,16px) 0}
+.hin,main{max-width:860px;margin:0 auto}
+header h1{font-size:clamp(30px,6vw,44px)}
+header p{margin:6px 0 18px;opacity:.85}
+nav{display:flex;gap:4px;flex-wrap:wrap}
+nav a{color:#fff;text-decoration:none;padding:12px 18px;border-radius:12px 12px 0 0;font-weight:500;opacity:.8}
+nav a[aria-current]{background:var(--bg);color:var(--ink);opacity:1}
+main{padding:24px max(5vw,16px) 64px}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.bar h2{font-size:26px}
+.note{font-size:13px;color:var(--mute)}
+button,.btn{font:inherit;font-size:15px;min-height:44px;padding:0 18px;border-radius:10px;border:1px solid var(--line);background:var(--paper);color:var(--ink);cursor:pointer}
+button.pri{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:700}
+button.ghost{border:0;background:none;color:var(--acc);padding:0 8px}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.card{display:grid;grid-template-columns:92px minmax(0,1fr);gap:18px;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:20px;margin-bottom:14px}
+.card.next{border:2px solid var(--acc)}
+.card.past{opacity:.6}
+.dt{text-align:center;font-family:"Noto Serif TC",serif}
+.dt .m{font-size:14px;color:var(--mute)}
+.dt .d{font-size:46px;line-height:1;font-weight:700;color:var(--plum)}
+:root:not([data-theme=light]) .dt .d{color:light-dark(var(--plum),#8fbaf3)}
+.dt .w{font-size:14px;white-space:nowrap}
+.tag{display:inline-block;font-size:13px;background:var(--acc);color:#fff;border-radius:99px;padding:1px 10px;margin-bottom:6px}
+.card h3{font-size:22px}
+.ref{color:var(--mute);margin:2px 0 10px}
+.roles{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px;margin:10px 0}
+.role{background:var(--plum2);border-radius:10px;padding:8px 12px}
+.role b{display:block;font-size:13px;color:var(--mute);font-weight:500}
+.empty{color:var(--acc)}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:20px;margin-bottom:16px}
+.panel h3{font-size:20px;margin-bottom:10px}
+form.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+label{display:block;font-size:14px;color:var(--mute)}
+input,select,textarea{display:block;width:100%;margin-top:4px;font:inherit;font-size:16px;padding:10px 12px;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.full{grid-column:1/-1}
+.kids{list-style:none;margin:0;padding:0}
+.kids li{display:flex;align-items:center;gap:12px;padding:10px 0;border-top:1px solid var(--line)}
+.age{flex:none;width:52px;height:52px;border-radius:50%;background:var(--plum2);display:grid;place-items:center;font-weight:700;line-height:1.1;text-align:center;font-size:15px}
+.age small{display:block;font-size:11px;font-weight:400;color:var(--mute)}
+.kids .who{flex:1}
+.kids .who span{display:block;font-size:13px;color:var(--mute)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.chip{background:var(--plum2);border-radius:99px;padding:4px 12px;font-size:14px;white-space:nowrap}
+.chk{list-style:none;padding:0;margin:0}
+.chk li{display:flex;align-items:center;gap:10px;border-top:1px solid var(--line);padding:6px 0}
+.chk input[type=checkbox]{width:24px;height:24px;min-height:0;flex:none;margin:0;accent-color:var(--ok)}
+.chk label{flex:1;color:var(--ink);font-size:16px;padding:8px 0;cursor:pointer}
+.chk li.done label{text-decoration:line-through;color:var(--mute)}
+.prog{height:8px;background:var(--plum2);border-radius:9px;overflow:hidden;margin:4px 0 12px}
+.prog i{display:block;height:100%;background:var(--ok);transition:width .3s}
+.addrow{display:flex;gap:8px;margin-top:10px}
+.addrow input{margin:0}
+dialog{border:0;border-radius:18px;padding:22px;width:min(560px,94vw);background:var(--paper);color:var(--ink)}
+dialog::backdrop{background:rgba(10,16,24,.5)}
+dialog h3{font-size:22px;margin-bottom:12px}
+.auth{background:rgba(255,255,255,.14);border-radius:10px;padding:8px 14px;margin:-6px 0 16px;font-size:14px;display:inline-block}
+.auth b{font-weight:700}
+.lock{font-size:13px;color:var(--mute);margin:0 0 8px}
+input:disabled{opacity:.6;cursor:not-allowed}
+details.panel summary{cursor:pointer;font-weight:700;min-height:28px}
+.hits{list-style:none;padding:0;margin:8px 0 0}.hits li{display:flex;justify-content:space-between;align-items:center;gap:8px;border-top:1px solid var(--line);padding:6px 0}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:99px;font-size:14px;opacity:0;transition:opacity .3s;pointer-events:none}
+.toast.on{opacity:1}
+[hidden]{display:none!important}
+@media(max-width:600px){.card{grid-template-columns:64px minmax(0,1fr);gap:12px;padding:16px}.dt .d{font-size:36px}nav a{padding:10px 14px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div id="shell">
+<header><div class="hin">
+  <h1>LKIC 查經小組</h1>
+  <p>聚會日期・查經進度・服事分工，一頁看清楚</p>
+  <div class="auth" id="auth">正在確認登入身分…</div>
+  <nav><a href="#schedule" data-v="schedule">查經聚會</a><a href="#kids" data-v="kids">兒童服事</a></nav>
+</div></header>
+<main>
+  <section id="v-schedule">
+    <div class="bar"><h2>聚會時間表</h2><button class="pri" id="addM">＋ 新增聚會</button></div>
+    <div id="list"></div>
+    <p class="note">頁面中已放入範例資料，可直接按「編輯」改成小組實際安排。</p>
+  </section>
+  <section id="v-kids" hidden>
+    <div class="bar"><h2>兒童服事</h2>
+      <label style="min-width:220px">選擇聚會日期<select id="pick"></select></label></div>
+    <div class="panel" id="kSum"></div>
+    <div class="panel">
+      <h3>兒童報名</h3>
+      <form class="grid" id="kForm">
+        <label>孩子姓名<input name="name" required maxlength="30" autocomplete="off"></label>
+        <label>年齡（歲）<input name="age" type="number" min="0" max="15" required inputmode="numeric"></label>
+        <label>家長／聯絡人<input name="parent" maxlength="30" autocomplete="off"></label>
+        <label>過敏或備註<input name="note" maxlength="60" placeholder="例：對花生過敏" autocomplete="off"></label>
+        <div class="full"><button class="pri" type="submit">送出報名</button></div>
+      </form>
+      <ul class="kids" id="kList" style="margin-top:14px"></ul>
+    </div>
+    <div class="panel">
+      <h3>服事者預備事項</h3>
+      <p class="note" id="pMeta" style="margin:0"></p>
+      <div class="prog"><i id="pBar"></i></div>
+      <ul class="chk" id="pList"></ul>
+      <form class="addrow" id="pForm"><input name="t" placeholder="新增預備事項…" maxlength="60" autocomplete="off" aria-label="新增預備事項"><button type="submit">加入</button></form>
+    </div>
+  </section>
+</main>
+<dialog id="dlg"><form id="mForm" method="dialog">
+  <h3 id="dTitle">新增聚會</h3>
+  <div class="grid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px">
+    <label>日期<input data-p name="date" type="date" required></label>
+    <label>時間<input data-p name="time" type="time" value="19:30"></label>
+    <label class="full">經文範圍<input data-p name="book" required placeholder="例：約翰福音 1:1-18" maxlength="60"></label>
+    <label class="full">查經主題<input data-p name="topic" maxlength="60"></label>
+    <label>帶領查經<input data-p name="leader" maxlength="30"></label>
+    <label>特別標記<input data-p name="tag" maxlength="12" placeholder="例：聖誕聚會"></label>
+    <label class="full">餐點服事（多人用頓號、分隔）<input name="meal" maxlength="80"></label>
+    <label class="full">兒童服事（多人用頓號、分隔）<input name="kid" maxlength="80"></label>
+  </div>
+  <div class="acts" style="margin-top:16px;justify-content:space-between">
+    <button type="button" class="ghost" id="dDel">刪除這次聚會</button>
+    <span class="acts"><button type="button" id="dCancel">取消</button><button class="pri" type="submit">儲存</button></span>
+  </div>
+</form></dialog>
+<div class="toast" id="toast" role="status"></div>
+</div>
+<script id="state" type="application/json">{"meetings":[{"id":"m1","date":"2026-12-04","time":"19:30","book":"約翰福音 1:1-18","topic":"道成了肉身","leader":"陳弟兄","tag":"","meal":["王姊妹","林家"],"kid":["張姊妹"]},{"id":"m2","date":"2026-12-11","time":"19:30","book":"約翰福音 1:19-51","topic":"施洗約翰的見證","leader":"李姊妹","tag":"","meal":["黃家"],"kid":["周弟兄","吳姊妹"]},{"id":"m3","date":"2026-12-18","time":"19:30","book":"路加福音 2:1-20","topic":"牧羊人的好消息","leader":"陳弟兄","tag":"聖誕聚會","meal":["全體小組・百樂餐"],"kid":["張姊妹","蔡姊妹"]},{"id":"m4","date":"2027-01-08","time":"19:30","book":"約翰福音 2:1-12","topic":"迦拿的婚筵","leader":"劉弟兄","tag":"","meal":[],"kid":[]}],"kids":[{"id":"k1","mid":"m1","name":"小恩","age":5,"parent":"王媽媽","note":""},{"id":"k2","mid":"m1","name":"約書亞","age":8,"parent":"林爸爸","note":"對花生過敏"},{"id":"k3","mid":"m1","name":"樂樂","age":3,"parent":"黃媽媽","note":""}],"pastors":[],"prep":{},"defaults":["確認報名人數與年齡分組","當日兒童活動","美勞材料：彩色筆、膠水、色紙","點心與飲水（留意過敏備註）","簽到表與接送家長名單","急救箱與家長緊急聯絡電話","聚會後場地整理與物品歸位"]}</script>
+<script id="main">
+{
+const $=s=>document.querySelector(s);
+const SHELL=$('#shell').outerHTML, STYLE=$('#app-style').outerHTML, MAIN=$('#main').textContent;
+let S=JSON.parse($('#state').textContent);
+let art=null,U=null,me=null,owner=false;
+const use=n=>{try{return window.claude.use(n)}catch(e){return Promise.resolve(null)}};
+use("artifact").then(a=>{art=a;applyRole()}).catch(()=>{});
+use("user").then(async u=>{U=u;if(u){owner=(await u.isOwner().catch(()=>false))||false;const m=await u.me().catch(()=>null);me=m&&m.id?m.id:null}applyRole()}).catch(()=>applyRole());
+setTimeout(()=>{if(!U)applyRole()},10500);
+const isPastor=()=>!!me;
+const canEdit=()=>!!me&&!!art;
+async function nameOf(id){if(!U)return'成員';try{const ps=await U.profiles([id]);return(ps[id]&&ps[id].name)||'成員'}catch(e){return'成員'}}
+async function applyRole(){
+  const a=$('#auth');
+  if(!me){a.textContent='請以 Google 帳號登入後編輯'}
+  else{const n=await nameOf(me);a.textContent='';const b=document.createElement('b');b.textContent=n;a.append('✓ ',b,art?' 已登入':' 已登入（此檢視無法儲存）')}
+  document.body.classList.toggle('ro',!canEdit());
+  $('#addM').hidden=!(canEdit()&&isPastor());
+  document.querySelectorAll('#kForm input,#kForm button,#pForm input,#pForm button').forEach(e=>e.disabled=!canEdit());
+  render();
+}
+
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid=p=>p+Date.now().toString(36)+Math.random().toString(36).slice(2,5);
+const W='日一二三四五六';
+const today=new Date().toISOString().slice(0,10);
+const sorted=()=>[...S.meetings].sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time));
+const nextM=()=>sorted().find(m=>m.date>=today);
+const split=s=>s.split(/[、,，]/).map(x=>x.trim()).filter(Boolean);
+function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),2200)}
+let busy=false;
+async function save(msg){
+  if(!canEdit()){toast('請先登入');S=JSON.parse($('#state').textContent);render();return}
+  render();
+  if(!art){toast(msg+'（此檢視無法儲存，僅暫時顯示）');return}
+  if(busy)return; busy=true;
+  const json=JSON.stringify(S).replace(/</g,'\\u003c');
+  const html='<!DOCTYPE html>\n<html lang="zh-Hant">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width,initial-scale=1">\n<title>LKIC 查經小組</title>\n<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@600;700&family=Noto+Sans+TC:wght@400;500;700&display=swap">\n'+STYLE+'\n</head>\n<body>\n'+SHELL+'\n<script id="state" type="application/json">'+json+'<\/script>\n<script id="main">'+MAIN+'<\/script>\n</body>\n</html>\n';
+  try{try{sessionStorage.setItem('likc-pick',$('#pick').value)}catch(e){} await art.publish(html);toast(msg)}
+  catch(e){const c=String(e&&(e.code||e.message||e));toast(/not_granted|not_writer/.test(c)?'你目前只有檢視權限，無法儲存':/conflict/.test(c)?'其他人剛更新了頁面，已重新載入':'儲存失敗，請稍後再試')}
+  busy=false;
+}
+function fmt(d){const x=new Date(d+'T00:00:00');return{m:(x.getMonth()+1)+'月',d:x.getDate(),w:'週'+W[x.getDay()],y:x.getFullYear()}}
+const people=a=>a&&a.length?a.map(esc).join('、'):'<span class="empty">尚待認領</span>';
+function renderList(){
+  const n=nextM();
+  $('#list').innerHTML=sorted().map(m=>{const f=fmt(m.date);const kc=S.kids.filter(k=>k.mid===m.id).length;
+    const cls=m.date<today?'past':(n&&n.id===m.id?'next':'');
+    return `<article class="card ${cls}"><div class="dt"><div class="m">${f.y}<br>${f.m}</div><div class="d">${f.d}</div><div class="w">${f.w} ${esc(m.time)}</div></div>
+    <div>${n&&n.id===m.id?'<span class="tag">下一次聚會</span> ':''}${m.tag?`<span class="tag" style="background:var(--plum)">${esc(m.tag)}</span>`:''}
+    <h3>${esc(m.topic||m.book)}</h3><p class="ref">${esc(m.book)}${m.leader?'・帶領：'+esc(m.leader):''}</p>
+    <div class="roles"><div class="role"><b>餐點服事</b>${people(m.meal)}</div><div class="role"><b>兒童服事</b>${people(m.kid)}</div><div class="role"><b>報名兒童</b>${kc} 位</div></div>
+    <div class="acts">${canEdit()?`<button data-edit="${esc(m.id)}">編輯</button>`:''}<button data-kids="${esc(m.id)}">兒童報名與預備</button></div></div></article>`}).join('')||'<p>還沒有聚會，按「新增聚會」開始安排。</p>';
+}
+function pickId(){return $('#pick').value}
+function renderKids(){
+  const sel=$('#pick'),cur=sel.value||(()=>{try{return sessionStorage.getItem('likc-pick')}catch(e){return''}})()||(nextM()||sorted()[0]||{}).id;
+  sel.innerHTML=sorted().map(m=>{const f=fmt(m.date);return `<option value="${esc(m.id)}">${f.m}${f.d}日（${f.w}）${esc(m.topic||m.book)}</option>`}).join('');
+  if(cur&&S.meetings.some(m=>m.id===cur))sel.value=cur;
+  const m=S.meetings.find(x=>x.id===sel.value);
+  if(!m){$('#kSum').innerHTML='<p>請先在「查經聚會」新增聚會日期。</p>';$('#kList').innerHTML='';$('#pList').innerHTML='';return}
+  const ks=S.kids.filter(k=>k.mid===m.id).sort((a,b)=>a.age-b.age);
+  const g=[['幼幼班 0–3歲',0,3],['幼兒班 4–6歲',4,6],['兒童班 7–12歲',7,12],['少年 13歲以上',13,99]].map(([l,a,b])=>[l,ks.filter(k=>k.age>=a&&k.age<=b).length]).filter(x=>x[1]);
+  const al=ks.filter(k=>k.note).length;
+  $('#kSum').innerHTML=`<h3>${esc(m.book)}　共 ${ks.length} 位孩子</h3><div class="chips">${g.map(([l,c])=>`<span class="chip">${l}：${c}</span>`).join('')}${al?`<span class="chip" style="background:var(--acc);color:#fff">有備註 ${al} 位</span>`:''}</div><p style="margin:0">本次兒童服事：${people(m.kid)}</p>`;
+  $('#kList').innerHTML=ks.map(k=>`<li><div class="age">${esc(k.age)}<small>歲</small></div><div class="who"><b>${esc(k.name)}</b><span>${k.parent?'家長：'+esc(k.parent):''}${k.note?'　⚠ '+esc(k.note):''}</span></div>${canEdit()?`<button class="ghost" data-delk="${esc(k.id)}" aria-label="取消 ${esc(k.name)} 的報名">取消</button>`:''}</li>`).join('')||'<li class="note">目前還沒有孩子報名。</li>';
+  const p=S.prep[m.id]||S.defaults.map((t,i)=>({id:'d'+i,text:t,done:false}));
+  const dn=p.filter(x=>x.done).length;
+  $('#pMeta').textContent=`已完成 ${dn} / ${p.length} 項`;
+  $('#pBar').style.width=(p.length?dn/p.length*100:0)+'%';
+  $('#pList').innerHTML=p.map(x=>`<li class="${x.done?'done':''}"><input type="checkbox" id="c-${esc(x.id)}" data-chk="${esc(x.id)}" ${x.done?'checked':''} ${canEdit()?'':'disabled'}><label for="c-${esc(x.id)}">${esc(x.text)}</label>${canEdit()?`<button class="ghost" data-delp="${esc(x.id)}" aria-label="移除">移除</button>`:''}</li>`).join('');
+}
+function prepOf(mid){if(!S.prep[mid])S.prep[mid]=S.defaults.map((t,i)=>({id:'d'+i,text:t,done:false}));return S.prep[mid]}
+function render(){renderList();renderKids()}
+function route(){const v=location.hash==='#kids'?'kids':'schedule';
+  $('#v-schedule').hidden=v!=='schedule';$('#v-kids').hidden=v!=='kids';
+  document.querySelectorAll('nav a').forEach(a=>a.dataset.v===v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'))}
+addEventListener('hashchange',route);
+const dlg=$('#dlg'),mf=$('#mForm');let editing=null;
+function openM(m){editing=m?m.id:null;$('#dTitle').textContent=m?'編輯聚會':'新增聚會';$('#dDel').hidden=!m;
+  mf.reset();const v=m||{date:'',time:'19:30',book:'',topic:'',leader:'',tag:'',meal:[],kid:[]};
+  for(const k of['date','time','book','topic','leader','tag'])mf.elements[k].value=v[k]||'';
+  mf.elements.meal.value=v.meal.join('、');mf.elements.kid.value=v.kid.join('、');
+  const p=isPastor();mf.querySelectorAll('[data-p]').forEach(i=>i.disabled=!p);if(!p)$('#dDel').hidden=true;
+  try{dlg.showModal()}catch(e){dlg.setAttribute('open','')}}
+$('#addM').onclick=()=>{if(isPastor())openM(null)};
+$('#dCancel').onclick=()=>dlg.close();
+$('#dDel').onclick=()=>{if(!editing||!isPastor())return;if($('#dDel').dataset.sure!=='1'){$('#dDel').dataset.sure='1';$('#dDel').textContent='再按一次確認刪除';return}
+  S.meetings=S.meetings.filter(m=>m.id!==editing);S.kids=S.kids.filter(k=>k.mid!==editing);delete S.prep[editing];
+  $('#dDel').dataset.sure='';$('#dDel').textContent='刪除這次聚會';dlg.close();save('已刪除聚會')};
+mf.onsubmit=e=>{e.preventDefault();const f=mf.elements;
+  const o={date:f.date.value,time:f.time.value,book:f.book.value.trim(),topic:f.topic.value.trim(),leader:f.leader.value.trim(),tag:f.tag.value.trim(),meal:split(f.meal.value),kid:split(f.kid.value)};
+  if(!isPastor()){if(!editing)return;const m=S.meetings.find(x=>x.id===editing);m.meal=o.meal;m.kid=o.kid}
+  else if(editing)Object.assign(S.meetings.find(m=>m.id===editing),o);else S.meetings.push({id:uid('m'),...o});
+  dlg.close();save(editing?'聚會已更新':'已新增聚會')};
+$('#list').onclick=e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.edit)openM(S.meetings.find(m=>m.id===b.dataset.edit));
+  if(b.dataset.kids){renderKids();$('#pick').value=b.dataset.kids;renderKids();location.hash='kids';scrollTo(0,0)}};
+$('#pick').onchange=()=>{try{sessionStorage.setItem('likc-pick',pickId())}catch(e){}renderKids()};
+$('#kForm').onsubmit=e=>{e.preventDefault();const f=e.target.elements;if(!pickId())return;
+  S.kids.push({id:uid('k'),mid:pickId(),name:f.name.value.trim(),age:Math.max(0,Math.min(15,parseInt(f.age.value,10)||0)),parent:f.parent.value.trim(),note:f.note.value.trim()});
+  const n=f.name.value.trim();e.target.reset();save(n+' 報名成功')};
+$('#kList').onclick=e=>{const b=e.target.closest('[data-delk]');if(!b)return;
+  if(b.dataset.sure!=='1'){b.dataset.sure='1';b.textContent='確認？';return}
+  S.kids=S.kids.filter(k=>k.id!==b.dataset.delk);save('已取消報名')};
+$('#pList').onchange=e=>{const id=e.target.dataset.chk;if(!id)return;const x=prepOf(pickId()).find(p=>p.id===id);if(x)x.done=e.target.checked;save(x&&x.done?'已完成：'+x.text:'已改為未完成')};
+$('#pList').onclick=e=>{const b=e.target.closest('[data-delp]');if(!b)return;const mid=pickId();S.prep[mid]=prepOf(mid).filter(p=>p.id!==b.dataset.delp);save('已移除項目')};
+$('#pForm').onsubmit=e=>{e.preventDefault();const t=e.target.elements.t.value.trim();if(!t||!pickId())return;prepOf(pickId()).push({id:uid('p'),text:t,done:false});e.target.reset();save('已加入預備事項')};
+render();route();
+}
+</script>
+</body>
+</html>
