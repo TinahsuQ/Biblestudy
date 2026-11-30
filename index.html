@@ -187,7 +187,7 @@ dialog h3{font-size:22px;margin-bottom:12px}
   <section id="v-members" hidden>
     <div class="bar"><h2 data-i18n="membersH">成員管理</h2></div>
     <div class="panel">
-      <p class="note" style="margin-top:0" data-i18n="membersDesc">核准新成員、設定兒童服事者或管理員、停用帳號。你無法修改自己的權限。</p>
+      <p class="note" style="margin-top:0" data-i18n="membersDesc">用 Google 登入過的人都會自動列在這裡。可以設定兒童服事者或管理員，或停用帳號。你無法修改自己的權限。</p>
       <ul class="mem" id="memList"></ul>
     </div>
     <div class="panel">
@@ -249,9 +249,9 @@ const store = { get(k){ try { return localStorage.getItem(k); } catch(e) { retur
 const I18N = {
   zh: {
     title:'LKIC 查經小組', subtitle:'聚會日期・查經進度・服事分工，一頁看清楚', checking:'正在確認登入身分…', retry:'重試',
-    loginTitle:'歡迎來到 LKIC 查經小組', loginDesc:'請使用 Google 帳號登入。新帳號需經管理員核准後才能查看及編輯內容。',
+    loginTitle:'歡迎來到 LKIC 查經小組', loginDesc:'請使用 Google 帳號登入。',
     loginBtn:'使用 Google 登入', loginShort:'Google 登入', loggingIn:'登入中…', logout:'登出', loginToReg:'用 Google 登入後報名', loginToTick:'登入後可勾選完成狀態',
-    loginFirst:'請先用 Google 登入', adminOnly:'只有管理員可以新增或編輯聚會', pendingShort:'帳號等待管理員核准，核准後才能編輯', loggedInAgain:'已登入，請再按一次送出',
+    loginFirst:'請先用 Google 登入', adminOnly:'只有管理員可以新增或編輯聚會', pendingShort:'此帳號已停用，無法編輯', loggedInAgain:'已登入，請再按一次送出',
     publicKids:'孩子的詳細資料只有報名家長、兒童服事者及管理員登入後看得到。',
     inapp:'你正在 LINE / Facebook 等 App 內建瀏覽器中，Google 不允許在此登入。請點右上角選單，選「用 Safari 或 Chrome 開啟」。',
     pendTitle:'帳號等待核准', pendDesc:'你可以瀏覽所有內容。要編輯或報名，請通知小組管理員核准你的帳號，核准後此頁會自動更新。',
@@ -272,7 +272,7 @@ const I18N = {
     g1:'幼幼班 0–3歲', g2:'幼兒班 4–6歲', g3:'兒童班 7–12歲', g4:'少年 13歲以上', withNote:'有備註 {0} 位', servingThis:'本次兒童服事：',
     parent:'家長：', prepH:'服事者預備事項', prepDone:'已完成 {0} / {1} 項', prepNone:'這次聚會還沒有預備事項。',
     prepNoneMember:'管理員或兒童服事者尚未建立預備事項。', prepCreate:'建立預設預備事項', prepAddPh:'新增預備事項…', add:'加入', remove:'移除',
-    membersH:'成員管理', membersDesc:'核准新成員、設定兒童服事者或管理員、停用帳號。你無法修改自己的權限。',
+    membersH:'成員管理', membersDesc:'用 Google 登入過的人都會自動列在這裡。可以設定兒童服事者或管理員，或停用帳號。你無法修改自己的權限。',
     rolePending:'未核准', roleMember:'一般成員', roleAdmin:'管理員', kidsServant:'兒童服事者', active:'啟用', you:'（你）', waiting:'等待核准', noUsers:'沒有成員資料。',
     migH:'資料匯入（舊版網頁）', migDesc:'把舊版網頁的資料匯入雲端。可以重複執行：已匯入的紀錄會略過，不會重複建立，也不會刪除任何資料。',
     migBuiltin:'匯入舊版網頁內建資料（範例）', migPaste:'或貼上舊版資料 JSON', migPastePh:'{"meetings":[...],"kids":[...],"prep":{...}}', migRun:'匯入貼上的資料',
@@ -289,9 +289,9 @@ const I18N = {
   },
   en: {
     title:'LKIC Bible Study Group', subtitle:'Meeting dates, study passages and serving roles in one place', checking:'Checking sign-in…', retry:'Try again',
-    loginTitle:'Welcome to LKIC Bible Study Group', loginDesc:'Sign in with your Google account. New accounts need an admin’s approval before they can view or edit.',
+    loginTitle:'Welcome to LKIC Bible Study Group', loginDesc:'Sign in with your Google account.',
     loginBtn:'Sign in with Google', loginShort:'Sign in with Google', loggingIn:'Signing in…', logout:'Sign out', loginToReg:'Sign in with Google to sign up', loginToTick:'Sign in to tick items off',
-    loginFirst:'Please sign in with Google first', adminOnly:'Only admins can add or edit meetings', pendingShort:'Your account is waiting for approval before you can edit', loggedInAgain:'Signed in. Tap submit again.',
+    loginFirst:'Please sign in with Google first', adminOnly:'Only admins can add or edit meetings', pendingShort:'This account is disabled and can\'t edit', loggedInAgain:'Signed in. Tap submit again.',
     publicKids:'Children’s details are visible only to their parent, children’s ministry servers and admins after signing in.',
     inapp:'You are in an in-app browser (LINE, Facebook…), where Google blocks sign-in. Use the menu to open this page in Safari or Chrome.',
     pendTitle:'Waiting for approval', pendDesc:'You can browse everything. To edit or sign up, ask a group admin to approve your account; this page updates automatically once approved.',
@@ -312,7 +312,7 @@ const I18N = {
     g1:'Toddlers 0–3', g2:'Preschool 4–6', g3:'Kids 7–12', g4:'Teens 13+', withNote:'{0} with notes', servingThis:'Serving this time: ',
     parent:'Parent: ', prepH:'Server preparation', prepDone:'{0} of {1} done', prepNone:'No preparation items for this meeting yet.',
     prepNoneMember:'An admin or children’s server hasn’t added preparation items yet.', prepCreate:'Add default items', prepAddPh:'Add an item…', add:'Add', remove:'Remove',
-    membersH:'Members', membersDesc:'Approve new members, assign children’s servers or admins, or disable accounts. You can’t change your own access.',
+    membersH:'Members', membersDesc:'Everyone who has signed in with Google is listed here. Assign children’s servers or admins, or disable accounts. You can’t change your own access.',
     rolePending:'Not approved', roleMember:'Member', roleAdmin:'Admin', kidsServant:'Children’s server', active:'Active', you:' (you)', waiting:'Waiting', noUsers:'No members yet.',
     migH:'Import (old page)', migDesc:'Copy data from the old page into the cloud. Safe to run again: existing records are skipped, nothing is duplicated or deleted.',
     migBuiltin:'Import the old page’s built-in data (samples)', migPaste:'Or paste the old page’s JSON', migPastePh:'{"meetings":[...],"kids":[...],"prep":{...}}', migRun:'Import pasted data',
@@ -341,7 +341,8 @@ let me = null, profile = null, unsubProfile = null, unsubs = [], loginErr = null
 let meetings = [], regs = [], tasks = [], users = [];
 let editingM = null, editingR = null, writes = 0;
 
-const approved = () => !!profile && profile.active === true && (profile.role === 'member' || profile.role === 'admin');
+// 登入即為一般成員，不需要審核；舊資料中的 pending 也視為一般成員。帳號被停用（active=false）時不能編輯
+const approved = () => !!profile && profile.active === true && ['pending', 'member', 'admin'].includes(profile.role);
 const isAdmin = () => approved() && profile.role === 'admin';
 const isKidsSv = () => approved() && profile.kidsServant === true;
 const canSeeKids = () => isAdmin() || isKidsSv();
@@ -508,8 +509,8 @@ async function ensureProfile(u) {
   const base = { displayName: (u.displayName || '').slice(0, 80), photoURL: safeUrl(u.photoURL), email: u.email || '' };
   const s = await F.getDoc(ref);
   if (!s.exists()) {
-    // 首次登入：只能建立「未核准」的帳號，權限由管理員在後台設定
-    await F.setDoc(ref, { uid: u.uid, ...base, role: 'pending', active: true, kidsServant: false, lang,
+    // 首次登入：自動成為一般成員；管理員與兒童服事者權限由管理員設定
+    await F.setDoc(ref, { uid: u.uid, ...base, role: 'member', active: true, kidsServant: false, lang,
       createdBy: u.uid, createdAt: F.serverTimestamp(), updatedBy: u.uid, updatedAt: F.serverTimestamp() });
   } else {
     const d = s.data();
@@ -563,8 +564,7 @@ function render() {
   if (!booted) return;
   $('#addM').hidden = !!me && approved() && !isAdmin();
   $('#navMembers').hidden = !isAdmin();
-  const pc = users.filter(u => u.role === 'pending' && u.active !== false).length;
-  $('#pendBadge').hidden = !(isAdmin() && pc); $('#pendBadge').textContent = pc;
+  $('#pendBadge').hidden = true;
   renderList(); renderKids(); if (isAdmin()) renderMembers();
   route();
 }
@@ -630,15 +630,15 @@ function sessionGet(k) { try { return sessionStorage.getItem(k); } catch (e) { r
 function sessionSet(k, v) { try { sessionStorage.setItem(k, v); } catch (e) {} }
 
 function renderMembers() {
-  const order = { pending: 0, member: 1, admin: 2 };
+  const order = { admin: 0, member: 1, pending: 1 };
   const list = [...users].sort((a, b) => (order[a.role] ?? 3) - (order[b.role] ?? 3) || String(a.displayName || a.email).localeCompare(String(b.displayName || b.email)));
   if (!list.length) { $('#memList').innerHTML = `<li class="note">${esc(t('noUsers'))}</li>`; return; }
   $('#memList').innerHTML = list.map(u => {
     const self = u.id === me.uid, dis = self ? 'disabled' : '', p = safeUrl(u.photoURL);
     return `<li><span>${p ? `<img src="${esc(p)}" alt="" referrerpolicy="no-referrer">` : '<span class="ph" style="display:block"></span>'}</span>
-      <div class="nm"><b>${esc(u.displayName || u.email)}${self ? esc(t('you')) : ''}</b>${u.role === 'pending' && u.active !== false ? ` <span class="pend">${esc(t('waiting'))}</span>` : ''}<span>${esc(u.email)}</span></div>
+      <div class="nm"><b>${esc(u.displayName || u.email)}${self ? esc(t('you')) : ''}</b><span>${esc(u.email)}</span></div>
       <div class="ctl">
-        <select data-uid="${esc(u.id)}" data-f="role" aria-label="role" ${dis}>${['pending', 'member', 'admin'].map(r => `<option value="${r}" ${u.role === r ? 'selected' : ''}>${esc(t('role' + r[0].toUpperCase() + r.slice(1)))}</option>`).join('')}</select>
+        <select data-uid="${esc(u.id)}" data-f="role" aria-label="role" ${dis}>${['member', 'admin'].map(r => `<option value="${r}" ${(u.role === r || (r === 'member' && u.role === 'pending')) ? 'selected' : ''}>${esc(t('role' + r[0].toUpperCase() + r.slice(1)))}</option>`).join('')}</select>
         <label><input type="checkbox" data-uid="${esc(u.id)}" data-f="kidsServant" ${u.kidsServant ? 'checked' : ''} ${dis}>${esc(t('kidsServant'))}</label>
         <label><input type="checkbox" data-uid="${esc(u.id)}" data-f="active" ${u.active !== false ? 'checked' : ''} ${dis}>${esc(t('active'))}</label>
       </div></li>`;
