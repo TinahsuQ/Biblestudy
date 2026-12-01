@@ -248,6 +248,12 @@ main>#v-kids{max-width:none}
 }
 @media(max-width:360px){.roles{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){button:active{transform:none}}
+.barbtns{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.barbtns .sec{min-height:44px}
+a.btn.dl{display:inline-flex;align-items:center;text-decoration:none;color:var(--ink)}
+#imgDlg{width:min(520px,94vw);max-height:92vh;overflow:auto}
+.imgwrap{background:var(--plum2);border-radius:16px;padding:10px;margin-bottom:10px}
+.imgwrap img{display:block;width:100%;height:auto;border-radius:10px;-webkit-touch-callout:default}
 </style>
 </head>
 <body>
@@ -291,7 +297,7 @@ main>#v-kids{max-width:none}
 
   <!-- 查經聚會 -->
   <section id="v-schedule" hidden>
-    <div class="bar"><div><h2 data-i18n="scheduleH">聚會時間表</h2><p class="sub" id="schedSub"></p></div><button class="pri" id="addM" type="button" data-i18n="addMeeting">＋ 新增聚會</button></div>
+    <div class="bar"><div><h2 data-i18n="scheduleH">聚會時間表</h2><p class="sub" id="schedSub"></p></div><div class="barbtns"><button class="sec" id="shareImg" type="button" data-i18n="saveImg">存成圖片</button><button class="pri" id="addM" type="button" data-i18n="addMeeting">＋ 新增聚會</button></div></div>
     <div id="list"></div>
     <details class="pastbox" id="pastBox" hidden><summary id="pastSum"></summary><div id="pastList"></div></details>
   </section>
@@ -346,6 +352,12 @@ main>#v-kids{max-width:none}
   <footer class="foot"><span class="mark">LKIC</span><span data-i18n="footer">查經小組・願主賜福每一次的相聚</span><p class="adminlink" id="adminLink" hidden><a href="#members" data-i18n="tabMembers">成員管理</a></p></footer>
 </main>
 
+<dialog id="imgDlg">
+  <h3 data-i18n="imgTitle">分享聚會資訊</h3>
+  <div class="imgwrap"><img id="imgOut" alt=""></div>
+  <p class="note" data-i18n="imgHint">手機：長按圖片可「儲存到照片」，再傳到 LINE 群組。</p>
+  <div class="acts" style="margin-top:12px"><button class="pri" type="button" id="imgShare" data-i18n="imgShare">分享到 LINE…</button><a class="btn dl" id="imgDl" data-i18n="imgDl">下載圖片</a><button type="button" id="imgClose" data-i18n="close">關閉</button></div>
+</dialog>
 <dialog id="dlg"><form id="mForm" method="dialog" novalidate>
   <h3 id="dTitle"></h3>
   <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px">
@@ -402,7 +414,7 @@ const I18N = {
     pendTitle:'帳號等待核准', pendDesc:'你可以瀏覽所有內容。要編輯或報名，請通知小組管理員核准你的帳號，核准後此頁會自動更新。',
     disabledTitle:'帳號已停用', disabledDesc:'此帳號目前無法使用，如有疑問請聯絡小組管理員。', signedInAs:'目前登入：{0}',
     tabSchedule:'查經聚會', tabKids:'兒童服事', tabMembers:'成員管理', back:'← 返回', footer:'查經小組・願主賜福每一次的相聚', upcomingN:'接下來有 {0} 場聚會', noUpcoming:'目前沒有即將到來的聚會', pastN:'過去的聚會（{0}）',
-    scheduleH:'聚會時間表', addMeeting:'＋ 新增聚會', emptyAdmin:'還沒有聚會，按「新增聚會」開始安排。', emptyMember:'目前還沒有安排聚會。管理員新增後，不用登入也能在這裡查看。',
+    scheduleH:'聚會時間表', addMeeting:'＋ 新增聚會', emptyAdmin:'還沒有聚會，按「新增聚會」開始安排。', emptyMember:'目前還沒有安排聚會。管理員新增後，不用登入也能在這裡查看。', saveImg:'存成圖片', imgTitle:'分享聚會資訊', imgHint:'手機：長按圖片可「儲存到照片」，再傳到 LINE 群組。', imgShare:'分享到 LINE…', imgDl:'下載圖片', close:'關閉', imgNone:'目前沒有即將到來的聚會', imgUpcoming:'近期聚會', imgMaking:'正在產生圖片…', imgFail:'圖片產生失敗，請再試一次', imgFooter:'願主賜福每一次的相聚',
     next:'下一次聚會', leader:'帶領：', meal:'餐點服事', kidsServe:'兒童服事', regCount:'報名兒童', persons:'{0} 位',
     unclaimed:'尚待安排', edit:'編輯', kidsBtn:'兒童報名與活動',
     dlgAdd:'新增聚會', dlgEdit:'編輯聚會', fDate:'日期', fTime:'時間', fBook:'經文範圍', fBookPh:'例：約翰福音 1:1-18', fTopic:'查經主題',
@@ -442,7 +454,7 @@ const I18N = {
     pendTitle:'Waiting for approval', pendDesc:'You can browse everything. To edit or sign up, ask a group admin to approve your account; this page updates automatically once approved.',
     disabledTitle:'Account disabled', disabledDesc:'This account is currently disabled. Please contact a group admin.', signedInAs:'Signed in as {0}',
     tabSchedule:'Bible study', tabKids:'Children', tabMembers:'Members', back:'← Back', footer:'Bible Study Group · May the Lord bless every gathering', upcomingN:'{0} upcoming meeting(s)', noUpcoming:'No upcoming meetings', pastN:'Past meetings ({0})',
-    scheduleH:'Meeting schedule', addMeeting:'+ Add meeting', emptyAdmin:'No meetings yet. Tap “Add meeting” to start.', emptyMember:'No meetings scheduled yet. Once an admin adds them, anyone can see them here without signing in.',
+    scheduleH:'Meeting schedule', addMeeting:'+ Add meeting', emptyAdmin:'No meetings yet. Tap “Add meeting” to start.', emptyMember:'No meetings scheduled yet. Once an admin adds them, anyone can see them here without signing in.', saveImg:'Save as image', imgTitle:'Share meeting info', imgHint:'On your phone, long-press the image to save it, then send it to your LINE group.', imgShare:'Share to LINE…', imgDl:'Download image', close:'Close', imgNone:'No upcoming meetings', imgUpcoming:'Upcoming meetings', imgMaking:'Making the image…', imgFail:'Couldn’t make the image. Please try again.', imgFooter:'May the Lord bless every gathering',
     next:'Next meeting', leader:'Led by ', meal:'Meals', kidsServe:'Children’s ministry', regCount:'Children signed up', persons:'{0}',
     unclaimed:'Not assigned', edit:'Edit', kidsBtn:'Children sign-up & activity',
     dlgAdd:'Add meeting', dlgEdit:'Edit meeting', fDate:'Date', fTime:'Time', fBook:'Passage', fBookPh:'e.g. John 1:1-18', fTopic:'Topic',
@@ -838,6 +850,134 @@ $('#list').onclick = e => {
   if (b.dataset.edit) { if (!requireEditor()) return; if (!isAdmin()) { toast(t('adminOnly'), true); return; } openM(meetings.find(m => m.id === b.dataset.edit)); }
   if (b.dataset.kids) { sessionSet('lkic-pick', b.dataset.kids); $('#pick').value = b.dataset.kids; location.hash = 'kids'; renderKids(); scrollTo(0, 0); }
 };
+
+// ================= 存成圖片（分享到 LINE） =================
+const IMG = { W: 1080, P: 64 };
+const SERIF = '"Noto Serif TC", serif', SANS = '"Noto Sans TC", "PingFang TC", sans-serif', LATIN = '"Cormorant Garamond", "Noto Serif TC", serif';
+function tokens(s) { return String(s).match(/[⺀-鿿豈-﫿＀-￯　-〿]|[^\s⺀-鿿豈-﫿＀-￯　-〿]+|\s+/g) || []; }
+function wrap(ctx, text, maxW) {
+  const lines = []; let line = '';
+  for (const tk of tokens(text)) {
+    if (tk === '\n') { lines.push(line); line = ''; continue; }
+    const test = line + tk;
+    if (ctx.measureText(test).width > maxW && line.trim()) { lines.push(line.trimEnd()); line = tk.trimStart(); }
+    else line = test;
+  }
+  if (line.trim()) lines.push(line.trimEnd());
+  return lines.length ? lines : [''];
+}
+function rrect(ctx, x, y, w, h, r) { ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r); ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath(); }
+// draw=false 只計算高度；draw=true 真正畫出
+function paintShare(ctx, list, draw) {
+  const { W, P } = IMG; let y = P + 8;
+  const text = (s, x, yy, font, color, align) => { if (!draw) return; ctx.font = font; ctx.fillStyle = color; ctx.textAlign = align || 'left'; ctx.textBaseline = 'alphabetic'; ctx.fillText(s, x, yy); };
+  // 標頭
+  y += 70; text('LKIC 查經小組', P, y, `700 72px ${SERIF}`, '#26425f');
+  y += 56; text(t('verse'), P, y, `500 30px ${SERIF}`, '#36506c');
+  y += 40; text(t('verseRef'), P, y, `400 24px ${SERIF}`, '#7d8fa3');
+  y += 64; text(t('imgUpcoming'), P, y, `500 28px ${SANS}`, '#6f7f91');
+  if (draw) { ctx.strokeStyle = '#d5e1ee'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(P + 150 + (lang === 'en' ? 90 : 0), y - 9); ctx.lineTo(W - P, y - 9); ctx.stroke(); }
+  y += 28;
+  const n = nextM();
+  list.forEach(m => {
+    const f = fmt(m.date), isNext = n && n.id === m.id;
+    const cx = P, cw = W - P * 2, dcol = 176, bx = cx + dcol + 40, bw = cw - dcol - 40 - 36;
+    let by = y + 44;
+    const parts = [];
+    if (isNext || m.tag) { parts.push(['tags', by]); by += 52; }
+    ctx.font = `700 44px ${SERIF}`; const tl = wrap(ctx, m.topic || m.book, bw);
+    tl.forEach(() => { by += 58; }); parts.push(['title', by, tl]);
+    by += 52; parts.push(['ref', by]);
+    const rows = [[t('meal'), (m.meal || []).join('、') || t('unclaimed')], [t('kidsServe'), (m.kid || []).join('、') || t('unclaimed')]];
+    if (m.kidsActivity) rows.push([t('kidsAct'), m.kidsActivity]);
+    if (m.parentHelp) rows.push([t('actHelp'), m.parentHelp]);
+    by += 28;
+    const rowLayout = rows.map(([lab, val]) => { ctx.font = `500 30px ${SANS}`; const vl = wrap(ctx, val, bw - 52); const top = by, hh = 104 + (vl.length - 1) * 44; by += hh + 14; return { lab, vl, top, h: hh }; });
+    by += 24;
+    const ch = Math.max(by - y, 330);
+    if (draw) {
+      ctx.save(); ctx.shadowColor = 'rgba(50,95,145,.16)'; ctx.shadowBlur = 36; ctx.shadowOffsetY = 12;
+      rrect(ctx, cx, y, cw, ch, 36); ctx.fillStyle = '#ffffff'; ctx.fill(); ctx.restore();
+      ctx.save(); rrect(ctx, cx, y, cw, ch, 36); ctx.clip();
+      const g = ctx.createLinearGradient(0, y, 0, y + ch); g.addColorStop(0, isNext ? '#e2eefa' : '#eef4fa'); g.addColorStop(1, '#f8fbfe');
+      ctx.fillStyle = g; ctx.fillRect(cx, y, dcol, ch); ctx.restore();
+      ctx.setLineDash([6, 8]); ctx.strokeStyle = '#d5e1ee'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(cx + dcol, y + 20); ctx.lineTo(cx + dcol, y + ch - 20); ctx.stroke(); ctx.setLineDash([]);
+      if (isNext) { rrect(ctx, cx, y, cw, ch, 36); ctx.strokeStyle = '#9fbfe0'; ctx.lineWidth = 3; ctx.stroke(); }
+      const mx = cx + dcol / 2; let dy = y + 70;
+      text(f.m, mx, dy, `600 32px ${LATIN}`, '#4b7099', 'center');
+      dy += 104; text(String(f.d), mx, dy, `600 108px ${LATIN}`, '#3f6994', 'center');
+      dy += 48; text(f.w, mx, dy, `500 28px ${SANS}`, '#26384d', 'center');
+      if (m.time) { dy += 46; text(m.time, mx, dy, `600 34px ${LATIN}`, '#26384d', 'center'); }
+      dy += 40; text(String(f.y), mx, dy, `400 22px ${SANS}`, '#8a99aa', 'center');
+      parts.forEach(([k, py, extra]) => {
+        if (k === 'tags') {
+          let tx = bx; ctx.font = `500 24px ${SANS}`;
+          const pill = (s, bg, fg) => { const w = ctx.measureText(s).width + 36; rrect(ctx, tx, py - 4, w, 44, 22); ctx.fillStyle = bg; ctx.fill(); text(s, tx + 18, py + 27, `500 24px ${SANS}`, fg); ctx.font = `500 24px ${SANS}`; tx += w + 12; };
+          if (isNext) pill(t('next'), '#4a77a6', '#fff');
+          if (m.tag) pill(m.tag, '#edf3f9', '#26384d');
+        } else if (k === 'title') {
+          extra.forEach((ln, i) => text(ln, bx, py - (extra.length - 1 - i) * 58, `700 44px ${SERIF}`, '#1f3247'));
+        } else if (k === 'ref') {
+          ctx.font = `500 30px ${SERIF}`; const bkw = ctx.measureText(m.book).width;
+          text(m.book, bx, py, `500 30px ${SERIF}`, '#4b7099');
+          if (m.leader) text(t('leader') + m.leader, bx + Math.min(bkw + 32, bw * .6), py, `400 28px ${SANS}`, '#5f6f82');
+        }
+      });
+      rowLayout.forEach(rw => {
+        rrect(ctx, bx, rw.top, bw, rw.h, 22); ctx.fillStyle = '#f1f6fb'; ctx.fill();
+        text(rw.lab, bx + 24, rw.top + 36, `500 23px ${SANS}`, '#7d8fa3');
+        rw.vl.forEach((ln, i) => text(ln, bx + 24, rw.top + 80 + i * 44, `500 30px ${SANS}`, '#1f3247'));
+      });
+    }
+    y += ch + 32;
+  });
+  y += 20;
+  text(t('imgFooter'), W / 2, y + 10, `500 26px ${SERIF}`, '#4b7099', 'center');
+  y += 50; text(location.host + location.pathname.replace(/index\.html$/, ''), W / 2, y, `400 22px ${SANS}`, '#8a99aa', 'center');
+  return y + P;
+}
+async function makeShareImage() {
+  const td = localDay(), list = sorted().filter(m => m.date >= td).slice(0, 4);
+  if (!list.length) { toast(t('imgNone'), true); return null; }
+  toast(t('imgMaking'));
+  // 先確定字型已載入（只下載用得到的字）
+  const sample = ['LKIC 查經小組', t('verse'), t('verseRef'), t('imgUpcoming'), t('imgFooter'), t('next'), t('leader'), t('meal'), t('kidsServe'), t('kidsAct'), t('actHelp'), t('unclaimed'), '0123456789月:週日一二三四五六',
+    ...list.map(m => [m.topic, m.book, m.leader, m.tag, (m.meal || []).join('、'), (m.kid || []).join('、'), m.kidsActivity, m.parentHelp, fmt(m.date).w, fmt(m.date).m].join(''))].join('');
+  try { await Promise.all([`700 44px ${SERIF}`, `500 30px ${SERIF}`, `500 30px ${SANS}`, `600 108px ${LATIN}`].map(f => document.fonts.load(f, sample))); } catch (e) {}
+  const c = document.createElement('canvas'); c.width = IMG.W; c.height = 400;
+  let ctx = c.getContext('2d');
+  const H = Math.ceil(paintShare(ctx, list, false));
+  c.height = H; ctx = c.getContext('2d');
+  const bg = ctx.createLinearGradient(0, 0, 0, H); bg.addColorStop(0, '#dce9f6'); bg.addColorStop(.25, '#eef4fa'); bg.addColorStop(1, '#f7f9fc');
+  ctx.fillStyle = bg; ctx.fillRect(0, 0, IMG.W, H);
+  const glow = ctx.createRadialGradient(IMG.W - 120, 40, 10, IMG.W - 120, 40, 420); glow.addColorStop(0, 'rgba(255,240,205,.9)'); glow.addColorStop(1, 'rgba(255,240,205,0)');
+  ctx.fillStyle = glow; ctx.fillRect(0, 0, IMG.W, 600);
+  paintShare(ctx, list, true);
+  return await new Promise(res => c.toBlob(res, 'image/png'));
+}
+let shareFile = null, shareUrl = null;
+$('#shareImg').onclick = async () => {
+  const btn = $('#shareImg'); btn.disabled = true;
+  try {
+    const blob = await makeShareImage(); if (!blob) return;
+    if (shareUrl) URL.revokeObjectURL(shareUrl);
+    shareUrl = URL.createObjectURL(blob);
+    const name = 'LKIC-' + localDay() + '.png';
+    shareFile = new File([blob], name, { type: 'image/png' });
+    $('#imgOut').src = shareUrl; $('#imgOut').alt = t('imgTitle');
+    $('#imgDl').href = shareUrl; $('#imgDl').download = name;
+    let canShare = false; try { canShare = !!(navigator.canShare && navigator.canShare({ files: [shareFile] })); } catch (e) {}
+    $('#imgShare').hidden = !canShare;
+    try { $('#imgDlg').showModal(); } catch (e) { $('#imgDlg').setAttribute('open', ''); }
+  } catch (e) { console.error(e); toast(t('imgFail'), true); }
+  finally { btn.disabled = false; }
+};
+$('#imgShare').onclick = async () => {
+  if (!shareFile) return;
+  try { await navigator.share({ files: [shareFile], title: 'LKIC 查經小組' }); }
+  catch (e) { if (e && e.name !== 'AbortError') toast(t('imgFail'), true); }
+};
+$('#imgClose').onclick = () => $('#imgDlg').close();
 
 // ================= 兒童報名 =================
 $('#pick').onchange = () => { sessionSet('lkic-pick', pickedId()); resetReg(); renderKids(); };
