@@ -818,11 +818,11 @@ function renderKids() {
   if (canSeeKids()) {
     const g = [['g1', 0, 3], ['g2', 4, 6], ['g3', 7, 12], ['g4', 13, 99]].map(([l, a, b]) => [t(l), ks.filter(k => k.age >= a && k.age <= b).length]).filter(x => x[1]);
     const al = ks.filter(k => k.note).length;
-    $('#kSum').innerHTML = `<h3>${esc(m.book)}　${esc(t('totalKids', ks.length))}</h3><div class="chips">${g.map(([l, c]) => `<span class="chip">${esc(l)}：${c}</span>`).join('')}${al ? `<span class="chip hot">${esc(t('withNote', al))}</span>` : ''}</div><p style="margin:0">${esc(t('servingThis'))}${people(m.kid)}</p>`;
+    $('#kSum').innerHTML = `<h3>${esc(t('totalKids', ks.length))}</h3><div class="chips">${g.map(([l, c]) => `<span class="chip">${esc(l)}：${c}</span>`).join('')}${al ? `<span class="chip hot">${esc(t('withNote', al))}</span>` : ''}</div><p style="margin:0">${esc(t('servingThis'))}${people(m.kid)}</p>`;
   } else if (!approved()) {
-    $('#kSum').innerHTML = `<h3>${esc(m.book)}　${esc(t('totalKids', m.kidsCount || 0))}</h3><p style="margin:4px 0 0">${esc(t('servingThis'))}${people(m.kid)}</p><p class="note" style="margin:8px 0 0">${esc(t('publicKids'))}</p>`;
+    $('#kSum').innerHTML = `<h3>${esc(t('totalKids', m.kidsCount || 0))}</h3><p style="margin:4px 0 0">${esc(t('servingThis'))}${people(m.kid)}</p><p class="note" style="margin:8px 0 0">${esc(t('publicKids'))}</p>`;
   } else {
-    $('#kSum').innerHTML = `<h3>${esc(m.book)}　${esc(t('totalKids', m.kidsCount || 0))}</h3><p style="margin:6px 0 0">${esc(t('mineCount', ks.length))}</p><p style="margin:4px 0 0">${esc(t('servingThis'))}${people(m.kid)}</p><p class="note" style="margin:8px 0 0">${esc(t('privacy'))}</p>`;
+    $('#kSum').innerHTML = `<h3>${esc(t('totalKids', m.kidsCount || 0))}</h3><p style="margin:6px 0 0">${esc(t('mineCount', ks.length))}</p><p style="margin:4px 0 0">${esc(t('servingThis'))}${people(m.kid)}</p><p class="note" style="margin:8px 0 0">${esc(t('privacy'))}</p>`;
   }
   $('#kListH').textContent = approved() ? t(canSeeKids() ? 'regList' : 'myRegs') : '';
   if (!editingR) $('#kSubmit').textContent = t(approved() ? 'submitReg' : 'loginToReg');
