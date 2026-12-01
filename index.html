@@ -254,6 +254,20 @@ a.btn.dl{display:inline-flex;align-items:center;text-decoration:none;color:var(-
 #imgDlg{width:min(520px,94vw);max-height:92vh;overflow:auto}
 .imgwrap{background:var(--plum2);border-radius:16px;padding:10px;margin-bottom:10px}
 .imgwrap img{display:block;width:100%;height:auto;border-radius:10px;-webkit-touch-callout:default}
+.flabel{display:block;font-size:13.5px;color:var(--mute);letter-spacing:.04em;margin-bottom:4px}
+.srow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr) auto;gap:8px;align-items:center;margin-bottom:8px}
+.srow input{margin:0}
+.srow .x{min-height:44px;padding:0 12px;border:0;background:none;color:var(--mute);font-size:20px;line-height:1}
+#addSongRow{min-height:40px;font-size:14px}
+.worship{margin:0 0 14px;padding:12px 16px;border-radius:14px;background:linear-gradient(135deg,#f4f8fc,#eef4fa);border:1px solid var(--line)}
+.worship .wh{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline;margin-bottom:6px}
+.worship .wh b{font-size:12px;color:var(--mute);font-weight:500;letter-spacing:.06em}
+.worship .wh span{font-weight:600}
+.worship ol{margin:0;padding-left:1.4em}
+.worship li{padding:2px 0}
+.worship a{color:var(--soft);text-underline-offset:3px}
+@media(prefers-color-scheme:dark){.worship{background:var(--plum2)}}
+@media(max-width:600px){.srow{grid-template-columns:minmax(0,1fr) auto}.srow input[name=surl]{grid-column:1/2}.srow .x{grid-row:1/3;grid-column:2}}
 </style>
 </head>
 <body>
@@ -369,6 +383,8 @@ a.btn.dl{display:inline-flex;align-items:center;text-decoration:none;color:var(-
     <label><span data-i18n="fTag">特別標記</span><input name="tag" maxlength="20" data-i18n-ph="fTagPh" placeholder="例：聖誕聚會"></label>
     <label class="full"><span data-i18n="fMeal">餐點服事（多人用頓號、分隔）</span><input name="meal" maxlength="200"></label>
     <label class="full"><span data-i18n="fKid">兒童服事（多人用頓號、分隔）</span><input name="kid" maxlength="200"></label>
+    <label class="full"><span data-i18n="fWorship">詩歌帶領（弟兄姊妹名字）</span><input name="worship" maxlength="40" autocomplete="off"></label>
+    <div class="full"><span class="flabel" data-i18n="fSongs">詩歌（名稱與連結）</span><div id="songRows"></div><button type="button" class="sec" id="addSongRow" data-i18n="addSongRow">＋ 新增一首詩歌</button></div>
   </div>
   <div class="acts" style="margin-top:16px;justify-content:space-between">
     <button type="button" class="ghost" id="dDel" data-i18n="delMeeting">刪除這次聚會</button>
@@ -414,7 +430,8 @@ const I18N = {
     pendTitle:'帳號等待核准', pendDesc:'你可以瀏覽所有內容。要編輯或報名，請通知小組管理員核准你的帳號，核准後此頁會自動更新。',
     disabledTitle:'帳號已停用', disabledDesc:'此帳號目前無法使用，如有疑問請聯絡小組管理員。', signedInAs:'目前登入：{0}',
     tabSchedule:'查經聚會', tabKids:'兒童服事', tabMembers:'成員管理', back:'← 返回', footer:'查經小組・願主賜福每一次的相聚', upcomingN:'接下來有 {0} 場聚會', noUpcoming:'目前沒有即將到來的聚會', pastN:'過去的聚會（{0}）',
-    scheduleH:'聚會時間表', addMeeting:'＋ 新增聚會', emptyAdmin:'還沒有聚會，按「新增聚會」開始安排。', emptyMember:'目前還沒有安排聚會。管理員新增後，不用登入也能在這裡查看。', saveImg:'存成圖片', imgTitle:'分享聚會資訊', imgHint:'按「存到相簿」後，在跳出的選單選「儲存影像」就會存進手機相簿；選 LINE 可直接傳到群組。也可以長按圖片，選「加入照片」。', imgHintDesk:'電腦請按「下載圖片」。手機也可以長按圖片，選「加入照片」或「儲存圖片」。', imgShare:'存到相簿／分享', imgDl:'下載圖片', close:'關閉', imgNone:'目前沒有即將到來的聚會', imgUpcoming:'近期聚會', imgMaking:'正在產生圖片…', imgFail:'圖片產生失敗，請再試一次', imgFooter:'願主賜福每一次的相聚',
+    scheduleH:'聚會時間表', addMeeting:'＋ 新增聚會', emptyAdmin:'還沒有聚會，按「新增聚會」開始安排。', fWorship:'詩歌帶領（弟兄姊妹名字）', fSongs:'詩歌（名稱與連結）', addSongRow:'＋ 新增一首詩歌', songName:'詩歌名稱', songUrl:'連結（YouTube 等，選填）', worshipBy:'詩歌帶領', songsLbl:'詩歌', listen:'聆聽', removeSong:'移除這首', badUrl:'詩歌連結請以 https:// 開頭',
+    emptyMember:'目前還沒有安排聚會。管理員新增後，不用登入也能在這裡查看。', saveImg:'存成圖片', imgTitle:'分享聚會資訊', imgHint:'按「存到相簿」後，在跳出的選單選「儲存影像」就會存進手機相簿；選 LINE 可直接傳到群組。也可以長按圖片，選「加入照片」。', imgHintDesk:'電腦請按「下載圖片」。手機也可以長按圖片，選「加入照片」或「儲存圖片」。', imgShare:'存到相簿／分享', imgDl:'下載圖片', close:'關閉', imgNone:'目前沒有即將到來的聚會', imgUpcoming:'近期聚會', imgMaking:'正在產生圖片…', imgFail:'圖片產生失敗，請再試一次', imgFooter:'願主賜福每一次的相聚',
     next:'下一次聚會', leader:'帶領：', meal:'餐點服事', kidsServe:'兒童服事', regCount:'報名兒童', persons:'{0} 位',
     unclaimed:'尚待安排', edit:'編輯', kidsBtn:'兒童報名與活動',
     dlgAdd:'新增聚會', dlgEdit:'編輯聚會', fDate:'日期', fTime:'時間', fBook:'經文範圍', fBookPh:'例：約翰福音 1:1-18', fTopic:'查經主題',
@@ -454,7 +471,8 @@ const I18N = {
     pendTitle:'Waiting for approval', pendDesc:'You can browse everything. To edit or sign up, ask a group admin to approve your account; this page updates automatically once approved.',
     disabledTitle:'Account disabled', disabledDesc:'This account is currently disabled. Please contact a group admin.', signedInAs:'Signed in as {0}',
     tabSchedule:'Bible study', tabKids:'Children', tabMembers:'Members', back:'← Back', footer:'Bible Study Group · May the Lord bless every gathering', upcomingN:'{0} upcoming meeting(s)', noUpcoming:'No upcoming meetings', pastN:'Past meetings ({0})',
-    scheduleH:'Meeting schedule', addMeeting:'+ Add meeting', emptyAdmin:'No meetings yet. Tap “Add meeting” to start.', emptyMember:'No meetings scheduled yet. Once an admin adds them, anyone can see them here without signing in.', saveImg:'Save as image', imgTitle:'Share meeting info', imgHint:'Tap “Save to Photos”, then choose “Save Image” to put it in your photo album, or choose LINE to send it to your group. You can also long-press the image and choose “Add to Photos”.', imgHintDesk:'On a computer, tap “Download image”. On a phone you can also long-press the image and choose “Add to Photos”.', imgShare:'Save to Photos / Share', imgDl:'Download image', close:'Close', imgNone:'No upcoming meetings', imgUpcoming:'Upcoming meetings', imgMaking:'Making the image…', imgFail:'Couldn’t make the image. Please try again.', imgFooter:'May the Lord bless every gathering',
+    scheduleH:'Meeting schedule', addMeeting:'+ Add meeting', emptyAdmin:'No meetings yet. Tap “Add meeting” to start.', fWorship:'Worship leader (name)', fSongs:'Songs (title and link)', addSongRow:'+ Add a song', songName:'Song title', songUrl:'Link (YouTube etc., optional)', worshipBy:'Worship led by', songsLbl:'Songs', listen:'Listen', removeSong:'Remove this song', badUrl:'Song links must start with https://',
+    emptyMember:'No meetings scheduled yet. Once an admin adds them, anyone can see them here without signing in.', saveImg:'Save as image', imgTitle:'Share meeting info', imgHint:'Tap “Save to Photos”, then choose “Save Image” to put it in your photo album, or choose LINE to send it to your group. You can also long-press the image and choose “Add to Photos”.', imgHintDesk:'On a computer, tap “Download image”. On a phone you can also long-press the image and choose “Add to Photos”.', imgShare:'Save to Photos / Share', imgDl:'Download image', close:'Close', imgNone:'No upcoming meetings', imgUpcoming:'Upcoming meetings', imgMaking:'Making the image…', imgFail:'Couldn’t make the image. Please try again.', imgFooter:'May the Lord bless every gathering',
     next:'Next meeting', leader:'Led by ', meal:'Meals', kidsServe:'Children’s ministry', regCount:'Children signed up', persons:'{0}',
     unclaimed:'Not assigned', edit:'Edit', kidsBtn:'Children sign-up & activity',
     dlgAdd:'Add meeting', dlgEdit:'Edit meeting', fDate:'Date', fTime:'Time', fBook:'Passage', fBookPh:'e.g. John 1:1-18', fTopic:'Topic',
@@ -720,6 +738,12 @@ function render() {
   route();
 }
 
+function worshipHTML(m) {
+  const ss = Array.isArray(m.songs) ? m.songs.filter(s => s && s.title) : [];
+  if (!m.worship && !ss.length) return '';
+  return `<div class="worship"><div class="wh"><b>${esc(t('worshipBy'))}</b><span>${m.worship ? esc(m.worship) : `<span class="empty">${esc(t('unclaimed'))}</span>`}</span></div>
+    ${ss.length ? `<ol>${ss.map(s => { const u = safeUrl(s.url); return `<li>${u ? `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(s.title)} ↗</a>` : esc(s.title)}</li>`; }).join('')}</ol>` : ''}</div>`;
+}
 function cardHTML(m, isNext, past) {
   const f = fmt(m.date);
   const kc = canSeeKids() ? regs.filter(r => r.meetingId === m.id).length : (m.kidsCount || 0);
@@ -729,6 +753,7 @@ function cardHTML(m, isNext, past) {
       ${isNext || m.tag ? `<div class="tags">${isNext ? `<span class="tag">${esc(t('next'))}</span>` : ''}${m.tag ? `<span class="tag alt">${esc(m.tag)}</span>` : ''}</div>` : ''}
       <h3>${esc(m.topic || m.book)}</h3>
       <p class="ref"><span class="bk">${esc(m.book)}</span>${m.leader ? `<span class="ld">${esc(t('leader'))}${esc(m.leader)}</span>` : ''}</p>
+      ${worshipHTML(m)}
       <dl class="roles">
         <div class="role"><dt>${esc(t('meal'))}</dt><dd>${people(m.meal)}</dd></div>
         <div class="role"><dt>${esc(t('kidsServe'))}</dt><dd>${people(m.kid)}</dd></div>
@@ -820,8 +845,20 @@ function openM(m) {
   const v = m || { date: '', time: '19:30', book: '', topic: '', leader: '', tag: '', meal: [], kid: [] };
   for (const k of ['date', 'time', 'book', 'topic', 'leader', 'tag']) mf.elements[k].value = v[k] || '';
   mf.elements.meal.value = (v.meal || []).join('、'); mf.elements.kid.value = (v.kid || []).join('、');
+  mf.elements.worship.value = v.worship || '';
+  $('#songRows').innerHTML = ''; const ss = Array.isArray(v.songs) && v.songs.length ? v.songs : [{ title: '', url: '' }]; ss.forEach(s => addSongRow(s));
   try { dlg.showModal(); } catch (e) { dlg.setAttribute('open', ''); }
 }
+function addSongRow(s) {
+  if ($$('#songRows .srow').length >= 10) return;
+  const d = document.createElement('div'); d.className = 'srow';
+  d.innerHTML = `<input name="stitle" maxlength="80" autocomplete="off"><input name="surl" type="url" inputmode="url" maxlength="300" autocomplete="off"><button type="button" class="x">×</button>`;
+  d.children[0].placeholder = t('songName'); d.children[1].placeholder = t('songUrl'); d.children[2].setAttribute('aria-label', t('removeSong'));
+  d.children[0].value = (s && s.title) || ''; d.children[1].value = (s && s.url) || '';
+  d.children[2].onclick = () => { d.remove(); if (!$$('#songRows .srow').length) addSongRow(); };
+  $('#songRows').append(d);
+}
+$('#addSongRow').onclick = () => { addSongRow(); const rows = $$('#songRows .srow'); rows[rows.length - 1].children[0].focus(); };
 $('#addM').onclick = () => { if (!requireEditor()) return; if (!isAdmin()) { toast(t('adminOnly'), true); return; } openM(null); };
 $('#dCancel').onclick = () => dlg.close();
 $('#dDel').onclick = () => {
@@ -840,6 +877,9 @@ mf.onsubmit = e => {
   const o = { date: f.date.value, time: f.time.value.slice(0, 5), book: f.book.value.trim().slice(0, 80), topic: f.topic.value.trim().slice(0, 80),
               leader: f.leader.value.trim().slice(0, 40), tag: f.tag.value.trim().slice(0, 20), meal: split(f.meal.value), kid: split(f.kid.value) };
   if (!/^\d{4}-\d{2}-\d{2}$/.test(o.date) || !o.book) { toast(t('needBook'), true); return; }
+  o.worship = f.worship.value.trim().slice(0, 40);
+  o.songs = $$('#songRows .srow').map(d => ({ title: d.children[0].value.trim().slice(0, 80), url: d.children[1].value.trim().slice(0, 300) })).filter(s => s.title).slice(0, 10);
+  if (o.songs.some(s => s.url && !/^https:\/\//i.test(s.url))) { toast(t('badUrl'), true); return; }
   if (editingM) write(F.updateDoc(F.doc(db, 'meetings', editingM), { ...o, ...stampUpd() }), t('mUpdated'));
   else write(F.addDoc(F.collection(db, 'meetings'), { ...o, ...stampNew() }), t('mAdded'));
   dlg.close();
@@ -888,7 +928,10 @@ function paintShare(ctx, list, draw) {
     ctx.font = `700 44px ${SERIF}`; const tl = wrap(ctx, m.topic || m.book, bw);
     tl.forEach(() => { by += 58; }); parts.push(['title', by, tl]);
     by += 52; parts.push(['ref', by]);
-    const rows = [[t('meal'), (m.meal || []).join('、') || t('unclaimed')], [t('kidsServe'), (m.kid || []).join('、') || t('unclaimed')]];
+    const rows = [];
+    const sgs = Array.isArray(m.songs) ? m.songs.filter(s => s && s.title) : [];
+    if (m.worship || sgs.length) rows.push([t('worshipBy'), (m.worship || t('unclaimed')) + (sgs.length ? '\n' + sgs.map((s, i) => (i + 1) + '. ' + s.title).join('\n') : '')]);
+    rows.push([t('meal'), (m.meal || []).join('、') || t('unclaimed')], [t('kidsServe'), (m.kid || []).join('、') || t('unclaimed')]);
     if (m.kidsActivity) rows.push([t('kidsAct'), m.kidsActivity]);
     if (m.parentHelp) rows.push([t('actHelp'), m.parentHelp]);
     by += 28;
@@ -941,8 +984,8 @@ async function makeShareImage() {
   if (!list.length) { toast(t('imgNone'), true); return null; }
   toast(t('imgMaking'));
   // 先確定字型已載入（只下載用得到的字）
-  const sample = ['LKIC 查經小組', t('verse'), t('verseRef'), t('imgUpcoming'), t('imgFooter'), t('next'), t('leader'), t('meal'), t('kidsServe'), t('kidsAct'), t('actHelp'), t('unclaimed'), '0123456789月:週日一二三四五六',
-    ...list.map(m => [m.topic, m.book, m.leader, m.tag, (m.meal || []).join('、'), (m.kid || []).join('、'), m.kidsActivity, m.parentHelp, fmt(m.date).w, fmt(m.date).m].join(''))].join('');
+  const sample = ['LKIC 查經小組', t('worshipBy'), t('verse'), t('verseRef'), t('imgUpcoming'), t('imgFooter'), t('next'), t('leader'), t('meal'), t('kidsServe'), t('kidsAct'), t('actHelp'), t('unclaimed'), '0123456789月:週日一二三四五六',
+    ...list.map(m => [m.worship, ...(m.songs || []).map(s => s && s.title), m.topic, m.book, m.leader, m.tag, (m.meal || []).join('、'), (m.kid || []).join('、'), m.kidsActivity, m.parentHelp, fmt(m.date).w, fmt(m.date).m].join(''))].join('');
   try { await Promise.all([`700 44px ${SERIF}`, `500 30px ${SERIF}`, `500 30px ${SANS}`, `600 108px ${LATIN}`].map(f => document.fonts.load(f, sample))); } catch (e) {}
   const c = document.createElement('canvas'); c.width = IMG.W; c.height = 400;
   let ctx = c.getContext('2d');
