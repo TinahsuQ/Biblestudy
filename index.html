@@ -285,6 +285,55 @@ a.btn.dl{display:inline-flex;align-items:center;text-decoration:none;color:var(-
 .formacts{align-items:center;margin-top:4px}
 .formacts .sp{flex:1}
 @media(prefers-color-scheme:dark){.helplist li{background:rgba(0,0,0,.2)}.pick.toggle button{background:transparent}.pick.toggle button[aria-pressed=true]{color:#f6e3db}}
+
+/* ============ 色彩 3.0：晨光藍白 + 柔和點綴色 ============ */
+:root{--acc:#3d6fb0;--acc2:#5b8fd0;--date:#2f5d97;--soft:#3f6fa6;--plum2:#eef4fb;
+  --c-sky:#e4effb;--c-sky-i:#2f5d97;--c-peach:#fdeee6;--c-peach-i:#a5563a;--c-mint:#e6f4ee;--c-mint-i:#2f7458;
+  --c-butter:#fdf4da;--c-butter-i:#8a6514;--c-lav:#efecfa;--c-lav-i:#5b4d9c;--gold:#e9b44c}
+header{background:
+  radial-gradient(90% 120% at 100% -20%,rgba(255,226,196,.85) 0%,rgba(255,226,196,0) 45%),
+  radial-gradient(70% 90% at -10% 0%,rgba(198,222,250,.9) 0%,rgba(198,222,250,0) 60%),
+  linear-gradient(180deg,#dbe9f9 0%,#eef5fc 65%,#f7f9fc 100%)}
+header h1{background:linear-gradient(100deg,#1f3f6b 10%,#3d6fb0 90%);-webkit-background-clip:text;background-clip:text;color:transparent}
+button.pri{background:linear-gradient(135deg,var(--acc2),var(--acc));border:0;box-shadow:0 8px 20px -10px rgba(47,93,151,.7)}
+nav a[aria-current]{box-shadow:inset 0 -3px 0 var(--acc)}
+.tag{background:linear-gradient(135deg,var(--acc2),var(--acc))}
+.tag.alt{background:var(--c-butter);color:var(--c-butter-i)}
+.card.next{border-color:#c9dbf2;box-shadow:0 14px 36px -18px rgba(47,93,151,.45)}
+.card.next .dt{background:linear-gradient(180deg,#d9e8fa 0%,#eef5fd 60%,#f8fbff 100%)}
+.card.next .dt::before{content:"";display:block;width:28px;height:4px;border-radius:4px;background:var(--gold);margin-bottom:8px}
+.dt .d{background:linear-gradient(180deg,#3d6fb0,#244a7c);-webkit-background-clip:text;background-clip:text;color:transparent}
+.r-meal{background:var(--c-peach)}.r-meal dt{color:var(--c-peach-i)}
+.r-kid{background:var(--c-mint)}.r-kid dt{color:var(--c-mint-i)}
+.r-act{background:var(--c-butter)}.r-act dt{color:var(--c-butter-i)}
+.r-cnt{background:var(--c-sky)}.r-cnt dt{color:var(--c-sky-i)}
+.role dt{opacity:.9;font-weight:500}
+.worship{background:linear-gradient(135deg,#f1eefc 0%,#eaf1fb 100%);border-color:#e1dcf5}
+.worship .wh b{color:var(--c-lav-i)}
+.worship ol li::marker{color:var(--c-lav-i);font-weight:600}
+.worship a{color:#4b5fb0}
+.sync::before{background:#3fbf86}
+.foot .mark{background:linear-gradient(100deg,#2f5d97,#6a94cc);-webkit-background-clip:text;background-clip:text;color:transparent}
+/* 兒童服事：更飽和的水彩粉嫩色 */
+#v-kids{--pink:#f9d6cf;--pinkd:#eba496;--baby:#d6e7f8;--butter:#fbecc2;--sagel:#e2ecd6}
+#v-kids .chip{background:var(--baby)}#v-kids .chip:nth-child(3n+2){background:var(--pink)}#v-kids .chip:nth-child(3n){background:var(--sagel)}
+#v-kids .act{background:var(--baby)}#v-kids .act+.act{background:var(--pink)}
+#v-kids .kverse{background:linear-gradient(180deg,#fffaf2,#fbf3e7)}
+#v-kids .kids li:nth-child(3n) .age{background:var(--sagel);color:#3f5a2b}
+#v-kids .pick.toggle button[aria-pressed=true]{background:var(--pink);border-color:var(--pinkd)}
+#v-kids .pick button{border-color:#e3cfb9}
+@media(prefers-color-scheme:dark){
+  :root{--acc:#8db8ea;--acc2:#a9caf0;--plum2:#202c3b;--soft:#a9c7e8;--date:#a9c7e8;--c-sky:#1f2e40;--c-sky-i:#a9caf0;--c-peach:#3a2a24;--c-peach-i:#f3b9a1;--c-mint:#1e3329;--c-mint-i:#9fd8bd;--c-butter:#3a321c;--c-butter-i:#f0d38c;--c-lav:#2a2740;--c-lav-i:#c3b8f2}
+  header{background:linear-gradient(180deg,#1b2a3e 0%,#141d29 80%,#121923 100%)}
+  header h1,.dt .d,.foot .mark{background:none;color:var(--hink);-webkit-text-fill-color:currentColor}
+  .dt .d{color:#a9c7e8}
+  button.pri{color:#0f1620}
+  .worship{background:var(--c-lav);border-color:#3a3560}
+  .worship a{color:#c3b8f2}
+  .card.next .dt{background:linear-gradient(180deg,#1f2e42,#18212d)}
+  #v-kids .kverse{background:var(--card)}
+  #v-kids .chip:nth-child(3n){background:#2f3a27}#v-kids .kids li:nth-child(3n) .age{background:#2f3a27;color:#d6e8c4}
+}
 </style>
 </head>
 <body>
@@ -781,10 +830,10 @@ function cardHTML(m, isNext, past) {
       <p class="ref"><span class="bk">${esc(m.book)}</span>${m.leader ? `<span class="ld">${esc(t('leader'))}${esc(m.leader)}</span>` : ''}</p>
       ${worshipHTML(m)}
       <dl class="roles">
-        <div class="role"><dt>${esc(t('meal'))}</dt><dd>${people(m.meal)}</dd></div>
-        <div class="role"><dt>${esc(t('kidsServe'))}</dt><dd>${people(m.kid)}</dd></div>
-        ${m.kidsActivity ? `<div class="role"><dt>${esc(t('kidsAct'))}</dt><dd>${esc(m.kidsActivity)}</dd></div>` : ''}
-        <div class="role"><dt>${esc(t('regCount'))}</dt><dd>${esc(t('persons', kc))}</dd></div>
+        <div class="role r-meal"><dt>${esc(t('meal'))}</dt><dd>${people(m.meal)}</dd></div>
+        <div class="role r-kid"><dt>${esc(t('kidsServe'))}</dt><dd>${people(m.kid)}</dd></div>
+        ${m.kidsActivity ? `<div class="role r-act"><dt>${esc(t('kidsAct'))}</dt><dd>${esc(m.kidsActivity)}</dd></div>` : ''}
+        <div class="role r-cnt"><dt>${esc(t('regCount'))}</dt><dd>${esc(t('persons', kc))}</dd></div>
       </dl>
       <div class="acts">${isAdmin() ? `<button type="button" class="sec" data-edit="${esc(m.id)}">${esc(t('edit'))}</button>` : ''}<button type="button" class="sec" data-kids="${esc(m.id)}">${esc(t('kidsBtn'))}</button></div>
     </div></article>`;
@@ -995,8 +1044,9 @@ function paintShare(ctx, list, draw) {
         }
       });
       rowLayout.forEach(rw => {
-        rrect(ctx, bx, rw.top, bw, rw.h, 22); ctx.fillStyle = '#f1f6fb'; ctx.fill();
-        text(rw.lab, bx + 24, rw.top + 36, `500 23px ${SANS}`, '#7d8fa3');
+        const pal = { [t('worshipBy')]: ['#f1eefc', '#5b4d9c'], [t('meal')]: ['#fdeee6', '#a5563a'], [t('kidsServe')]: ['#e6f4ee', '#2f7458'], [t('kidsAct')]: ['#fdf4da', '#8a6514'], [t('actHelp')]: ['#fbe9e5', '#a5563a'] }[rw.lab] || ['#eef4fb', '#2f5d97'];
+        rrect(ctx, bx, rw.top, bw, rw.h, 22); ctx.fillStyle = pal[0]; ctx.fill();
+        text(rw.lab, bx + 24, rw.top + 36, `500 23px ${SANS}`, pal[1]);
         rw.vl.forEach((ln, i) => text(ln, bx + 24, rw.top + 80 + i * 44, `500 30px ${SANS}`, '#1f3247'));
       });
     }
