@@ -334,6 +334,22 @@ nav a[aria-current]{box-shadow:inset 0 -3px 0 var(--acc)}
   #v-kids .kverse{background:var(--card)}
   #v-kids .chip:nth-child(3n){background:#2f3a27}#v-kids .kids li:nth-child(3n) .age{background:#2f3a27;color:#d6e8c4}
 }
+.att{margin:0 0 14px;padding:12px 16px;border-radius:14px;border:1px dashed #c9dbf2;background:#fafcff}
+.atth{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.atth b{font-size:13px;color:var(--c-sky-i,#2f5d97);font-weight:600;letter-spacing:.06em}
+.atth .tot{margin-left:8px;font-weight:700;color:var(--ink);letter-spacing:.02em;font-size:15px}
+button.sm{min-height:38px;font-size:14px;padding:0 18px}
+.att .note{margin:6px 0 0}
+.mine{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-top:8px}
+.mine .ok{color:#2f7458;font-weight:600;font-size:14px}
+.step{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:99px;background:var(--paper)}
+.step button{min-height:34px;width:38px;padding:0;border:0;background:none;font-size:18px;color:var(--soft)}
+.step span{min-width:44px;text-align:center;font-size:14px;font-weight:600}
+.who{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.who li{background:var(--c-sky,#e4effb);border-radius:99px;padding:3px 12px;font-size:14px}
+.who li.me{background:#dff1e8;font-weight:600}
+.who small{margin-left:4px;color:var(--mute);font-size:12px}
+@media(prefers-color-scheme:dark){.att{background:transparent;border-color:#33465f}.mine .ok{color:#9fd8bd}.who li.me{background:#1e3329}}
 </style>
 </head>
 <body>
@@ -503,7 +519,8 @@ const I18N = {
     pendTitle:'帳號等待核准', pendDesc:'你可以瀏覽所有內容。要編輯或報名，請通知小組管理員核准你的帳號，核准後此頁會自動更新。',
     disabledTitle:'帳號已停用', disabledDesc:'此帳號目前無法使用，如有疑問請聯絡小組管理員。', signedInAs:'目前登入：{0}',
     tabSchedule:'查經聚會', tabKids:'兒童服事', tabMembers:'成員管理', back:'← 返回', footer:'查經小組・願主賜福每一次的相聚', upcomingN:'接下來有 {0} 場聚會', noUpcoming:'目前沒有即將到來的聚會', pastN:'過去的聚會（{0}）',
-    scheduleH:'聚會時間表', addMeeting:'＋ 新增聚會', emptyAdmin:'還沒有聚會，按「新增聚會」開始安排。', fWorship:'詩歌帶領（弟兄姊妹名字）', fSongs:'詩歌（名稱與連結）', addSongRow:'＋ 新增一首詩歌', songName:'詩歌名稱', songUrl:'連結（YouTube 等，選填）', worshipBy:'詩歌帶領', songsLbl:'詩歌', listen:'聆聽', removeSong:'移除這首', badUrl:'詩歌連結請以 https:// 開頭',
+    scheduleH:'聚會時間表', addMeeting:'＋ 新增聚會', emptyAdmin:'還沒有聚會，按「新增聚會」開始安排。', attH:'出席', attTotal:'共 {0} 人', join:'我要參加', joined:'你已報名參加', leave:'取消參加', ppl:'{0} 人', attLogin:'登入後可報名參加，並查看出席名單。', attNone:'還沒有人報名，成為第一位吧！', joinOk:'已報名參加', leaveOk:'已取消參加',
+    fWorship:'詩歌帶領（弟兄姊妹名字）', fSongs:'詩歌（名稱與連結）', addSongRow:'＋ 新增一首詩歌', songName:'詩歌名稱', songUrl:'連結（YouTube 等，選填）', worshipBy:'詩歌帶領', songsLbl:'詩歌', listen:'聆聽', removeSong:'移除這首', badUrl:'詩歌連結請以 https:// 開頭',
     emptyMember:'目前還沒有安排聚會。管理員新增後，不用登入也能在這裡查看。', saveImg:'存成圖片', imgTitle:'分享聚會資訊', imgHint:'按「存到相簿」後，在跳出的選單選「儲存影像」就會存進手機相簿；選 LINE 可直接傳到群組。也可以長按圖片，選「加入照片」。', imgHintDesk:'電腦請按「下載圖片」。手機也可以長按圖片，選「加入照片」或「儲存圖片」。', imgShare:'存到相簿／分享', imgDl:'下載圖片', close:'關閉', imgNone:'目前沒有即將到來的聚會', imgUpcoming:'近期聚會', imgMaking:'正在產生圖片…', imgFail:'圖片產生失敗，請再試一次', imgFooter:'願主賜福每一次的相聚',
     next:'下一次聚會', leader:'帶領：', meal:'餐點服事', kidsServe:'兒童服事', regCount:'報名兒童', persons:'{0} 位',
     unclaimed:'尚待安排', edit:'編輯', kidsBtn:'兒童報名與活動',
@@ -545,7 +562,8 @@ const I18N = {
     pendTitle:'Waiting for approval', pendDesc:'You can browse everything. To edit or sign up, ask a group admin to approve your account; this page updates automatically once approved.',
     disabledTitle:'Account disabled', disabledDesc:'This account is currently disabled. Please contact a group admin.', signedInAs:'Signed in as {0}',
     tabSchedule:'Bible study', tabKids:'Children', tabMembers:'Members', back:'← Back', footer:'Bible Study Group · May the Lord bless every gathering', upcomingN:'{0} upcoming meeting(s)', noUpcoming:'No upcoming meetings', pastN:'Past meetings ({0})',
-    scheduleH:'Meeting schedule', addMeeting:'+ Add meeting', emptyAdmin:'No meetings yet. Tap “Add meeting” to start.', fWorship:'Worship leader (name)', fSongs:'Songs (title and link)', addSongRow:'+ Add a song', songName:'Song title', songUrl:'Link (YouTube etc., optional)', worshipBy:'Worship led by', songsLbl:'Songs', listen:'Listen', removeSong:'Remove this song', badUrl:'Song links must start with https://',
+    scheduleH:'Meeting schedule', addMeeting:'+ Add meeting', emptyAdmin:'No meetings yet. Tap “Add meeting” to start.', attH:'Attending', attTotal:'{0} total', join:'I’ll be there', joined:'You’re attending', leave:'Not coming', ppl:'{0}', attLogin:'Sign in to RSVP and see who’s coming.', attNone:'No one yet — be the first!', joinOk:'You’re on the list', leaveOk:'RSVP cancelled',
+    fWorship:'Worship leader (name)', fSongs:'Songs (title and link)', addSongRow:'+ Add a song', songName:'Song title', songUrl:'Link (YouTube etc., optional)', worshipBy:'Worship led by', songsLbl:'Songs', listen:'Listen', removeSong:'Remove this song', badUrl:'Song links must start with https://',
     emptyMember:'No meetings scheduled yet. Once an admin adds them, anyone can see them here without signing in.', saveImg:'Save as image', imgTitle:'Share meeting info', imgHint:'Tap “Save to Photos”, then choose “Save Image” to put it in your photo album, or choose LINE to send it to your group. You can also long-press the image and choose “Add to Photos”.', imgHintDesk:'On a computer, tap “Download image”. On a phone you can also long-press the image and choose “Add to Photos”.', imgShare:'Save to Photos / Share', imgDl:'Download image', close:'Close', imgNone:'No upcoming meetings', imgUpcoming:'Upcoming meetings', imgMaking:'Making the image…', imgFail:'Couldn’t make the image. Please try again.', imgFooter:'May the Lord bless every gathering',
     next:'Next meeting', leader:'Led by ', meal:'Meals', kidsServe:'Children’s ministry', regCount:'Children signed up', persons:'{0}',
     unclaimed:'Not assigned', edit:'Edit', kidsBtn:'Children sign-up & activity',
@@ -584,7 +602,7 @@ const t = (k, ...a) => { let s = I18N[lang][k] ?? I18N.zh[k] ?? k; a.forEach((v,
 // ================= 狀態 =================
 let F = null, auth = null, db = null, provider = null;
 let me = null, profile = null, unsubProfile = null, unsubs = [], loginErr = null, booted = false;
-let meetings = [], regs = [], users = [];
+let meetings = [], regs = [], users = [], att = [];
 let editingM = null, editingR = null, writes = 0;
 
 // 登入即為一般成員，不需要審核；舊資料中的 pending 也視為一般成員。帳號被停用（active=false）時不能編輯
@@ -791,9 +809,10 @@ function startPrivate() {
   const rq = canSeeKids() ? F.collection(db, 'childrenRegistrations')
                           : F.query(F.collection(db, 'childrenRegistrations'), F.where('ownerUid', '==', me.uid));
   listen(rq, v => { regs = v; }, 'childrenRegistrations');
+  listen(F.collection(db, 'attendance'), v => { att = v; }, 'attendance');
   if (isAdmin()) listen(F.collection(db, 'users'), v => { users = v; }, 'users');
 }
-function stopPrivate() { unsubs.forEach(u => u()); unsubs = []; regs = []; users = []; }
+function stopPrivate() { unsubs.forEach(u => u()); unsubs = []; regs = []; users = []; att = []; }
 
 // ================= 畫面繪製 =================
 const sorted = () => [...meetings].sort((a, b) => ((a.date || '') + (a.time || '')).localeCompare((b.date || '') + (b.time || '')));
@@ -819,6 +838,23 @@ function worshipHTML(m) {
   return `<div class="worship"><div class="wh"><b>${esc(t('worshipBy'))}</b><span>${m.worship ? esc(m.worship) : `<span class="empty">${esc(t('unclaimed'))}</span>`}</span></div>
     ${ss.length ? `<ol>${ss.map(s => { const u = safeUrl(s.url); return `<li>${u ? `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(s.title)} ↗</a>` : esc(s.title)}</li>`; }).join('')}</ol>` : ''}</div>`;
 }
+function attHTML(m, past) {
+  const id = esc(m.id);
+  if (!approved()) {
+    return `<div class="att"><div class="atth"><b>${esc(t('attH'))}</b>${past ? '' : `<button type="button" class="pri sm" data-join="${id}">${esc(t('join'))}</button>`}</div><p class="note">${esc(t('attLogin'))}</p></div>`;
+  }
+  const list = att.filter(a => a.meetingId === m.id).sort((a, b) => String(a.name).localeCompare(String(b.name), 'zh-Hant'));
+  const total = list.reduce((s, a) => s + (Number(a.count) || 1), 0);
+  const mine = list.find(a => a.uid === me.uid);
+  let ctl = '';
+  if (!past) ctl = mine
+    ? `<div class="mine"><span class="ok">✓ ${esc(t('joined'))}</span><span class="step"><button type="button" data-dec="${id}" aria-label="−" ${mine.count <= 1 ? 'disabled' : ''}>−</button><span>${esc(t('ppl', mine.count || 1))}</span><button type="button" data-inc="${id}" aria-label="+" ${mine.count >= 20 ? 'disabled' : ''}>+</button></span><button type="button" class="ghost" data-leave="${id}">${esc(t('leave'))}</button></div>`
+    : `<button type="button" class="pri sm" data-join="${id}">${esc(t('join'))}</button>`;
+  return `<div class="att"><div class="atth"><b>${esc(t('attH'))}<span class="tot">${esc(t('attTotal', total))}</span></b>${mine ? '' : ctl}</div>
+    ${mine ? ctl : ''}
+    ${list.length ? `<ul class="who">${list.map(a => `<li${a.uid === me.uid ? ' class="me"' : ''}>${esc(a.name || t('someone'))}${(a.count || 1) > 1 ? `<small>×${esc(a.count)}</small>` : ''}</li>`).join('')}</ul>` : `<p class="note">${esc(t('attNone'))}</p>`}
+  </div>`;
+}
 function cardHTML(m, isNext, past) {
   const f = fmt(m.date);
   const kc = canSeeKids() ? regs.filter(r => r.meetingId === m.id).length : (m.kidsCount || 0);
@@ -835,6 +871,7 @@ function cardHTML(m, isNext, past) {
         ${m.kidsActivity ? `<div class="role r-act"><dt>${esc(t('kidsAct'))}</dt><dd>${esc(m.kidsActivity)}</dd></div>` : ''}
         <div class="role r-cnt"><dt>${esc(t('regCount'))}</dt><dd>${esc(t('persons', kc))}</dd></div>
       </dl>
+      ${attHTML(m, past)}
       <div class="acts">${isAdmin() ? `<button type="button" class="sec" data-edit="${esc(m.id)}">${esc(t('edit'))}</button>` : ''}<button type="button" class="sec" data-kids="${esc(m.id)}">${esc(t('kidsBtn'))}</button></div>
     </div></article>`;
 }
@@ -944,6 +981,7 @@ $('#dDel').onclick = () => {
   const id = editingM, batch = F.writeBatch(db);
   batch.delete(F.doc(db, 'meetings', id));
   regs.filter(x => x.meetingId === id).forEach(x => batch.delete(F.doc(db, 'childrenRegistrations', x.id)));
+  att.filter(x => x.meetingId === id).forEach(x => batch.delete(F.doc(db, 'attendance', x.id)));
   dlg.close(); write(batch.commit(), t('mDeleted'));
 };
 mf.onsubmit = e => {
@@ -964,6 +1002,20 @@ $('#pastList').onclick = e => $('#list').onclick(e);
 $('#list').onclick = e => {
   const b = e.target.closest('button'); if (!b) return;
   if (b.dataset.edit) { if (!requireEditor()) return; if (!isAdmin()) { toast(t('adminOnly'), true); return; } openM(meetings.find(m => m.id === b.dataset.edit)); }
+  if (b.dataset.join) {
+    if (!requireEditor()) return;
+    const mid = b.dataset.join;
+    write(F.setDoc(F.doc(db, 'attendance', mid + '_' + me.uid), { meetingId: mid, uid: me.uid, name: (me.displayName || me.email || '').slice(0, 40), count: 1, ...stampNew() }), t('joinOk'));
+  }
+  if (b.dataset.leave) {
+    if (b.dataset.sure !== '1') { b.dataset.sure = '1'; b.textContent = t('confirmQ'); return; }
+    write(F.deleteDoc(F.doc(db, 'attendance', b.dataset.leave + '_' + me.uid)), t('leaveOk'));
+  }
+  if (b.dataset.inc || b.dataset.dec) {
+    const mid = b.dataset.inc || b.dataset.dec, a = att.find(x => x.meetingId === mid && x.uid === me.uid); if (!a) return;
+    const n = Math.max(1, Math.min(20, (Number(a.count) || 1) + (b.dataset.inc ? 1 : -1)));
+    write(F.updateDoc(F.doc(db, 'attendance', a.id), { count: n, ...stampUpd() }));
+  }
   if (b.dataset.kids) { sessionSet('lkic-pick', b.dataset.kids); $('#pick').value = b.dataset.kids; location.hash = 'kids'; renderKids(); scrollTo(0, 0); }
 };
 
