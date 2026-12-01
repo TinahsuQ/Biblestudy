@@ -268,6 +268,23 @@ a.btn.dl{display:inline-flex;align-items:center;text-decoration:none;color:var(-
 .worship a{color:var(--soft);text-underline-offset:3px}
 @media(prefers-color-scheme:dark){.worship{background:var(--plum2)}}
 @media(max-width:600px){.srow{grid-template-columns:minmax(0,1fr) auto}.srow input[name=surl]{grid-column:1/2}.srow .x{grid-row:1/3;grid-column:2}}
+.acthead{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px}
+.acthead h3{margin:0}
+.acthead .sec{min-height:38px;font-size:14px;padding:0 16px}
+.helplist{list-style:none;margin:4px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.helplist li{background:rgba(255,255,255,.7);border-radius:99px;padding:3px 12px;font-size:14.5px}
+.helplist:empty{display:none}
+#aHelp:empty{display:none}
+.fld{margin-bottom:18px}
+.fld>label,.fld .flabel{display:block;font-size:13.5px;color:var(--mute);letter-spacing:.04em;margin-bottom:4px}
+.pick{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.pick button{min-height:38px;padding:0 14px;font-size:14px;border-radius:99px;border:1px dashed var(--line);background:transparent;color:var(--ink)}
+.pick.toggle button{border-style:solid;background:#fffdf9}
+.pick.toggle button[aria-pressed=true]{background:var(--pink,#f6d3cc);border-color:var(--pinkd,#e9a99b);font-weight:600}
+.pick.toggle button[aria-pressed=true]::before{content:"✓ "}
+.formacts{align-items:center;margin-top:4px}
+.formacts .sp{flex:1}
+@media(prefers-color-scheme:dark){.helplist li{background:rgba(0,0,0,.2)}.pick.toggle button{background:transparent}.pick.toggle button[aria-pressed=true]{color:#f6e3db}}
 </style>
 </head>
 <body>
@@ -323,15 +340,22 @@ a.btn.dl{display:inline-flex;align-items:center;text-decoration:none;color:var(-
       <label style="min-width:220px"><span data-i18n="pickDate">選擇聚會日期</span><select id="pick"></select></label></div>
     <div class="panel" id="kSum"></div>
     <div class="panel">
-      <h3 data-i18n="actH">當日兒童活動</h3>
-      <div class="act"><b data-i18n="actTheme">活動主題</b><p id="aTheme"></p></div>
-      <div class="act"><b data-i18n="actHelp">需要家長協助的地方</b><p id="aHelp"></p></div>
-      <form class="grid" id="aForm" hidden novalidate style="margin-top:14px">
-        <label class="full"><span data-i18n="actTheme">活動主題</span><input name="theme" maxlength="100" data-i18n-ph="actThemePh" placeholder="例：做聖誕卡片、聖經故事：挪亞方舟" autocomplete="off"></label>
-        <label class="full"><span data-i18n="actHelp">需要家長協助的地方</span><textarea name="help" maxlength="300" data-i18n-ph="actHelpPh" placeholder="例：請幫孩子帶一件舊衣服當圍裙；需要 2 位家長幫忙帶遊戲" style="min-height:90px;font-size:16px"></textarea></label>
-        <div class="full"><button class="pri" type="submit" data-i18n="save">儲存</button></div>
+      <div class="acthead"><h3 data-i18n="actH">當日兒童活動</h3><button type="button" class="sec" id="aEdit" data-i18n="edit">編輯</button></div>
+      <div id="aView">
+        <div class="act"><b data-i18n="actTheme">活動主題</b><p id="aTheme"></p></div>
+        <div class="act"><b data-i18n="actHelp">需要家長協助的地方</b><ul class="helplist" id="aHelpList"></ul><p id="aHelp"></p></div>
+        <p class="note" id="aBy" style="margin:6px 0 0"></p>
+      </div>
+      <form id="aForm" hidden novalidate>
+        <div class="fld"><label for="aThemeIn" data-i18n="actTheme">活動主題</label>
+          <input id="aThemeIn" name="theme" maxlength="100" data-i18n-ph="actThemePh" placeholder="例：做聖誕卡片、聖經故事：挪亞方舟" autocomplete="off">
+          <div class="pick" id="themeChips" aria-label="quick"></div></div>
+        <div class="fld"><span class="flabel" data-i18n="actHelp">需要家長協助的地方</span>
+          <p class="note" style="margin:0 0 6px" data-i18n="helpTip">點選常見事項，可以複選</p>
+          <div class="pick toggle" id="helpChips"></div>
+          <textarea name="help" maxlength="300" data-i18n-ph="actHelpPh2" placeholder="其他補充（選填）" style="min-height:76px;font-size:16px;margin-top:10px"></textarea></div>
+        <div class="acts formacts"><button type="button" class="sec" id="aCopy" data-i18n="copyLast">沿用上一次</button><span class="sp"></span><button type="button" id="aCancel" data-i18n="cancel">取消</button><button class="pri" type="submit" data-i18n="save">儲存</button></div>
       </form>
-      <p class="note" id="aHint" style="margin:10px 0 0"></p>
     </div>
     <div class="panel">
       <h3 data-i18n="regH">兒童報名</h3>
@@ -444,7 +468,8 @@ const I18N = {
     cancelReg:'取消報名', confirmQ:'確認？', totalKids:'共 {0} 位孩子', mineCount:'你為這次聚會報名了 {0} 位孩子',
     privacy:'兒童資料只有報名家長、兒童服事者及管理員看得到。',
     g1:'幼幼班 0–3歲', g2:'幼兒班 4–6歲', g3:'兒童班 7–12歲', g4:'少年 13歲以上', withNote:'有備註 {0} 位', servingThis:'本次兒童服事：',
-    kidsVerse:'兒女是耶和華所賜的產業；所懷的胎是他所給的賞賜。', kidsVerseRef:'— 詩篇 127:3（和合本）', parent:'家長：', actH:'當日兒童活動', actTheme:'活動主題', actHelp:'需要家長協助的地方', actThemePh:'例：做聖誕卡片、聖經故事：挪亞方舟', actHelpPh:'例：請幫孩子帶一件舊衣服當圍裙；需要 2 位家長幫忙帶遊戲', actNone:'尚待兒童服事者填寫', actNoHelp:'目前沒有', actSaved:'兒童活動已更新', actEditHint:'兒童服事者及管理員可以編輯這一區。', kidsAct:'兒童活動', prepH:'服事者預備事項', prepDone:'已完成 {0} / {1} 項', prepNone:'這次聚會還沒有預備事項。',
+    kidsVerse:'兒女是耶和華所賜的產業；所懷的胎是他所給的賞賜。', kidsVerseRef:'— 詩篇 127:3（和合本）', parent:'家長：', actH:'當日兒童活動', actTheme:'活動主題', actHelp:'需要家長協助的地方', actThemePh:'例：做聖誕卡片、聖經故事：挪亞方舟', actHelpPh:'例：請幫孩子帶一件舊衣服當圍裙；需要 2 位家長幫忙帶遊戲', actNone:'尚待這週服事兒童的弟兄姊妹填寫', actNoHelp:'目前沒有', actSaved:'兒童活動已更新', actEditHint:'', helpTip:'點選常見事項，可以複選', actHelpPh2:'其他補充（選填）', copyLast:'沿用上一次', copied:'已帶入上一次的內容，修改後記得儲存', noLast:'找不到之前填過的活動', actBy:'最後由 {0} 更新',
+    themeChips:['聖經故事','勞作','遊戲','詩歌律動','繪本共讀','點心時間'], helpChips:['帶水壺','帶舊衣服當圍裙','帶彩色筆','準時接送','需要 1–2 位家長幫忙','提供點心'], kidsAct:'兒童活動', prepH:'服事者預備事項', prepDone:'已完成 {0} / {1} 項', prepNone:'這次聚會還沒有預備事項。',
     prepNoneMember:'管理員或兒童服事者尚未建立預備事項。', prepCreate:'建立預設預備事項', prepAddPh:'新增預備事項…', add:'加入', remove:'移除',
     membersH:'成員管理', membersDesc:'用 Google 登入過的人都會自動列在這裡。可以設定兒童服事者或管理員，或停用帳號。你無法修改自己的權限。',
     rolePending:'未核准', roleMember:'一般成員', roleAdmin:'管理員', kidsServant:'兒童服事者', active:'啟用', you:'（你）', waiting:'等待核准', noUsers:'沒有成員資料。',
@@ -485,7 +510,8 @@ const I18N = {
     cancelReg:'Cancel sign-up', confirmQ:'Sure?', totalKids:'{0} children', mineCount:'You signed up {0} child(ren) for this meeting',
     privacy:'Children’s details are visible only to their parent, children’s ministry servers and admins.',
     g1:'Toddlers 0–3', g2:'Preschool 4–6', g3:'Kids 7–12', g4:'Teens 13+', withNote:'{0} with notes', servingThis:'Serving this time: ',
-    kidsVerse:'Lo, children are an heritage of the LORD: and the fruit of the womb is his reward.', kidsVerseRef:'— Psalm 127:3 (KJV)', parent:'Parent: ', actH:'Children’s activity', actTheme:'Activity theme', actHelp:'How parents can help', actThemePh:'e.g. Christmas cards; Bible story: Noah’s ark', actHelpPh:'e.g. Bring an old shirt as an apron; we need 2 parents to help with games', actNone:'To be filled in by the children’s ministry', actNoHelp:'Nothing for now', actSaved:'Activity updated', actEditHint:'Children’s ministry servers and admins can edit this section.', kidsAct:'Children’s activity', prepH:'Server preparation', prepDone:'{0} of {1} done', prepNone:'No preparation items for this meeting yet.',
+    kidsVerse:'Lo, children are an heritage of the LORD: and the fruit of the womb is his reward.', kidsVerseRef:'— Psalm 127:3 (KJV)', parent:'Parent: ', actH:'Children’s activity', actTheme:'Activity theme', actHelp:'How parents can help', actThemePh:'e.g. Christmas cards; Bible story: Noah’s ark', actHelpPh:'e.g. Bring an old shirt as an apron; we need 2 parents to help with games', actNone:'To be filled in by this week’s children’s ministry', actNoHelp:'Nothing for now', actSaved:'Activity updated', actEditHint:'', helpTip:'Tap common items — pick as many as you need', actHelpPh2:'Anything else (optional)', copyLast:'Copy from last time', copied:'Copied from last time. Remember to save.', noLast:'No earlier activity found', actBy:'Last updated by {0}',
+    themeChips:['Bible story','Crafts','Games','Songs & actions','Picture book','Snack time'], helpChips:['Bring a water bottle','Old shirt as an apron','Bring markers','On-time pick-up','1–2 parent helpers','Bring a snack'], kidsAct:'Children’s activity', prepH:'Server preparation', prepDone:'{0} of {1} done', prepNone:'No preparation items for this meeting yet.',
     prepNoneMember:'An admin or children’s server hasn’t added preparation items yet.', prepCreate:'Add default items', prepAddPh:'Add an item…', add:'Add', remove:'Remove',
     membersH:'Members', membersDesc:'Everyone who has signed in with Google is listed here. Assign children’s servers or admins, or disable accounts. You can’t change your own access.',
     rolePending:'Not approved', roleMember:'Member', roleAdmin:'Admin', kidsServant:'Children’s server', active:'Active', you:' (you)', waiting:'Waiting', noUsers:'No members yet.',
@@ -784,7 +810,7 @@ function renderKids() {
   const formEls = $$('#kForm input, #kForm button');
   if (!m) {
     $('#kSum').innerHTML = '<p style="margin:0">' + esc(t('needMeeting')) + '</p>';
-    $('#kList').innerHTML = ''; $('#kListH').textContent = ''; $('#aTheme').textContent = ''; $('#aHelp').textContent = ''; $('#aForm').hidden = true; $('#aHint').textContent = '';
+    $('#kList').innerHTML = ''; $('#kListH').textContent = ''; $('#aTheme').textContent = ''; $('#aHelp').textContent = ''; $('#aHelpList').innerHTML = ''; $('#aBy').textContent = ''; closeActForm(); $('#aEdit').hidden = true;
     formEls.forEach(e => { e.disabled = true; }); return;
   }
   formEls.forEach(e => { e.disabled = false; });
@@ -806,14 +832,15 @@ function renderKids() {
       ${can ? `<button type="button" class="ghost" data-editr="${esc(k.id)}">${esc(t('edit'))}</button><button type="button" class="ghost" data-delr="${esc(k.id)}">${esc(t('cancelReg'))}</button>` : ''}</li>`;
   }).join('') || (approved() ? `<li class="note">${esc(t(canSeeKids() ? 'noRegs' : 'noMyRegs'))}</li>` : '');
 
-  // 當日兒童活動：所有人可看；兒童服事者與管理員可編輯
-  const th = $('#aTheme'), hp = $('#aHelp');
+  // 當日兒童活動：所有人可看；登入的弟兄姊妹都可以編輯
+  const th = $('#aTheme');
   th.textContent = m.kidsActivity || t('actNone'); th.classList.toggle('empty', !m.kidsActivity);
-  hp.textContent = m.parentHelp || t('actNoHelp'); hp.classList.toggle('empty', !m.parentHelp);
-  const af = $('#aForm'), mgr = canSeeKids();
-  if (mgr && (af.hidden || af.dataset.mid !== m.id)) { af.elements.theme.value = m.kidsActivity || ''; af.elements.help.value = m.parentHelp || ''; af.dataset.mid = m.id; }
-  af.hidden = !mgr;
-  $('#aHint').textContent = mgr ? '' : t('actEditHint');
+  const items = Array.isArray(m.helpItems) ? m.helpItems : [];
+  $('#aHelpList').innerHTML = items.map(x => `<li>${esc(x)}</li>`).join('');
+  $('#aHelp').textContent = m.parentHelp || (items.length ? '' : t('actNoHelp')); $('#aHelp').classList.toggle('empty', !m.parentHelp && !items.length);
+  $('#aBy').textContent = m.actByName ? t('actBy', m.actByName) : '';
+  if (actEditing && actEditing !== m.id) closeActForm();
+  $('#aEdit').hidden = !!actEditing;
 }
 function sessionGet(k) { try { return sessionStorage.getItem(k); } catch (e) { return null; } }
 function sessionSet(k, v) { try { sessionStorage.setItem(k, v); } catch (e) {} }
@@ -933,7 +960,8 @@ function paintShare(ctx, list, draw) {
     if (m.worship || sgs.length) rows.push([t('worshipBy'), (m.worship || t('unclaimed')) + (sgs.length ? '\n' + sgs.map((s, i) => (i + 1) + '. ' + s.title).join('\n') : '')]);
     rows.push([t('meal'), (m.meal || []).join('、') || t('unclaimed')], [t('kidsServe'), (m.kid || []).join('、') || t('unclaimed')]);
     if (m.kidsActivity) rows.push([t('kidsAct'), m.kidsActivity]);
-    if (m.parentHelp) rows.push([t('actHelp'), m.parentHelp]);
+    const hlp = [...(Array.isArray(m.helpItems) ? m.helpItems : []), ...(m.parentHelp ? [m.parentHelp] : [])];
+    if (hlp.length) rows.push([t('actHelp'), hlp.map(x => '・' + x).join('\n')]);
     by += 28;
     const rowLayout = rows.map(([lab, val]) => { ctx.font = `500 30px ${SANS}`; const vl = wrap(ctx, val, bw - 52); const top = by, hh = 104 + (vl.length - 1) * 44; by += hh + 14; return { lab, vl, top, h: hh }; });
     by += 24;
@@ -985,7 +1013,7 @@ async function makeShareImage() {
   toast(t('imgMaking'));
   // 先確定字型已載入（只下載用得到的字）
   const sample = ['LKIC 查經小組', t('worshipBy'), t('verse'), t('verseRef'), t('imgUpcoming'), t('imgFooter'), t('next'), t('leader'), t('meal'), t('kidsServe'), t('kidsAct'), t('actHelp'), t('unclaimed'), '0123456789月:週日一二三四五六',
-    ...list.map(m => [m.worship, ...(m.songs || []).map(s => s && s.title), m.topic, m.book, m.leader, m.tag, (m.meal || []).join('、'), (m.kid || []).join('、'), m.kidsActivity, m.parentHelp, fmt(m.date).w, fmt(m.date).m].join(''))].join('');
+    ...list.map(m => [m.worship, ...(m.songs || []).map(s => s && s.title), m.topic, m.book, m.leader, m.tag, (m.meal || []).join('、'), (m.kid || []).join('、'), m.kidsActivity, m.parentHelp, ...(m.helpItems || []), '・', fmt(m.date).w, fmt(m.date).m].join(''))].join('');
   try { await Promise.all([`700 44px ${SERIF}`, `500 30px ${SERIF}`, `500 30px ${SANS}`, `600 108px ${LATIN}`].map(f => document.fonts.load(f, sample))); } catch (e) {}
   const c = document.createElement('canvas'); c.width = IMG.W; c.height = 400;
   let ctx = c.getContext('2d');
@@ -1063,12 +1091,47 @@ $('#kList').onclick = e => {
   }
 };
 
-// ================= 當日兒童活動 =================
-$('#aForm').onsubmit = e => {
+// ================= 當日兒童活動（登入即可編輯） =================
+let actEditing = null;
+const af = $('#aForm');
+function chipsFor(box, list, onTap) {
+  box.innerHTML = '';
+  list.forEach(s => { const b = document.createElement('button'); b.type = 'button'; b.textContent = s; b.onclick = () => onTap(b, s); box.append(b); });
+}
+function fillActForm(src) {
+  af.elements.theme.value = src.kidsActivity || '';
+  af.elements.help.value = src.parentHelp || '';
+  const have = new Set(Array.isArray(src.helpItems) ? src.helpItems : []);
+  const all = [...t('helpChips'), ...[...have].filter(x => !t('helpChips').includes(x))];
+  chipsFor($('#helpChips'), all, b => b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') === 'true' ? 'false' : 'true'));
+  $$('#helpChips button').forEach(b => b.setAttribute('aria-pressed', have.has(b.textContent) ? 'true' : 'false'));
+  chipsFor($('#themeChips'), t('themeChips'), (b, s) => { const i = af.elements.theme; i.value = i.value.trim() ? (i.value.trim() + '、' + s).slice(0, 100) : s; i.focus(); });
+}
+function openActForm() {
+  const m = meetings.find(x => x.id === pickedId()); if (!m) return;
+  actEditing = m.id; fillActForm(m);
+  af.hidden = false; $('#aView').hidden = true; $('#aEdit').hidden = true;
+  af.elements.theme.focus();
+}
+function closeActForm() { actEditing = null; af.hidden = true; $('#aView').hidden = false; $('#aEdit').hidden = false; }
+$('#aEdit').onclick = () => { if (!requireEditor()) return; openActForm(); };
+$('#aCancel').onclick = closeActForm;
+$('#aCopy').onclick = () => {
+  const cur = meetings.find(x => x.id === actEditing); if (!cur) return;
+  const prev = sorted().filter(m => m.id !== cur.id && (m.date || '') < (cur.date || '9999') && (m.kidsActivity || (m.helpItems || []).length || m.parentHelp)).pop()
+            || sorted().filter(m => m.id !== cur.id && (m.kidsActivity || (m.helpItems || []).length || m.parentHelp)).pop();
+  if (!prev) { toast(t('noLast'), true); return; }
+  fillActForm(prev); toast(t('copied'));
+};
+af.onsubmit = e => {
   e.preventDefault();
-  const mid = pickedId(); if (!mid || !canSeeKids()) return;
-  const f = e.target.elements;
-  write(F.updateDoc(F.doc(db, 'meetings', mid), { kidsActivity: f.theme.value.trim().slice(0, 100), parentHelp: f.help.value.trim().slice(0, 300), ...stampUpd() }), t('actSaved'));
+  if (!requireEditor()) return;
+  const mid = actEditing; if (!mid) return;
+  const items = $$('#helpChips button[aria-pressed=true]').map(b => b.textContent.slice(0, 40)).slice(0, 12);
+  write(F.updateDoc(F.doc(db, 'meetings', mid), {
+    kidsActivity: af.elements.theme.value.trim().slice(0, 100), parentHelp: af.elements.help.value.trim().slice(0, 300),
+    helpItems: items, actByName: (me.displayName || me.email || '').slice(0, 40), ...stampUpd() }), t('actSaved'));
+  closeActForm();
 };
 
 // ================= 成員管理 =================
