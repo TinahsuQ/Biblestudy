@@ -80,7 +80,7 @@ https://tinahsuq.github.io/Biblestuday-/
 - `users/{uid}`：`uid`、`email`、`displayName`、`photoURL`、`role`、`active`、`kidsServant`、`lang` ＋ 建立與更新紀錄
 - `meetings/{id}`：`date`（YYYY-MM-DD）、`time`、`book`、`topic`、`leader`、`tag`、`meal[]`、`kid[]`、`kidsCount`（報名人數）、`kidsLastReg` ＋ 建立與更新紀錄
 - `childrenRegistrations/{id}`：`meetingId`、`childName`、`age`、`parentName`、`note`、`ownerUid` ＋ 建立與更新紀錄
-- `meetings` 另有 `worship`（詩歌帶領的弟兄姊妹）、`songs`（詩歌清單，每首有 `title` 名稱、`url` 連結，最多 10 首），由管理員在「編輯聚會」填寫
+- `meetings` 另有 `worship`（詩歌帶領者）、`songs`（詩歌清單，每首有 `title` 名稱、`url` YouTube 連結、`lyrics` 歌詞連結，最多 10 首），任何人不用登入都可以在聚會卡片上按「填寫詩歌／編輯詩歌」修改
 - `meetings` 另有 `kidsActivity`（活動主題）、`parentHelp`（需要家長協助的地方），由兒童服事者或管理員填寫
 - `attendance/{聚會ID_UID}`：聚會出席報名，`meetingId`、`uid`、`name`、`count`（人數 1–20）＋ 建立與更新紀錄。任何人不用 Google 登入就能報名（填名字與人數，背景使用匿名登入）；名單公開，任何人都看得到；人數只有報名者本人能改，任何人都可以刪除（會先跳出確認視窗）
 - `serviceTasks`：舊版的預備事項清單，已停用，規則一律拒絕讀寫。如果資料庫裡有這個集合，可以在 Console 直接刪除
