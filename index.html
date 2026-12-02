@@ -356,6 +356,16 @@ button.sm{min-height:38px;font-size:14px;padding:0 18px}
 .jrow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:10px}
 .jrow .sp{flex:1}
 .jrow button:not(.pri){min-height:38px;font-size:14px;padding:0 14px}
+.cf{width:min(380px,92vw);text-align:center}
+.cf .cfic{width:52px;height:52px;margin:0 auto 10px;border-radius:50%;background:#fde8e4;color:#c2412d;display:grid;place-items:center;font:700 26px/1 var(--serif,serif)}
+.cf h3{font-size:20px;margin-bottom:8px}
+.cf .acts{justify-content:center!important}
+button.danger{background:#d9534f;border-color:#d9534f;color:#fff;font-weight:700;padding:0 22px}
+button.danger:hover{filter:brightness(1.05)}
+.who li{display:inline-flex;align-items:center;gap:2px}
+.who .xdel{min-height:26px;width:26px;padding:0;margin:0 -6px 0 4px;border:0;border-radius:50%;background:transparent;color:var(--mute);font-size:16px;line-height:1}
+.who .xdel:hover{background:rgba(0,0,0,.06);color:#c2412d}
+@media(prefers-color-scheme:dark){.cf .cfic{background:#3a221d;color:#f3a493}}
 </style>
 </head>
 <body>
@@ -461,6 +471,12 @@ button.sm{min-height:38px;font-size:14px;padding:0 18px}
   <footer class="foot"><span class="mark">LKIC</span><span data-i18n="footer">查經小組・願主賜福每一次的相聚</span><p class="adminlink" id="adminLink" hidden><a href="#members" data-i18n="tabMembers">成員管理</a></p></footer>
 </main>
 
+<dialog id="cfDlg" class="cf">
+  <p class="cfic" aria-hidden="true">!</p>
+  <h3 id="cfTitle"></h3>
+  <p id="cfMsg" class="note" style="font-size:15px;margin:0 0 18px"></p>
+  <div class="acts" style="justify-content:flex-end"><button type="button" id="cfNo" data-i18n="cancel">取消</button><button type="button" class="danger" id="cfYes"></button></div>
+</dialog>
 <dialog id="imgDlg">
   <h3 data-i18n="imgTitle">分享聚會資訊</h3>
   <div class="imgwrap"><img id="imgOut" alt=""></div>
@@ -520,12 +536,13 @@ const I18N = {
     loginTitle:'歡迎來到 LKIC 查經小組', loginDesc:'請使用 Google 帳號登入。',
     loginBtn:'使用 Google 登入', loginShort:'Google 登入', loggingIn:'登入中…', logout:'登出', loginToReg:'用 Google 登入後報名', loginToTick:'登入後可勾選完成狀態',
     loginFirst:'請先用 Google 登入', adminOnly:'只有管理員可以新增或編輯聚會', pendingShort:'此帳號已停用，無法編輯', loggedInAgain:'已登入，請再按一次送出',
-    publicKids:'孩子的詳細資料只有報名家長、兒童服事者及管理員登入後看得到。',
+    publicKids:'不用登入就能報名。孩子的詳細資料只有報名的家長（同一支手機）、兒童服事者及管理員看得到。',
     inapp:'你正在 LINE / Facebook 等 App 內建瀏覽器中，Google 不允許在此登入。請點右上角選單，選「用 Safari 或 Chrome 開啟」。',
     pendTitle:'帳號等待核准', pendDesc:'你可以瀏覽所有內容。要編輯或報名，請通知小組管理員核准你的帳號，核准後此頁會自動更新。',
     disabledTitle:'帳號已停用', disabledDesc:'此帳號目前無法使用，如有疑問請聯絡小組管理員。', signedInAs:'目前登入：{0}',
     tabSchedule:'查經聚會', tabKids:'兒童服事', tabMembers:'成員管理', back:'← 返回', footer:'查經小組・願主賜福每一次的相聚', upcomingN:'接下來有 {0} 場聚會', noUpcoming:'目前沒有即將到來的聚會', pastN:'過去的聚會（{0}）',
-    scheduleH:'聚會時間表', addMeeting:'＋ 新增聚會', emptyAdmin:'還沒有聚會，按「新增聚會」開始安排。', attH:'出席', attTotal:'共 {0} 人', join:'我要參加', joined:'你已報名參加', leave:'取消參加', ppl:'{0} 人', attLogin:'用 Google 登入後可查看出席名單。', yourName:'你的名字', joinConfirm:'確認參加', joinedAs:'{0} 已報名參加', needName:'請填寫名字', anonOff:'網站尚未開啟免登入報名，請聯絡管理員（Firebase 需啟用「匿名」登入）', attNone:'還沒有人報名，成為第一位吧！', joinOk:'已報名參加', leaveOk:'已取消參加',
+    scheduleH:'聚會時間表', addMeeting:'＋ 新增聚會', emptyAdmin:'還沒有聚會，按「新增聚會」開始安排。', cfDelete:'確定刪除', cfTitleDel:'確定要刪除嗎？', cfLeave:'確定要取消參加這次聚會嗎？', cfDelAtt:'將刪除「{0}」的出席報名。', cfDelReg:'將取消「{0}」的兒童報名。', cfDelMeeting:'這場聚會、它的兒童報名和出席名單都會一起刪除，無法復原。', attDeleted:'已刪除出席報名',
+    attH:'出席', attTotal:'共 {0} 人', join:'我要參加', joined:'你已報名參加', leave:'取消參加', ppl:'{0} 人', attLogin:'用 Google 登入後可查看出席名單。', yourName:'你的名字', joinConfirm:'確認參加', joinedAs:'{0} 已報名參加', needName:'請填寫名字', anonOff:'網站尚未開啟免登入報名，請聯絡管理員（Firebase 需啟用「匿名」登入）', attNone:'還沒有人報名，成為第一位吧！', joinOk:'已報名參加', leaveOk:'已取消參加',
     fWorship:'詩歌帶領（弟兄姊妹名字）', fSongs:'詩歌（名稱與連結）', addSongRow:'＋ 新增一首詩歌', songName:'詩歌名稱', songUrl:'連結（YouTube 等，選填）', worshipBy:'詩歌帶領', songsLbl:'詩歌', listen:'聆聽', removeSong:'移除這首', badUrl:'詩歌連結請以 https:// 開頭',
     emptyMember:'目前還沒有安排聚會。管理員新增後，不用登入也能在這裡查看。', saveImg:'存成圖片', imgTitle:'分享聚會資訊', imgHint:'按「存到相簿」後，在跳出的選單選「儲存影像」就會存進手機相簿；選 LINE 可直接傳到群組。也可以長按圖片，選「加入照片」。', imgHintDesk:'電腦請按「下載圖片」。手機也可以長按圖片，選「加入照片」或「儲存圖片」。', imgShare:'存到相簿／分享', imgDl:'下載圖片', close:'關閉', imgNone:'目前沒有即將到來的聚會', imgUpcoming:'近期聚會', imgMaking:'正在產生圖片…', imgFail:'圖片產生失敗，請再試一次', imgFooter:'願主賜福每一次的相聚',
     next:'下一次聚會', leader:'帶領：', meal:'餐點服事', kidsServe:'兒童服事', regCount:'報名兒童', persons:'{0} 位',
@@ -563,12 +580,13 @@ const I18N = {
     loginTitle:'Welcome to LKIC Bible Study Group', loginDesc:'Sign in with your Google account.',
     loginBtn:'Sign in with Google', loginShort:'Sign in with Google', loggingIn:'Signing in…', logout:'Sign out', loginToReg:'Sign in with Google to sign up', loginToTick:'Sign in to tick items off',
     loginFirst:'Please sign in with Google first', adminOnly:'Only admins can add or edit meetings', pendingShort:'This account is disabled and can\'t edit', loggedInAgain:'Signed in. Tap submit again.',
-    publicKids:'Children’s details are visible only to their parent, children’s ministry servers and admins after signing in.',
+    publicKids:'No sign-in needed to sign up. Children’s details are visible only to the parent (on the same phone), children’s ministry servers and admins.',
     inapp:'You are in an in-app browser (LINE, Facebook…), where Google blocks sign-in. Use the menu to open this page in Safari or Chrome.',
     pendTitle:'Waiting for approval', pendDesc:'You can browse everything. To edit or sign up, ask a group admin to approve your account; this page updates automatically once approved.',
     disabledTitle:'Account disabled', disabledDesc:'This account is currently disabled. Please contact a group admin.', signedInAs:'Signed in as {0}',
     tabSchedule:'Bible study', tabKids:'Children', tabMembers:'Members', back:'← Back', footer:'Bible Study Group · May the Lord bless every gathering', upcomingN:'{0} upcoming meeting(s)', noUpcoming:'No upcoming meetings', pastN:'Past meetings ({0})',
-    scheduleH:'Meeting schedule', addMeeting:'+ Add meeting', emptyAdmin:'No meetings yet. Tap “Add meeting” to start.', attH:'Attending', attTotal:'{0} total', join:'I’ll be there', joined:'You’re attending', leave:'Not coming', ppl:'{0}', attLogin:'Sign in with Google to see who’s coming.', yourName:'Your name', joinConfirm:'Confirm', joinedAs:'{0} is attending', needName:'Please enter your name', anonOff:'RSVP without sign-in isn’t enabled yet. Please contact an admin (enable Anonymous sign-in in Firebase).', attNone:'No one yet — be the first!', joinOk:'You’re on the list', leaveOk:'RSVP cancelled',
+    scheduleH:'Meeting schedule', addMeeting:'+ Add meeting', emptyAdmin:'No meetings yet. Tap “Add meeting” to start.', cfDelete:'Delete', cfTitleDel:'Are you sure?', cfLeave:'Cancel your RSVP for this meeting?', cfDelAtt:'This will remove {0}’s RSVP.', cfDelReg:'This will cancel {0}’s sign-up.', cfDelMeeting:'This meeting, its children’s sign-ups and RSVPs will all be deleted. This can’t be undone.', attDeleted:'RSVP removed',
+    attH:'Attending', attTotal:'{0} total', join:'I’ll be there', joined:'You’re attending', leave:'Not coming', ppl:'{0}', attLogin:'Sign in with Google to see who’s coming.', yourName:'Your name', joinConfirm:'Confirm', joinedAs:'{0} is attending', needName:'Please enter your name', anonOff:'RSVP without sign-in isn’t enabled yet. Please contact an admin (enable Anonymous sign-in in Firebase).', attNone:'No one yet — be the first!', joinOk:'You’re on the list', leaveOk:'RSVP cancelled',
     fWorship:'Worship leader (name)', fSongs:'Songs (title and link)', addSongRow:'+ Add a song', songName:'Song title', songUrl:'Link (YouTube etc., optional)', worshipBy:'Worship led by', songsLbl:'Songs', listen:'Listen', removeSong:'Remove this song', badUrl:'Song links must start with https://',
     emptyMember:'No meetings scheduled yet. Once an admin adds them, anyone can see them here without signing in.', saveImg:'Save as image', imgTitle:'Share meeting info', imgHint:'Tap “Save to Photos”, then choose “Save Image” to put it in your photo album, or choose LINE to send it to your group. You can also long-press the image and choose “Add to Photos”.', imgHintDesk:'On a computer, tap “Download image”. On a phone you can also long-press the image and choose “Add to Photos”.', imgShare:'Save to Photos / Share', imgDl:'Download image', close:'Close', imgNone:'No upcoming meetings', imgUpcoming:'Upcoming meetings', imgMaking:'Making the image…', imgFail:'Couldn’t make the image. Please try again.', imgFooter:'May the Lord bless every gathering',
     next:'Next meeting', leader:'Led by ', meal:'Meals', kidsServe:'Children’s ministry', regCount:'Children signed up', persons:'{0}',
@@ -811,21 +829,20 @@ function listen(q, set, name, bucket) {
 }
 // 公開資料：不用登入就看得到聚會安排與兒童活動
 function startPublic() {
+  // 兒童報名名單公開
+  listen(F.collection(db, 'childrenRegistrations'), v => { regs = v; }, 'childrenRegistrations', []);
   F.onSnapshot(F.query(F.collection(db, 'meetings'), F.orderBy('date')), s => {
     meetings = s.docs.map(d => ({ id: d.id, ...d.data() }));
     if (!booted) { booted = true; clearTimeout(bootTimer); gate('app'); }
     render();
   }, e => { console.error('meetings', e); bootFail(t('errLoad') + ' (' + e.code + ')'); });
 }
-// 私人資料：一般成員只讀得到自己的報名；兒童服事者與管理員讀全部（後端規則同樣限制）
+// 需登入的資料：出席名單、成員
 function startPrivate() {
-  const rq = canSeeKids() ? F.collection(db, 'childrenRegistrations')
-                          : F.query(F.collection(db, 'childrenRegistrations'), F.where('ownerUid', '==', me.uid));
-  listen(rq, v => { regs = v; }, 'childrenRegistrations');
   listen(F.collection(db, 'attendance'), v => { att = v; }, 'attendance');
   if (isAdmin()) listen(F.collection(db, 'users'), v => { users = v; }, 'users');
 }
-function stopPrivate() { unsubs.forEach(u => u()); unsubs = []; regs = []; users = []; att = []; }
+function stopPrivate() { unsubs.forEach(u => u()); unsubs = []; users = []; att = []; }
 
 // ================= 畫面繪製 =================
 const sorted = () => [...meetings].sort((a, b) => ((a.date || '') + (a.time || '')).localeCompare((b.date || '') + (b.time || '')));
@@ -871,12 +888,12 @@ function attHTML(m, past) {
     : `<button type="button" class="pri sm" data-join="${id}">${esc(t('join'))}</button>`;
   return `<div class="att"><div class="atth"><b>${esc(t('attH'))}<span class="tot">${esc(t('attTotal', total))}</span></b>${mine ? '' : ctl}</div>
     ${mine ? ctl : ''}
-    ${list.length ? `<ul class="who">${list.map(a => `<li${a.uid === me.uid ? ' class="me"' : ''}>${esc(a.name || t('someone'))}${(a.count || 1) > 1 ? `<small>×${esc(a.count)}</small>` : ''}</li>`).join('')}</ul>` : `<p class="note">${esc(t('attNone'))}</p>`}
+    ${list.length ? `<ul class="who">${list.map(a => `<li${a.uid === me.uid ? ' class="me"' : ''}>${esc(a.name || t('someone'))}${(a.count || 1) > 1 ? `<small>×${esc(a.count)}</small>` : ''}${past ? '' : `<button type="button" class="xdel" data-attdel="${esc(a.id)}" aria-label="${esc(t('cfDelete'))} ${esc(a.name || '')}">×</button>`}</li>`).join('')}</ul>` : `<p class="note">${esc(t('attNone'))}</p>`}
   </div>`;
 }
 function cardHTML(m, isNext, past) {
   const f = fmt(m.date);
-  const kc = canSeeKids() ? regs.filter(r => r.meetingId === m.id).length : (m.kidsCount || 0);
+  const kc = regs.filter(r => r.meetingId === m.id).length;
   return `<article class="card ${past ? 'past' : ''} ${isNext ? 'next' : ''}">
     <div class="dt"><div class="m">${esc(f.m)}</div><div class="d">${esc(f.d)}</div><div class="w">${esc(f.w)}</div>${m.time ? `<div class="tm">${esc(m.time)}</div>` : ''}<div class="y">${esc(f.y)}</div></div>
     <div class="body">
@@ -920,22 +937,18 @@ function renderKids() {
   }
   formEls.forEach(e => { e.disabled = false; });
   const ks = regs.filter(r => r.meetingId === m.id).sort((a, b) => a.age - b.age || String(a.childName).localeCompare(String(b.childName)));
-  if (canSeeKids()) {
+  {
     const g = [['g1', 0, 3], ['g2', 4, 6], ['g3', 7, 12], ['g4', 13, 99]].map(([l, a, b]) => [t(l), ks.filter(k => k.age >= a && k.age <= b).length]).filter(x => x[1]);
-    const al = ks.filter(k => k.note).length;
-    $('#kSum').innerHTML = `<h3>${esc(t('totalKids', ks.length))}</h3><div class="chips">${g.map(([l, c]) => `<span class="chip">${esc(l)}：${c}</span>`).join('')}${al ? `<span class="chip hot">${esc(t('withNote', al))}</span>` : ''}</div><p style="margin:0">${esc(t('servingThis'))}${people(m.kid)}</p>`;
-  } else if (!approved()) {
-    $('#kSum').innerHTML = `<h3>${esc(t('totalKids', m.kidsCount || 0))}</h3><p style="margin:4px 0 0">${esc(t('servingThis'))}${people(m.kid)}</p><p class="note" style="margin:8px 0 0">${esc(t('publicKids'))}</p>`;
-  } else {
-    $('#kSum').innerHTML = `<h3>${esc(t('totalKids', m.kidsCount || 0))}</h3><p style="margin:6px 0 0">${esc(t('mineCount', ks.length))}</p><p style="margin:4px 0 0">${esc(t('servingThis'))}${people(m.kid)}</p><p class="note" style="margin:8px 0 0">${esc(t('privacy'))}</p>`;
+    const al = ks.filter(k => k.note).length, mineN = me ? ks.filter(k => k.ownerUid === me.uid).length : 0;
+    $('#kSum').innerHTML = `<h3>${esc(t('totalKids', ks.length))}</h3><div class="chips">${g.map(([l, c]) => `<span class="chip">${esc(l)}：${c}</span>`).join('')}${al ? `<span class="chip hot">${esc(t('withNote', al))}</span>` : ''}</div>${mineN ? `<p style="margin:0 0 4px">${esc(t('mineCount', mineN))}</p>` : ''}<p style="margin:0">${esc(t('servingThis'))}${people(m.kid)}</p>`;
   }
-  $('#kListH').textContent = approved() ? t(canSeeKids() ? 'regList' : 'myRegs') : '';
-  if (!editingR) $('#kSubmit').textContent = t(approved() ? 'submitReg' : 'loginToReg');
+  $('#kListH').textContent = t('regList');
+  if (!editingR) $('#kSubmit').textContent = t('submitReg');
   $('#kList').innerHTML = ks.map(k => {
-    const mine = !!me && k.ownerUid === me.uid, can = mine || isAdmin();
+    const mine = !!me && k.ownerUid === me.uid, can = mine || isAdmin(), canDel = true;
     return `<li><div class="age">${esc(k.age)}<small>${lang === 'zh' ? '歲' : 'yrs'}</small></div><div class="who"><b>${esc(k.childName)}</b><span>${k.parentName ? esc(t('parent')) + esc(k.parentName) : ''}${k.note ? '　⚠ ' + esc(k.note) : ''}</span></div>
-      ${can ? `<button type="button" class="ghost" data-editr="${esc(k.id)}">${esc(t('edit'))}</button><button type="button" class="ghost" data-delr="${esc(k.id)}">${esc(t('cancelReg'))}</button>` : ''}</li>`;
-  }).join('') || (approved() ? `<li class="note">${esc(t(canSeeKids() ? 'noRegs' : 'noMyRegs'))}</li>` : '');
+      ${can ? `<button type="button" class="ghost" data-editr="${esc(k.id)}">${esc(t('edit'))}</button>` : ''}${canDel ? `<button type="button" class="ghost" data-delr="${esc(k.id)}">${esc(t('cancelReg'))}</button>` : ''}</li>`;
+  }).join('') || `<li class="note">${esc(t('noRegs'))}</li>`;
 
   // 當日兒童活動：所有人可看；登入的弟兄姊妹都可以編輯
   const th = $('#aTheme');
@@ -996,12 +1009,13 @@ $('#dCancel').onclick = () => dlg.close();
 $('#dDel').onclick = () => {
   const b = $('#dDel');
   if (!editingM || !isAdmin()) return;
-  if (b.dataset.sure !== '1') { b.dataset.sure = '1'; b.textContent = t('delConfirm'); return; }
+  askConfirm(t('cfDelMeeting')).then(ok => { if (!ok) return;
   const id = editingM, batch = F.writeBatch(db);
   batch.delete(F.doc(db, 'meetings', id));
   regs.filter(x => x.meetingId === id).forEach(x => batch.delete(F.doc(db, 'childrenRegistrations', x.id)));
   att.filter(x => x.meetingId === id).forEach(x => batch.delete(F.doc(db, 'attendance', x.id)));
   dlg.close(); write(batch.commit(), t('mDeleted'));
+  });
 };
 mf.onsubmit = e => {
   e.preventDefault();
@@ -1037,6 +1051,16 @@ async function guestJoin(mid, btn) {
     btn.disabled = false;
   }
 }
+// 刪除前的確認視窗
+function askConfirm(msg, okLabel) {
+  return new Promise(res => {
+    const d = $('#cfDlg');
+    $('#cfTitle').textContent = t('cfTitleDel'); $('#cfMsg').textContent = msg; $('#cfYes').textContent = okLabel || t('cfDelete');
+    const done = v => { d.close(); $('#cfYes').onclick = $('#cfNo').onclick = d.oncancel = null; res(v); };
+    $('#cfYes').onclick = () => done(true); $('#cfNo').onclick = () => done(false); d.oncancel = () => done(false);
+    try { d.showModal(); } catch (e) { d.setAttribute('open', ''); }
+  });
+}
 $('#list').onclick = e => {
   const b = e.target.closest('button'); if (!b) return;
   if (b.dataset.edit) { if (!requireEditor()) return; if (!isAdmin()) { toast(t('adminOnly'), true); return; } openM(meetings.find(m => m.id === b.dataset.edit)); }
@@ -1053,8 +1077,12 @@ $('#list').onclick = e => {
   if (b.dataset.jcancel) { joinOpen = null; renderList(); }
   if (b.dataset.jinc || b.dataset.jdec) { const i = document.getElementById('jn-' + (b.dataset.jinc || b.dataset.jdec)); if (i) joinName = i.value; joinCount = Math.max(1, Math.min(20, joinCount + (b.dataset.jinc ? 1 : -1))); renderList(); const j = document.getElementById('jn-' + joinOpen); if (j) j.oninput = () => { joinName = j.value; }; }
   if (b.dataset.jok) { guestJoin(b.dataset.jok, b); }  if (b.dataset.leave) {
-    if (b.dataset.sure !== '1') { b.dataset.sure = '1'; b.textContent = t('confirmQ'); return; }
-    write(F.deleteDoc(F.doc(db, 'attendance', b.dataset.leave + '_' + me.uid)), t('leaveOk'));
+    const id = b.dataset.leave + '_' + me.uid;
+    askConfirm(t('cfLeave'), t('leave')).then(ok => { if (ok) write(F.deleteDoc(F.doc(db, 'attendance', id)), t('leaveOk')); });
+  }
+  if (b.dataset.attdel) {
+    const a = att.find(x => x.id === b.dataset.attdel); if (!a) return;
+    askConfirm(t('cfDelAtt', a.name || t('someone'))).then(ok => { if (ok) write(F.deleteDoc(F.doc(db, 'attendance', a.id)), t('attDeleted')); });
   }
   if (b.dataset.inc || b.dataset.dec) {
     const mid = b.dataset.inc || b.dataset.dec, a = att.find(x => x.meetingId === mid && x.uid === me.uid); if (!a) return;
@@ -1202,19 +1230,30 @@ $('#imgClose').onclick = () => $('#imgDlg').close();
 $('#pick').onchange = () => { sessionSet('lkic-pick', pickedId()); resetReg(); renderKids(); };
 function resetReg() { editingR = null; $('#kForm').reset(); $('#kSubmit').textContent = t('submitReg'); $('#kCancelEdit').hidden = true; }
 $('#kCancelEdit').onclick = resetReg;
-$('#kForm').onsubmit = e => {
+// 不用 Google 登入：需要時在背景以匿名身分記住這台裝置
+async function ensureUid() {
+  if (auth.currentUser) return auth.currentUser.uid;
+  try { return (await F.signInAnonymously(auth)).user.uid; }
+  catch (e) { toast(e && (e.code === 'auth/admin-restricted-operation' || e.code === 'auth/operation-not-allowed') ? t('anonOff') : errMsg(e), true); return null; }
+}
+const stampsFor = uid => { const ts = F.serverTimestamp(); return { n: { createdBy: uid, createdAt: ts, updatedBy: uid, updatedAt: ts }, u: { updatedBy: uid, updatedAt: ts } }; };
+$('#kForm').onsubmit = async e => {
   e.preventDefault();
-  if (!requireEditor()) return;
+  if (isGoogle() && !approved()) { toast(t('pendingShort'), true); return; }
   const f = e.target.elements, mid = pickedId();
   const name = f.name.value.trim().slice(0, 30), age = Number(f.age.value);
   if (!mid || !name || f.age.value === '' || !Number.isInteger(age) || age < 0 || age > 15) { toast(t('badAge'), true); return; }
   const o = { childName: name, age, parentName: f.parent.value.trim().slice(0, 30), note: f.note.value.trim().slice(0, 100) };
-  if (editingR) write(F.updateDoc(F.doc(db, 'childrenRegistrations', editingR), { ...o, ...stampUpd() }), t('regUpdated'));
+  const btn = $('#kSubmit'); btn.disabled = true;
+  const uid = await ensureUid(); btn.disabled = false;
+  if (!uid) return;
+  const st = stampsFor(uid);
+  if (editingR) write(F.updateDoc(F.doc(db, 'childrenRegistrations', editingR), { ...o, ...st.u }), t('regUpdated'));
   else {
     // 報名與聚會的公開人數在同一批次寫入，安全規則會檢查兩者一致
     const ref = F.doc(F.collection(db, 'childrenRegistrations')), b = F.writeBatch(db);
-    b.set(ref, { meetingId: mid, ...o, ownerUid: me.uid, ...stampNew() });
-    b.update(F.doc(db, 'meetings', mid), { kidsCount: F.increment(1), kidsLastReg: ref.id, ...stampUpd() });
+    b.set(ref, { meetingId: mid, ...o, ownerUid: uid, ...st.n });
+    b.update(F.doc(db, 'meetings', mid), { kidsCount: F.increment(1), kidsLastReg: ref.id, ...st.u });
     write(b.commit(), t('regOk', name));
   }
   resetReg();
@@ -1228,13 +1267,16 @@ $('#kList').onclick = e => {
     $('#kSubmit').textContent = t('updateReg'); $('#kCancelEdit').hidden = false; f.name.focus();
   }
   if (b.dataset.delr) {
-    if (b.dataset.sure !== '1') { b.dataset.sure = '1'; b.textContent = t('confirmQ'); return; }
-    if (editingR === b.dataset.delr) resetReg();
     const rg = regs.find(x => x.id === b.dataset.delr); if (!rg) return;
-    const bt = F.writeBatch(db);
-    bt.delete(F.doc(db, 'childrenRegistrations', rg.id));
-    bt.update(F.doc(db, 'meetings', rg.meetingId), { kidsCount: F.increment(-1), kidsLastReg: rg.id, ...stampUpd() });
-    write(bt.commit(), t('regCanceled'));
+    askConfirm(t('cfDelReg', rg.childName || ''), t('cancelReg')).then(async ok => {
+      if (!ok) return;
+      const uid = await ensureUid(); if (!uid) return;
+      if (editingR === rg.id) resetReg();
+      const bt = F.writeBatch(db);
+      bt.delete(F.doc(db, 'childrenRegistrations', rg.id));
+      bt.update(F.doc(db, 'meetings', rg.meetingId), { kidsCount: F.increment(-1), kidsLastReg: rg.id, ...stampsFor(uid).u });
+      write(bt.commit(), t('regCanceled'));
+    });
   }
 };
 
