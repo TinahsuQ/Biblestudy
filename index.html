@@ -350,6 +350,12 @@ button.sm{min-height:38px;font-size:14px;padding:0 18px}
 .who li.me{background:#dff1e8;font-weight:600}
 .who small{margin-left:4px;color:var(--mute);font-size:12px}
 @media(prefers-color-scheme:dark){.att{background:transparent;border-color:#33465f}.mine .ok{color:#9fd8bd}.who li.me{background:#1e3329}}
+.jform{margin-top:8px}
+.jform label{font-size:13px}
+.jform input{margin-top:4px}
+.jrow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:10px}
+.jrow .sp{flex:1}
+.jrow button:not(.pri){min-height:38px;font-size:14px;padding:0 14px}
 </style>
 </head>
 <body>
@@ -519,7 +525,7 @@ const I18N = {
     pendTitle:'帳號等待核准', pendDesc:'你可以瀏覽所有內容。要編輯或報名，請通知小組管理員核准你的帳號，核准後此頁會自動更新。',
     disabledTitle:'帳號已停用', disabledDesc:'此帳號目前無法使用，如有疑問請聯絡小組管理員。', signedInAs:'目前登入：{0}',
     tabSchedule:'查經聚會', tabKids:'兒童服事', tabMembers:'成員管理', back:'← 返回', footer:'查經小組・願主賜福每一次的相聚', upcomingN:'接下來有 {0} 場聚會', noUpcoming:'目前沒有即將到來的聚會', pastN:'過去的聚會（{0}）',
-    scheduleH:'聚會時間表', addMeeting:'＋ 新增聚會', emptyAdmin:'還沒有聚會，按「新增聚會」開始安排。', attH:'出席', attTotal:'共 {0} 人', join:'我要參加', joined:'你已報名參加', leave:'取消參加', ppl:'{0} 人', attLogin:'登入後可報名參加，並查看出席名單。', attNone:'還沒有人報名，成為第一位吧！', joinOk:'已報名參加', leaveOk:'已取消參加',
+    scheduleH:'聚會時間表', addMeeting:'＋ 新增聚會', emptyAdmin:'還沒有聚會，按「新增聚會」開始安排。', attH:'出席', attTotal:'共 {0} 人', join:'我要參加', joined:'你已報名參加', leave:'取消參加', ppl:'{0} 人', attLogin:'用 Google 登入後可查看出席名單。', yourName:'你的名字', joinConfirm:'確認參加', joinedAs:'{0} 已報名參加', needName:'請填寫名字', anonOff:'網站尚未開啟免登入報名，請聯絡管理員（Firebase 需啟用「匿名」登入）', attNone:'還沒有人報名，成為第一位吧！', joinOk:'已報名參加', leaveOk:'已取消參加',
     fWorship:'詩歌帶領（弟兄姊妹名字）', fSongs:'詩歌（名稱與連結）', addSongRow:'＋ 新增一首詩歌', songName:'詩歌名稱', songUrl:'連結（YouTube 等，選填）', worshipBy:'詩歌帶領', songsLbl:'詩歌', listen:'聆聽', removeSong:'移除這首', badUrl:'詩歌連結請以 https:// 開頭',
     emptyMember:'目前還沒有安排聚會。管理員新增後，不用登入也能在這裡查看。', saveImg:'存成圖片', imgTitle:'分享聚會資訊', imgHint:'按「存到相簿」後，在跳出的選單選「儲存影像」就會存進手機相簿；選 LINE 可直接傳到群組。也可以長按圖片，選「加入照片」。', imgHintDesk:'電腦請按「下載圖片」。手機也可以長按圖片，選「加入照片」或「儲存圖片」。', imgShare:'存到相簿／分享', imgDl:'下載圖片', close:'關閉', imgNone:'目前沒有即將到來的聚會', imgUpcoming:'近期聚會', imgMaking:'正在產生圖片…', imgFail:'圖片產生失敗，請再試一次', imgFooter:'願主賜福每一次的相聚',
     next:'下一次聚會', leader:'帶領：', meal:'餐點服事', kidsServe:'兒童服事', regCount:'報名兒童', persons:'{0} 位',
@@ -562,7 +568,7 @@ const I18N = {
     pendTitle:'Waiting for approval', pendDesc:'You can browse everything. To edit or sign up, ask a group admin to approve your account; this page updates automatically once approved.',
     disabledTitle:'Account disabled', disabledDesc:'This account is currently disabled. Please contact a group admin.', signedInAs:'Signed in as {0}',
     tabSchedule:'Bible study', tabKids:'Children', tabMembers:'Members', back:'← Back', footer:'Bible Study Group · May the Lord bless every gathering', upcomingN:'{0} upcoming meeting(s)', noUpcoming:'No upcoming meetings', pastN:'Past meetings ({0})',
-    scheduleH:'Meeting schedule', addMeeting:'+ Add meeting', emptyAdmin:'No meetings yet. Tap “Add meeting” to start.', attH:'Attending', attTotal:'{0} total', join:'I’ll be there', joined:'You’re attending', leave:'Not coming', ppl:'{0}', attLogin:'Sign in to RSVP and see who’s coming.', attNone:'No one yet — be the first!', joinOk:'You’re on the list', leaveOk:'RSVP cancelled',
+    scheduleH:'Meeting schedule', addMeeting:'+ Add meeting', emptyAdmin:'No meetings yet. Tap “Add meeting” to start.', attH:'Attending', attTotal:'{0} total', join:'I’ll be there', joined:'You’re attending', leave:'Not coming', ppl:'{0}', attLogin:'Sign in with Google to see who’s coming.', yourName:'Your name', joinConfirm:'Confirm', joinedAs:'{0} is attending', needName:'Please enter your name', anonOff:'RSVP without sign-in isn’t enabled yet. Please contact an admin (enable Anonymous sign-in in Firebase).', attNone:'No one yet — be the first!', joinOk:'You’re on the list', leaveOk:'RSVP cancelled',
     fWorship:'Worship leader (name)', fSongs:'Songs (title and link)', addSongRow:'+ Add a song', songName:'Song title', songUrl:'Link (YouTube etc., optional)', worshipBy:'Worship led by', songsLbl:'Songs', listen:'Listen', removeSong:'Remove this song', badUrl:'Song links must start with https://',
     emptyMember:'No meetings scheduled yet. Once an admin adds them, anyone can see them here without signing in.', saveImg:'Save as image', imgTitle:'Share meeting info', imgHint:'Tap “Save to Photos”, then choose “Save Image” to put it in your photo album, or choose LINE to send it to your group. You can also long-press the image and choose “Add to Photos”.', imgHintDesk:'On a computer, tap “Download image”. On a phone you can also long-press the image and choose “Add to Photos”.', imgShare:'Save to Photos / Share', imgDl:'Download image', close:'Close', imgNone:'No upcoming meetings', imgUpcoming:'Upcoming meetings', imgMaking:'Making the image…', imgFail:'Couldn’t make the image. Please try again.', imgFooter:'May the Lord bless every gathering',
     next:'Next meeting', leader:'Led by ', meal:'Meals', kidsServe:'Children’s ministry', regCount:'Children signed up', persons:'{0}',
@@ -603,9 +609,11 @@ const t = (k, ...a) => { let s = I18N[lang][k] ?? I18N.zh[k] ?? k; a.forEach((v,
 let F = null, auth = null, db = null, provider = null;
 let me = null, profile = null, unsubProfile = null, unsubs = [], loginErr = null, booted = false;
 let meetings = [], regs = [], users = [], att = [];
+let joinOpen = null, joinCount = 1, joinName = store.get('lkic-name') || '';
 let editingM = null, editingR = null, writes = 0;
 
 // 登入即為一般成員，不需要審核；舊資料中的 pending 也視為一般成員。帳號被停用（active=false）時不能編輯
+const isGoogle = () => !!me && !me.isAnonymous;
 const approved = () => !!profile && profile.active === true && ['pending', 'member', 'admin'].includes(profile.role);
 const isAdmin = () => approved() && profile.role === 'admin';
 const isKidsSv = () => approved() && profile.kidsServant === true;
@@ -702,7 +710,7 @@ $('#loginRetry').onclick = login;
 function showInApp() { $('#inapp').hidden = false; renderNotice(); scrollTo(0, 0); }
 // 需要編輯時才登入：未登入→跳出 Google 登入；已登入但未核准→提示
 function requireEditor() {
-  if (!me) { if (inApp) { showInApp(); return false; } login(); return false; }
+  if (!isGoogle()) { if (inApp) { showInApp(); return false; } login(); return false; }
   if (!approved()) { toast(t('pendingShort'), true); return false; }
   return true;
 }
@@ -731,8 +739,8 @@ async function boot() {
 }
 
 function renderUser() {
-  $('#userbox').hidden = !me; $('#loginTop').hidden = !!me;
-  if (!me) return;
+  $('#userbox').hidden = !isGoogle(); $('#loginTop').hidden = isGoogle();
+  if (!isGoogle()) return;
   const p = safeUrl(me.photoURL);
   $('#avatar').hidden = !p; if (p) $('#avatar').src = p;
   $('#uname').textContent = me.displayName || me.email || '';
@@ -742,7 +750,7 @@ function renderNotice() {
   const n = $('#notice'), msg = $('#noticeMsg');
   n.classList.remove('notice-err'); $('#noticeActs').hidden = true; msg.textContent = '';
   if (loginErr) { n.hidden = false; n.classList.add('notice-err'); msg.textContent = authMsg(loginErr); $('#noticeActs').hidden = false; return; }
-  if (me && profile && !approved()) {
+  if (isGoogle() && profile && !approved()) {
     const off = profile.active === false;
     n.hidden = false;
     const b = document.createElement('b'); b.textContent = t(off ? 'disabledTitle' : 'pendTitle');
@@ -759,6 +767,11 @@ async function onUser(u) {
   if (u) loginErr = null;
   renderNotice(); render();
   if (!u) return;
+  if (u.isAnonymous) {
+    // 未登入 Google 的訪客：只讀得到自己的出席報名
+    listen(F.query(F.collection(db, 'attendance'), F.where('uid', '==', u.uid)), v => { att = v; }, 'attendance');
+    return;
+  }
   try { await ensureProfile(u); }
   catch (e) { console.error(e); toast(t('errProfile') + ' (' + (e.code || e.message) + ')', true); return; }
   unsubProfile = F.onSnapshot(F.doc(db, 'users', u.uid), s => {
@@ -841,7 +854,13 @@ function worshipHTML(m) {
 function attHTML(m, past) {
   const id = esc(m.id);
   if (!approved()) {
-    return `<div class="att"><div class="atth"><b>${esc(t('attH'))}</b>${past ? '' : `<button type="button" class="pri sm" data-join="${id}">${esc(t('join'))}</button>`}</div><p class="note">${esc(t('attLogin'))}</p></div>`;
+    const mine = me && att.find(a => a.meetingId === m.id && a.uid === me.uid);
+    let body = '';
+    if (mine) body = `<div class="mine"><span class="ok">✓ ${esc(t('joinedAs', mine.name || ''))}</span>${past ? '' : `<span class="step"><button type="button" data-dec="${id}" aria-label="−" ${mine.count <= 1 ? 'disabled' : ''}>−</button><span>${esc(t('ppl', mine.count || 1))}</span><button type="button" data-inc="${id}" aria-label="+" ${mine.count >= 20 ? 'disabled' : ''}>+</button></span><button type="button" class="ghost" data-leave="${id}">${esc(t('leave'))}</button>`}</div>`;
+    else if (joinOpen === m.id) body = `<div class="jform"><label>${esc(t('yourName'))}<input id="jn-${id}" maxlength="40" autocomplete="name" value="${esc(joinName)}"></label>
+        <div class="jrow"><span class="step"><button type="button" data-jdec="${id}" aria-label="−" ${joinCount <= 1 ? 'disabled' : ''}>−</button><span>${esc(t('ppl', joinCount))}</span><button type="button" data-jinc="${id}" aria-label="+" ${joinCount >= 20 ? 'disabled' : ''}>+</button></span>
+        <span class="sp"></span><button type="button" data-jcancel="${id}">${esc(t('cancel'))}</button><button type="button" class="pri sm" data-jok="${id}">${esc(t('joinConfirm'))}</button></div></div>`;
+    return `<div class="att"><div class="atth"><b>${esc(t('attH'))}</b>${past || mine || joinOpen === m.id ? '' : `<button type="button" class="pri sm" data-join="${id}">${esc(t('join'))}</button>`}</div>${body}<p class="note">${esc(t('attLogin'))}</p></div>`;
   }
   const list = att.filter(a => a.meetingId === m.id).sort((a, b) => String(a.name).localeCompare(String(b.name), 'zh-Hant'));
   const total = list.reduce((s, a) => s + (Number(a.count) || 1), 0);
@@ -999,15 +1018,41 @@ mf.onsubmit = e => {
   dlg.close();
 };
 $('#pastList').onclick = e => $('#list').onclick(e);
+async function guestJoin(mid, btn) {
+  const i = document.getElementById('jn-' + mid);
+  const name = ((i && i.value) || '').trim().slice(0, 40);
+  if (!name) { toast(t('needName'), true); if (i) i.focus(); return; }
+  joinName = name; store.set('lkic-name', name);
+  btn.disabled = true;
+  try {
+    let u = auth.currentUser;
+    if (!u) u = (await F.signInAnonymously(auth)).user;   // 在背景以匿名身分記住這台裝置
+    const ts = F.serverTimestamp();
+    const p = F.setDoc(F.doc(db, 'attendance', mid + '_' + u.uid), { meetingId: mid, uid: u.uid, name, count: joinCount, createdBy: u.uid, createdAt: ts, updatedBy: u.uid, updatedAt: ts });
+    joinOpen = null;
+    await write(p, t('joinOk'));
+  } catch (e) {
+    console.error(e);
+    toast(e && (e.code === 'auth/admin-restricted-operation' || e.code === 'auth/operation-not-allowed') ? t('anonOff') : errMsg(e), true);
+    btn.disabled = false;
+  }
+}
 $('#list').onclick = e => {
   const b = e.target.closest('button'); if (!b) return;
   if (b.dataset.edit) { if (!requireEditor()) return; if (!isAdmin()) { toast(t('adminOnly'), true); return; } openM(meetings.find(m => m.id === b.dataset.edit)); }
   if (b.dataset.join) {
-    if (!requireEditor()) return;
     const mid = b.dataset.join;
-    write(F.setDoc(F.doc(db, 'attendance', mid + '_' + me.uid), { meetingId: mid, uid: me.uid, name: (me.displayName || me.email || '').slice(0, 40), count: 1, ...stampNew() }), t('joinOk'));
+    if (approved()) {
+      write(F.setDoc(F.doc(db, 'attendance', mid + '_' + me.uid), { meetingId: mid, uid: me.uid, name: (me.displayName || me.email || '').slice(0, 40), count: 1, ...stampNew() }), t('joinOk'));
+    } else {
+      // 不用登入：填名字和人數即可
+      joinOpen = mid; joinCount = 1; renderList();
+      const i = document.getElementById('jn-' + mid); if (i) { i.focus(); i.oninput = () => { joinName = i.value; }; }
+    }
   }
-  if (b.dataset.leave) {
+  if (b.dataset.jcancel) { joinOpen = null; renderList(); }
+  if (b.dataset.jinc || b.dataset.jdec) { const i = document.getElementById('jn-' + (b.dataset.jinc || b.dataset.jdec)); if (i) joinName = i.value; joinCount = Math.max(1, Math.min(20, joinCount + (b.dataset.jinc ? 1 : -1))); renderList(); const j = document.getElementById('jn-' + joinOpen); if (j) j.oninput = () => { joinName = j.value; }; }
+  if (b.dataset.jok) { guestJoin(b.dataset.jok, b); }  if (b.dataset.leave) {
     if (b.dataset.sure !== '1') { b.dataset.sure = '1'; b.textContent = t('confirmQ'); return; }
     write(F.deleteDoc(F.doc(db, 'attendance', b.dataset.leave + '_' + me.uid)), t('leaveOk'));
   }
