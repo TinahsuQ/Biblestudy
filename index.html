@@ -382,6 +382,10 @@ a.btn.bento{display:inline-flex;align-items:center;min-height:44px;padding:0 18p
 a.btn.bento:hover{filter:brightness(.98)}
 .bento-in{display:inline-block;margin-top:6px;font-size:13px;font-weight:600;color:var(--c-peach-i,#a5563a);background:rgba(255,255,255,.8);border:1px solid #f4d3c4;border-radius:99px;padding:2px 10px;text-decoration:none}
 @media(prefers-color-scheme:dark){a.btn.bento,.bento-in{background:transparent;border-color:#5a3d33}}
+.kidcnt{margin-top:6px;font-size:13px;color:var(--c-mint-i,#2f7458)}
+.kidcnt b{font-size:14px}
+.kidreg{display:inline-block;margin-top:6px;min-height:30px;padding:0 10px;font-size:13px;font-weight:600;border-radius:99px;border:1px solid #bfe0cf;background:rgba(255,255,255,.8);color:var(--c-mint-i,#2f7458)}
+@media(prefers-color-scheme:dark){.kidreg{background:transparent;border-color:#2f5a46}}
 </style>
 </head>
 <body>
@@ -559,7 +563,7 @@ const I18N = {
     disabledTitle:'帳號已停用', disabledDesc:'此帳號目前無法使用，如有疑問請聯絡小組管理員。', signedInAs:'目前登入：{0}',
     tabSchedule:'查經聚會', tabKids:'兒童服事', tabMembers:'成員管理', back:'← 返回', footer:'查經小組・願主賜福每一次的相聚', upcomingN:'接下來有 {0} 場聚會', noUpcoming:'目前沒有即將到來的聚會', pastN:'過去的聚會（{0}）',
     scheduleH:'聚會時間表', addMeeting:'＋ 新增聚會', emptyAdmin:'還沒有聚會，按「新增聚會」開始安排。', cfDelete:'確定刪除', cfTitleDel:'確定要刪除嗎？', cfLeave:'確定要取消參加這次聚會嗎？', cfDelAtt:'將刪除「{0}」的出席報名。', cfDelReg:'將取消「{0}」的兒童報名。', cfDelMeeting:'這場聚會、它的兒童報名和出席名單都會一起刪除，無法復原。', attDeleted:'已刪除出席報名',
-    actByLabel:'填寫人', bento:'訂便當 ↗', imgBento:'訂便當：請到網站按「訂便當」', attH:'出席', attTotal:'共 {0} 人', join:'我要參加', joined:'你已報名參加', leave:'取消參加', ppl:'{0} 人', attLogin:'', yourName:'你的名字', joinConfirm:'確認參加', joinedAs:'{0} 已報名參加', needName:'請填寫名字', anonOff:'網站尚未開啟免登入報名，請聯絡管理員（Firebase 需啟用「匿名」登入）', attNone:'還沒有人報名，成為第一位吧！', joinOk:'已報名參加', leaveOk:'已取消參加',
+    actByLabel:'填寫人', bento:'訂便當 ↗', imgBento:'訂便當：請到網站按「訂便當」', kidRegBtn:'兒童報名 →', attH:'出席', attTotal:'共 {0} 人', join:'我要參加', joined:'你已報名參加', leave:'取消參加', ppl:'{0} 人', attLogin:'', yourName:'你的名字', joinConfirm:'確認參加', joinedAs:'{0} 已報名參加', needName:'請填寫名字', anonOff:'網站尚未開啟免登入報名，請聯絡管理員（Firebase 需啟用「匿名」登入）', attNone:'還沒有人報名，成為第一位吧！', joinOk:'已報名參加', leaveOk:'已取消參加',
     wsLeader:'帶領者', ytLink:'YouTube 連結（選填）', lyLink:'歌詞連結（選填）', lyrics:'歌詞', wsEditBtn:'編輯詩歌', wsFillBtn:'填寫詩歌', wsSaved:'詩歌已更新',
     fWorship:'詩歌帶領（弟兄姊妹名字）', fSongs:'詩歌（名稱與連結）', addSongRow:'＋ 新增一首詩歌', songName:'詩歌名稱', songUrl:'連結（YouTube 等，選填）', worshipBy:'詩歌帶領', songsLbl:'詩歌', listen:'聆聽', removeSong:'移除這首', badUrl:'詩歌連結請以 https:// 開頭',
     emptyMember:'目前還沒有安排聚會。管理員新增後，不用登入也能在這裡查看。', saveImg:'存成圖片', imgTitle:'分享聚會資訊', imgHint:'按「存到相簿」後，在跳出的選單選「儲存影像」就會存進手機相簿；選 LINE 可直接傳到群組。也可以長按圖片，選「加入照片」。', imgHintDesk:'電腦請按「下載圖片」。手機也可以長按圖片，選「加入照片」或「儲存圖片」。', imgShare:'存到相簿／分享', imgDl:'下載圖片', close:'關閉', imgNone:'目前沒有即將到來的聚會', imgUpcoming:'近期聚會', imgMaking:'正在產生圖片…', imgFail:'圖片產生失敗，請再試一次', imgFooter:'願主賜福每一次的相聚',
@@ -604,7 +608,7 @@ const I18N = {
     disabledTitle:'Account disabled', disabledDesc:'This account is currently disabled. Please contact a group admin.', signedInAs:'Signed in as {0}',
     tabSchedule:'Bible study', tabKids:'Children', tabMembers:'Members', back:'← Back', footer:'Bible Study Group · May the Lord bless every gathering', upcomingN:'{0} upcoming meeting(s)', noUpcoming:'No upcoming meetings', pastN:'Past meetings ({0})',
     scheduleH:'Meeting schedule', addMeeting:'+ Add meeting', emptyAdmin:'No meetings yet. Tap “Add meeting” to start.', cfDelete:'Delete', cfTitleDel:'Are you sure?', cfLeave:'Cancel your RSVP for this meeting?', cfDelAtt:'This will remove {0}’s RSVP.', cfDelReg:'This will cancel {0}’s sign-up.', cfDelMeeting:'This meeting, its children’s sign-ups and RSVPs will all be deleted. This can’t be undone.', attDeleted:'RSVP removed',
-    actByLabel:'Filled in by', bento:'Order lunch ↗', imgBento:'Order lunch: tap “Order lunch” on the website', attH:'Attending', attTotal:'{0} total', join:'I’ll be there', joined:'You’re attending', leave:'Not coming', ppl:'{0}', attLogin:'', yourName:'Your name', joinConfirm:'Confirm', joinedAs:'{0} is attending', needName:'Please enter your name', anonOff:'RSVP without sign-in isn’t enabled yet. Please contact an admin (enable Anonymous sign-in in Firebase).', attNone:'No one yet — be the first!', joinOk:'You’re on the list', leaveOk:'RSVP cancelled',
+    actByLabel:'Filled in by', bento:'Order lunch ↗', imgBento:'Order lunch: tap “Order lunch” on the website', kidRegBtn:'Sign up a child →', attH:'Attending', attTotal:'{0} total', join:'I’ll be there', joined:'You’re attending', leave:'Not coming', ppl:'{0}', attLogin:'', yourName:'Your name', joinConfirm:'Confirm', joinedAs:'{0} is attending', needName:'Please enter your name', anonOff:'RSVP without sign-in isn’t enabled yet. Please contact an admin (enable Anonymous sign-in in Firebase).', attNone:'No one yet — be the first!', joinOk:'You’re on the list', leaveOk:'RSVP cancelled',
     wsLeader:'Led by', ytLink:'YouTube link (optional)', lyLink:'Lyrics link (optional)', lyrics:'Lyrics', wsEditBtn:'Edit songs', wsFillBtn:'Add songs', wsSaved:'Songs updated',
     fWorship:'Worship leader (name)', fSongs:'Songs (title and link)', addSongRow:'+ Add a song', songName:'Song title', songUrl:'Link (YouTube etc., optional)', worshipBy:'Worship led by', songsLbl:'Songs', listen:'Listen', removeSong:'Remove this song', badUrl:'Song links must start with https://',
     emptyMember:'No meetings scheduled yet. Once an admin adds them, anyone can see them here without signing in.', saveImg:'Save as image', imgTitle:'Share meeting info', imgHint:'Tap “Save to Photos”, then choose “Save Image” to put it in your photo album, or choose LINE to send it to your group. You can also long-press the image and choose “Add to Photos”.', imgHintDesk:'On a computer, tap “Download image”. On a phone you can also long-press the image and choose “Add to Photos”.', imgShare:'Save to Photos / Share', imgDl:'Download image', close:'Close', imgNone:'No upcoming meetings', imgUpcoming:'Upcoming meetings', imgMaking:'Making the image…', imgFail:'Couldn’t make the image. Please try again.', imgFooter:'May the Lord bless every gathering',
@@ -929,12 +933,11 @@ function cardHTML(m, isNext, past) {
       ${worshipHTML(m, past)}
       <dl class="roles">
         <div class="role r-meal"><dt>${esc(t('meal'))}</dt><dd>${people(m.meal)}</dd>${past ? '' : `<a class="bento-in" href="${esc(BENTO_URL)}" target="_blank" rel="noopener">${esc(t('bento'))}</a>`}</div>
-        <div class="role r-kid"><dt>${esc(t('kidsServe'))}</dt><dd>${people(m.kid)}</dd></div>
+        <div class="role r-kid"><dt>${esc(t('kidsServe'))}</dt><dd>${people(m.kid)}</dd><div class="kidcnt">${esc(t('regCount'))} <b>${esc(t('persons', kc))}</b></div>${past ? '' : `<button type="button" class="kidreg" data-kids="${esc(m.id)}">${esc(t('kidRegBtn'))}</button>`}</div>
         ${m.kidsActivity ? `<div class="role r-act"><dt>${esc(t('kidsAct'))}</dt><dd>${esc(m.kidsActivity)}</dd></div>` : ''}
-        <div class="role r-cnt"><dt>${esc(t('regCount'))}</dt><dd>${esc(t('persons', kc))}</dd></div>
       </dl>
       ${attHTML(m, past)}
-      <div class="acts">${isAdmin() ? `<button type="button" class="sec" data-edit="${esc(m.id)}">${esc(t('edit'))}</button>` : ''}<button type="button" class="sec" data-kids="${esc(m.id)}">${esc(t('kidsBtn'))}</button></div>
+      <div class="acts">${isAdmin() ? `<button type="button" class="sec" data-edit="${esc(m.id)}">${esc(t('edit'))}</button>` : ''}</div>
     </div></article>`;
 }
 function renderList() {
