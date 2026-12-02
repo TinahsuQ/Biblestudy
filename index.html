@@ -435,6 +435,7 @@ button.danger:hover{filter:brightness(1.05)}
           <p class="note" style="margin:0 0 6px" data-i18n="helpTip">點選常見事項，可以複選</p>
           <div class="pick toggle" id="helpChips"></div>
           <textarea name="help" maxlength="300" data-i18n-ph="actHelpPh2" placeholder="其他補充（選填）" style="min-height:76px;font-size:16px;margin-top:10px"></textarea></div>
+        <div class="fld"><label for="aByIn" data-i18n="actByLabel">填寫人</label><input id="aByIn" name="by" maxlength="40" autocomplete="name" data-i18n-ph="yourName" placeholder="你的名字"></div>
         <div class="acts formacts"><button type="button" class="sec" id="aCopy" data-i18n="copyLast">沿用上一次</button><span class="sp"></span><button type="button" id="aCancel" data-i18n="cancel">取消</button><button class="pri" type="submit" data-i18n="save">儲存</button></div>
       </form>
     </div>
@@ -542,7 +543,7 @@ const I18N = {
     disabledTitle:'帳號已停用', disabledDesc:'此帳號目前無法使用，如有疑問請聯絡小組管理員。', signedInAs:'目前登入：{0}',
     tabSchedule:'查經聚會', tabKids:'兒童服事', tabMembers:'成員管理', back:'← 返回', footer:'查經小組・願主賜福每一次的相聚', upcomingN:'接下來有 {0} 場聚會', noUpcoming:'目前沒有即將到來的聚會', pastN:'過去的聚會（{0}）',
     scheduleH:'聚會時間表', addMeeting:'＋ 新增聚會', emptyAdmin:'還沒有聚會，按「新增聚會」開始安排。', cfDelete:'確定刪除', cfTitleDel:'確定要刪除嗎？', cfLeave:'確定要取消參加這次聚會嗎？', cfDelAtt:'將刪除「{0}」的出席報名。', cfDelReg:'將取消「{0}」的兒童報名。', cfDelMeeting:'這場聚會、它的兒童報名和出席名單都會一起刪除，無法復原。', attDeleted:'已刪除出席報名',
-    attH:'出席', attTotal:'共 {0} 人', join:'我要參加', joined:'你已報名參加', leave:'取消參加', ppl:'{0} 人', attLogin:'用 Google 登入後可查看出席名單。', yourName:'你的名字', joinConfirm:'確認參加', joinedAs:'{0} 已報名參加', needName:'請填寫名字', anonOff:'網站尚未開啟免登入報名，請聯絡管理員（Firebase 需啟用「匿名」登入）', attNone:'還沒有人報名，成為第一位吧！', joinOk:'已報名參加', leaveOk:'已取消參加',
+    actByLabel:'填寫人', attH:'出席', attTotal:'共 {0} 人', join:'我要參加', joined:'你已報名參加', leave:'取消參加', ppl:'{0} 人', attLogin:'用 Google 登入後可查看出席名單。', yourName:'你的名字', joinConfirm:'確認參加', joinedAs:'{0} 已報名參加', needName:'請填寫名字', anonOff:'網站尚未開啟免登入報名，請聯絡管理員（Firebase 需啟用「匿名」登入）', attNone:'還沒有人報名，成為第一位吧！', joinOk:'已報名參加', leaveOk:'已取消參加',
     fWorship:'詩歌帶領（弟兄姊妹名字）', fSongs:'詩歌（名稱與連結）', addSongRow:'＋ 新增一首詩歌', songName:'詩歌名稱', songUrl:'連結（YouTube 等，選填）', worshipBy:'詩歌帶領', songsLbl:'詩歌', listen:'聆聽', removeSong:'移除這首', badUrl:'詩歌連結請以 https:// 開頭',
     emptyMember:'目前還沒有安排聚會。管理員新增後，不用登入也能在這裡查看。', saveImg:'存成圖片', imgTitle:'分享聚會資訊', imgHint:'按「存到相簿」後，在跳出的選單選「儲存影像」就會存進手機相簿；選 LINE 可直接傳到群組。也可以長按圖片，選「加入照片」。', imgHintDesk:'電腦請按「下載圖片」。手機也可以長按圖片，選「加入照片」或「儲存圖片」。', imgShare:'存到相簿／分享', imgDl:'下載圖片', close:'關閉', imgNone:'目前沒有即將到來的聚會', imgUpcoming:'近期聚會', imgMaking:'正在產生圖片…', imgFail:'圖片產生失敗，請再試一次', imgFooter:'願主賜福每一次的相聚',
     next:'下一次聚會', leader:'帶領：', meal:'餐點服事', kidsServe:'兒童服事', regCount:'報名兒童', persons:'{0} 位',
@@ -586,7 +587,7 @@ const I18N = {
     disabledTitle:'Account disabled', disabledDesc:'This account is currently disabled. Please contact a group admin.', signedInAs:'Signed in as {0}',
     tabSchedule:'Bible study', tabKids:'Children', tabMembers:'Members', back:'← Back', footer:'Bible Study Group · May the Lord bless every gathering', upcomingN:'{0} upcoming meeting(s)', noUpcoming:'No upcoming meetings', pastN:'Past meetings ({0})',
     scheduleH:'Meeting schedule', addMeeting:'+ Add meeting', emptyAdmin:'No meetings yet. Tap “Add meeting” to start.', cfDelete:'Delete', cfTitleDel:'Are you sure?', cfLeave:'Cancel your RSVP for this meeting?', cfDelAtt:'This will remove {0}’s RSVP.', cfDelReg:'This will cancel {0}’s sign-up.', cfDelMeeting:'This meeting, its children’s sign-ups and RSVPs will all be deleted. This can’t be undone.', attDeleted:'RSVP removed',
-    attH:'Attending', attTotal:'{0} total', join:'I’ll be there', joined:'You’re attending', leave:'Not coming', ppl:'{0}', attLogin:'Sign in with Google to see who’s coming.', yourName:'Your name', joinConfirm:'Confirm', joinedAs:'{0} is attending', needName:'Please enter your name', anonOff:'RSVP without sign-in isn’t enabled yet. Please contact an admin (enable Anonymous sign-in in Firebase).', attNone:'No one yet — be the first!', joinOk:'You’re on the list', leaveOk:'RSVP cancelled',
+    actByLabel:'Filled in by', attH:'Attending', attTotal:'{0} total', join:'I’ll be there', joined:'You’re attending', leave:'Not coming', ppl:'{0}', attLogin:'Sign in with Google to see who’s coming.', yourName:'Your name', joinConfirm:'Confirm', joinedAs:'{0} is attending', needName:'Please enter your name', anonOff:'RSVP without sign-in isn’t enabled yet. Please contact an admin (enable Anonymous sign-in in Firebase).', attNone:'No one yet — be the first!', joinOk:'You’re on the list', leaveOk:'RSVP cancelled',
     fWorship:'Worship leader (name)', fSongs:'Songs (title and link)', addSongRow:'+ Add a song', songName:'Song title', songUrl:'Link (YouTube etc., optional)', worshipBy:'Worship led by', songsLbl:'Songs', listen:'Listen', removeSong:'Remove this song', badUrl:'Song links must start with https://',
     emptyMember:'No meetings scheduled yet. Once an admin adds them, anyone can see them here without signing in.', saveImg:'Save as image', imgTitle:'Share meeting info', imgHint:'Tap “Save to Photos”, then choose “Save Image” to put it in your photo album, or choose LINE to send it to your group. You can also long-press the image and choose “Add to Photos”.', imgHintDesk:'On a computer, tap “Download image”. On a phone you can also long-press the image and choose “Add to Photos”.', imgShare:'Save to Photos / Share', imgDl:'Download image', close:'Close', imgNone:'No upcoming meetings', imgUpcoming:'Upcoming meetings', imgMaking:'Making the image…', imgFail:'Couldn’t make the image. Please try again.', imgFooter:'May the Lord bless every gathering',
     next:'Next meeting', leader:'Led by ', meal:'Meals', kidsServe:'Children’s ministry', regCount:'Children signed up', persons:'{0}',
@@ -787,7 +788,6 @@ async function onUser(u) {
   if (!u) return;
   if (u.isAnonymous) {
     // 未登入 Google 的訪客：只讀得到自己的出席報名
-    listen(F.query(F.collection(db, 'attendance'), F.where('uid', '==', u.uid)), v => { att = v; }, 'attendance');
     return;
   }
   try { await ensureProfile(u); }
@@ -829,7 +829,8 @@ function listen(q, set, name, bucket) {
 }
 // 公開資料：不用登入就看得到聚會安排與兒童活動
 function startPublic() {
-  // 兒童報名名單公開
+  // 兒童報名名單、出席名單公開
+  listen(F.collection(db, 'attendance'), v => { att = v; }, 'attendance', []);
   listen(F.collection(db, 'childrenRegistrations'), v => { regs = v; }, 'childrenRegistrations', []);
   F.onSnapshot(F.query(F.collection(db, 'meetings'), F.orderBy('date')), s => {
     meetings = s.docs.map(d => ({ id: d.id, ...d.data() }));
@@ -839,10 +840,9 @@ function startPublic() {
 }
 // 需登入的資料：出席名單、成員
 function startPrivate() {
-  listen(F.collection(db, 'attendance'), v => { att = v; }, 'attendance');
   if (isAdmin()) listen(F.collection(db, 'users'), v => { users = v; }, 'users');
 }
-function stopPrivate() { unsubs.forEach(u => u()); unsubs = []; users = []; att = []; }
+function stopPrivate() { unsubs.forEach(u => u()); unsubs = []; users = []; }
 
 // ================= 畫面繪製 =================
 const sorted = () => [...meetings].sort((a, b) => ((a.date || '') + (a.time || '')).localeCompare((b.date || '') + (b.time || '')));
@@ -870,25 +870,17 @@ function worshipHTML(m) {
 }
 function attHTML(m, past) {
   const id = esc(m.id);
-  if (!approved()) {
-    const mine = me && att.find(a => a.meetingId === m.id && a.uid === me.uid);
-    let body = '';
-    if (mine) body = `<div class="mine"><span class="ok">✓ ${esc(t('joinedAs', mine.name || ''))}</span>${past ? '' : `<span class="step"><button type="button" data-dec="${id}" aria-label="−" ${mine.count <= 1 ? 'disabled' : ''}>−</button><span>${esc(t('ppl', mine.count || 1))}</span><button type="button" data-inc="${id}" aria-label="+" ${mine.count >= 20 ? 'disabled' : ''}>+</button></span><button type="button" class="ghost" data-leave="${id}">${esc(t('leave'))}</button>`}</div>`;
-    else if (joinOpen === m.id) body = `<div class="jform"><label>${esc(t('yourName'))}<input id="jn-${id}" maxlength="40" autocomplete="name" value="${esc(joinName)}"></label>
-        <div class="jrow"><span class="step"><button type="button" data-jdec="${id}" aria-label="−" ${joinCount <= 1 ? 'disabled' : ''}>−</button><span>${esc(t('ppl', joinCount))}</span><button type="button" data-jinc="${id}" aria-label="+" ${joinCount >= 20 ? 'disabled' : ''}>+</button></span>
-        <span class="sp"></span><button type="button" data-jcancel="${id}">${esc(t('cancel'))}</button><button type="button" class="pri sm" data-jok="${id}">${esc(t('joinConfirm'))}</button></div></div>`;
-    return `<div class="att"><div class="atth"><b>${esc(t('attH'))}</b>${past || mine || joinOpen === m.id ? '' : `<button type="button" class="pri sm" data-join="${id}">${esc(t('join'))}</button>`}</div>${body}<p class="note">${esc(t('attLogin'))}</p></div>`;
-  }
   const list = att.filter(a => a.meetingId === m.id).sort((a, b) => String(a.name).localeCompare(String(b.name), 'zh-Hant'));
   const total = list.reduce((s, a) => s + (Number(a.count) || 1), 0);
-  const mine = list.find(a => a.uid === me.uid);
+  const mine = me && list.find(a => a.uid === me.uid);
   let ctl = '';
-  if (!past) ctl = mine
-    ? `<div class="mine"><span class="ok">✓ ${esc(t('joined'))}</span><span class="step"><button type="button" data-dec="${id}" aria-label="−" ${mine.count <= 1 ? 'disabled' : ''}>−</button><span>${esc(t('ppl', mine.count || 1))}</span><button type="button" data-inc="${id}" aria-label="+" ${mine.count >= 20 ? 'disabled' : ''}>+</button></span><button type="button" class="ghost" data-leave="${id}">${esc(t('leave'))}</button></div>`
-    : `<button type="button" class="pri sm" data-join="${id}">${esc(t('join'))}</button>`;
-  return `<div class="att"><div class="atth"><b>${esc(t('attH'))}<span class="tot">${esc(t('attTotal', total))}</span></b>${mine ? '' : ctl}</div>
-    ${mine ? ctl : ''}
-    ${list.length ? `<ul class="who">${list.map(a => `<li${a.uid === me.uid ? ' class="me"' : ''}>${esc(a.name || t('someone'))}${(a.count || 1) > 1 ? `<small>×${esc(a.count)}</small>` : ''}${past ? '' : `<button type="button" class="xdel" data-attdel="${esc(a.id)}" aria-label="${esc(t('cfDelete'))} ${esc(a.name || '')}">×</button>`}</li>`).join('')}</ul>` : `<p class="note">${esc(t('attNone'))}</p>`}
+  if (!past && mine) ctl = `<div class="mine"><span class="ok">✓ ${esc(t('joinedAs', mine.name || ''))}</span><span class="step"><button type="button" data-dec="${id}" aria-label="−" ${mine.count <= 1 ? 'disabled' : ''}>−</button><span>${esc(t('ppl', mine.count || 1))}</span><button type="button" data-inc="${id}" aria-label="+" ${mine.count >= 20 ? 'disabled' : ''}>+</button></span><button type="button" class="ghost" data-leave="${id}">${esc(t('leave'))}</button></div>`;
+  else if (!past && joinOpen === m.id) ctl = `<div class="jform"><label>${esc(t('yourName'))}<input id="jn-${id}" maxlength="40" autocomplete="name" value="${esc(joinName)}"></label>
+      <div class="jrow"><span class="step"><button type="button" data-jdec="${id}" aria-label="−" ${joinCount <= 1 ? 'disabled' : ''}>−</button><span>${esc(t('ppl', joinCount))}</span><button type="button" data-jinc="${id}" aria-label="+" ${joinCount >= 20 ? 'disabled' : ''}>+</button></span>
+      <span class="sp"></span><button type="button" data-jcancel="${id}">${esc(t('cancel'))}</button><button type="button" class="pri sm" data-jok="${id}">${esc(t('joinConfirm'))}</button></div></div>`;
+  const joinBtn = !past && !mine && joinOpen !== m.id ? `<button type="button" class="pri sm" data-join="${id}">${esc(t('join'))}</button>` : '';
+  return `<div class="att"><div class="atth"><b>${esc(t('attH'))}<span class="tot">${esc(t('attTotal', total))}</span></b>${joinBtn}</div>${ctl}
+    ${list.length ? `<ul class="who">${list.map(a => `<li${me && a.uid === me.uid ? ' class="me"' : ''}>${esc(a.name || t('someone'))}${(a.count || 1) > 1 ? `<small>×${esc(a.count)}</small>` : ''}${past ? '' : `<button type="button" class="xdel" data-attdel="${esc(a.id)}" aria-label="${esc(t('cfDelete'))} ${esc(a.name || '')}">×</button>`}</li>`).join('')}</ul>` : `<p class="note">${esc(t('attNone'))}</p>`}
   </div>`;
 }
 function cardHTML(m, isNext, past) {
@@ -945,7 +937,7 @@ function renderKids() {
   $('#kListH').textContent = t('regList');
   if (!editingR) $('#kSubmit').textContent = t('submitReg');
   $('#kList').innerHTML = ks.map(k => {
-    const mine = !!me && k.ownerUid === me.uid, can = mine || isAdmin(), canDel = true;
+    const can = true, canDel = true;
     return `<li><div class="age">${esc(k.age)}<small>${lang === 'zh' ? '歲' : 'yrs'}</small></div><div class="who"><b>${esc(k.childName)}</b><span>${k.parentName ? esc(t('parent')) + esc(k.parentName) : ''}${k.note ? '　⚠ ' + esc(k.note) : ''}</span></div>
       ${can ? `<button type="button" class="ghost" data-editr="${esc(k.id)}">${esc(t('edit'))}</button>` : ''}${canDel ? `<button type="button" class="ghost" data-delr="${esc(k.id)}">${esc(t('cancelReg'))}</button>` : ''}</li>`;
   }).join('') || `<li class="note">${esc(t('noRegs'))}</li>`;
@@ -1066,9 +1058,8 @@ $('#list').onclick = e => {
   if (b.dataset.edit) { if (!requireEditor()) return; if (!isAdmin()) { toast(t('adminOnly'), true); return; } openM(meetings.find(m => m.id === b.dataset.edit)); }
   if (b.dataset.join) {
     const mid = b.dataset.join;
-    if (approved()) {
-      write(F.setDoc(F.doc(db, 'attendance', mid + '_' + me.uid), { meetingId: mid, uid: me.uid, name: (me.displayName || me.email || '').slice(0, 40), count: 1, ...stampNew() }), t('joinOk'));
-    } else {
+    if (!joinName && isGoogle()) joinName = (me.displayName || '').slice(0, 40);
+    {
       // 不用登入：填名字和人數即可
       joinOpen = mid; joinCount = 1; renderList();
       const i = document.getElementById('jn-' + mid); if (i) { i.focus(); i.oninput = () => { joinName = i.value; }; }
@@ -1082,7 +1073,7 @@ $('#list').onclick = e => {
   }
   if (b.dataset.attdel) {
     const a = att.find(x => x.id === b.dataset.attdel); if (!a) return;
-    askConfirm(t('cfDelAtt', a.name || t('someone'))).then(ok => { if (ok) write(F.deleteDoc(F.doc(db, 'attendance', a.id)), t('attDeleted')); });
+    askConfirm(t('cfDelAtt', a.name || t('someone'))).then(async ok => { if (!ok) return; if (!(await ensureUid())) return; write(F.deleteDoc(F.doc(db, 'attendance', a.id)), t('attDeleted')); });
   }
   if (b.dataset.inc || b.dataset.dec) {
     const mid = b.dataset.inc || b.dataset.dec, a = att.find(x => x.meetingId === mid && x.uid === me.uid); if (!a) return;
@@ -1299,11 +1290,12 @@ function fillActForm(src) {
 function openActForm() {
   const m = meetings.find(x => x.id === pickedId()); if (!m) return;
   actEditing = m.id; fillActForm(m);
+  af.elements.by.value = joinName || (isGoogle() ? (me.displayName || '') : '');
   af.hidden = false; $('#aView').hidden = true; $('#aEdit').hidden = true;
   af.elements.theme.focus();
 }
 function closeActForm() { actEditing = null; af.hidden = true; $('#aView').hidden = false; $('#aEdit').hidden = false; }
-$('#aEdit').onclick = () => { if (!requireEditor()) return; openActForm(); };
+$('#aEdit').onclick = () => openActForm();
 $('#aCancel').onclick = closeActForm;
 $('#aCopy').onclick = () => {
   const cur = meetings.find(x => x.id === actEditing); if (!cur) return;
@@ -1312,14 +1304,17 @@ $('#aCopy').onclick = () => {
   if (!prev) { toast(t('noLast'), true); return; }
   fillActForm(prev); toast(t('copied'));
 };
-af.onsubmit = e => {
+af.onsubmit = async e => {
   e.preventDefault();
-  if (!requireEditor()) return;
   const mid = actEditing; if (!mid) return;
+  const by = af.elements.by.value.trim().slice(0, 40);
+  if (!by) { toast(t('needName'), true); af.elements.by.focus(); return; }
+  joinName = by; store.set('lkic-name', by);
+  const uid = await ensureUid(); if (!uid) return;
   const items = $$('#helpChips button[aria-pressed=true]').map(b => b.textContent.slice(0, 40)).slice(0, 12);
   write(F.updateDoc(F.doc(db, 'meetings', mid), {
     kidsActivity: af.elements.theme.value.trim().slice(0, 100), parentHelp: af.elements.help.value.trim().slice(0, 300),
-    helpItems: items, actByName: (me.displayName || me.email || '').slice(0, 40), ...stampUpd() }), t('actSaved'));
+    helpItems: items, actByName: by, ...stampsFor(uid).u }), t('actSaved'));
   closeActForm();
 };
 
